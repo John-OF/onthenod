@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// El agua del fregadero de la cocina (Noche 1: «buscar agua», sección 5). Elías toma con la
-/// izquierda la taza sucia del fregadero, la pone bajo la llave, abre el agua con la derecha, la
+/// izquierda la taza sucia de la encimera, la pone bajo la llave, abre el agua con la derecha, la
 /// cierra, bebe y deja la taza donde estaba (el clip tomar_agua). La manija gira con su pista, el
 /// chorro se ve mientras corre el agua y la taza vuelve a su lugar al soltarla.
 ///
@@ -20,7 +20,7 @@ public class AguaInteractiva : Interactuable
     public Abstinencia abstinencia;
 
     [Header("Objetos del 4B")]
-    [Tooltip("La taza sucia del fregadero (taza_1): su nombre es el de su pista en el JSON de los brazos.")]
+    [Tooltip("La taza sucia de la encimera, junto al fregadero (taza_1): su nombre es el de su pista en el JSON de los brazos.")]
     public Transform taza;
     [Tooltip("La manija en cruz de la llave (llave_agua_manija).")]
     public Transform manija;

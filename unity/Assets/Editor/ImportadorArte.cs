@@ -23,6 +23,8 @@ using UnityEngine;
 ///     de alto y menos de 1 m de largo (ropa, cojines caídos, papeles): se pisa sin subirse. Lo
 ///     que en Blender lleva la propiedad solo_colision (las rampas de las escaleras del pasillo)
 ///     se choca pero no se dibuja.
+///   - Lo que en Blender lleva la propiedad solo_sombra (el cuerpo de Elías, ver SombraDeElias)
+///     no se dibuja ni se choca: solo proyecta sombra.
 ///   - Escenarios, para la luz precalculada: coordenadas para el mapa de luz y todo marcado
 ///     como fijo (Contribute GI). Lo chico (menos de 25 cm) toma la luz de las sondas en vez
 ///     del mapa de luz. Lo que se mueve en una escena (la puerta que se abre) se desmarca ahí.
@@ -153,6 +155,7 @@ public class ImportadorArte : AssetPostprocessor
 
     readonly System.Collections.Generic.List<GameObject> sinSombra = new System.Collections.Generic.List<GameObject>();
     readonly System.Collections.Generic.List<GameObject> soloColision = new System.Collections.Generic.List<GameObject>();
+    readonly System.Collections.Generic.List<GameObject> soloSombra = new System.Collections.Generic.List<GameObject>();
 
     void OnPostprocessGameObjectWithUserProperties(GameObject objeto, string[] nombres, object[] valores)
     {
@@ -163,6 +166,9 @@ public class ImportadorArte : AssetPostprocessor
         // Piezas que solo existen para chocar, sin dibujarse (las rampas de las escaleras del pasillo).
         if (System.Array.IndexOf(nombres, "solo_colision") >= 0)
             soloColision.Add(objeto);
+        // Piezas que solo existen para dar sombra (el cuerpo de Elías, que no se ve en primera persona).
+        if (System.Array.IndexOf(nombres, "solo_sombra") >= 0)
+            soloSombra.Add(objeto);
     }
 
     void OnPostprocessModel(GameObject modelo)
@@ -173,6 +179,14 @@ public class ImportadorArte : AssetPostprocessor
         foreach (var objeto in sinSombra)
             if (objeto != null && objeto.TryGetComponent<Renderer>(out var renderer))
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+
+        foreach (var objeto in soloSombra)
+            if (objeto != null && objeto.TryGetComponent<Renderer>(out var renderer))
+            {
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+                renderer.receiveShadows = false;
+                renderer.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+            }
 
         // La caja que Unity usa para saber si una malla animada está a la vista se calcula en
         // la pose de reposo; si una animación lleva las manos fuera de esa caja (los brazos en
@@ -189,6 +203,12 @@ public class ImportadorArte : AssetPostprocessor
         {
             if (malla.sharedMesh == null)
                 continue;
+            if (soloSombra.Contains(malla.gameObject))
+            {
+                // Se mueve con Elías: ni colisión ni luz precalculada.
+                GameObjectUtility.SetStaticEditorFlags(malla.gameObject, 0);
+                continue;
+            }
             if (soloColision.Contains(malla.gameObject))
             {
                 // Se choca con ella pero no se ve, ni entra en la luz precalculada.

@@ -358,7 +358,7 @@ public class Elias : MonoBehaviour
 
         // Lo que la mano agarra (la pista dice con qué mano, desde cuándo y, si lo suelta, hasta
         // cuándo) la sigue mientras la tiene: así tiembla con ella. Antes y después, sigue su
-        // pista como la puerta (la taza vuelve a su lugar en el fregadero).
+        // pista como la puerta (la taza vuelve a su lugar en la encimera).
         var enLaMano = new Matrix4x4?[objetos.Length];
         bool hayManos = System.Array.Exists(pistas, p => p != null && !string.IsNullOrEmpty(p.mano));
         for (float t = 0f; ; t += Time.deltaTime)

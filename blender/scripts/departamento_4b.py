@@ -1093,7 +1093,9 @@ def sala(M):
     # Version 'efecto': como era antes
     use("Efecto")
     back_cushion("cojin_respaldo_2", 1.56, 2.38)
-    chair("silla_2", (3.78, 3.2, 0.0), (0, 0, R(90)), M)
+    # Frente a la otra, del lado de la entrada: al costado de la mesa cortaba el paso entre la sala
+    # y el pasillo
+    chair("silla_2", (4.36, 2.56, 0.0), (0, 0, R(174)), M)
     floor_lamp("lampara", (0.28, 3.95, 0.0), (0, 0, 0), M)
     curtain("cortina_sala_1", "y", 0.0, 1, 1.18, 1.60, 0.75, 2.35, M["cortina"])
     curtain("cortina_sala_2", "y", 0.0, 1, 2.50, 2.92, 0.75, 2.35, M["cortina"])
@@ -1172,7 +1174,9 @@ def cocina(M):
     ], M)
     for i in range(3):  # platos sucios en el fregadero
         cyl(f"plato_{i}", (6.86 + 0.01 * i, 0.84 - 0.008 * i, 0.715 + 0.014 * i), 0.11, 0.012, M["porcelana"], seg=10)
-    cyl("taza_1", (6.78, 1.08, 0.715), 0.04, 0.09, M["porcelana"])
+    # La taza que usa Elias (tomar_agua), en la encimera, a la izquierda del fregadero: adentro
+    # del fregadero, el brazo atravesaba el mueble al ir a buscarla, o tenia que doblarse raro
+    cyl("taza_1", (6.74, 1.33, 0.90), 0.04, 0.09, M["porcelana"])
     cyl("taza_2", (6.98, 1.10, 0.715), 0.04, 0.09, M["porcelana"], rot=(R(70), 0, R(30)))
     cyl("olla", (6.76, 2.10, 0.892), 0.10, 0.12, M["metal_oscuro"], seg=10)
     bottle("botella_cocina_1", (6.72, 0.30, 0.90), M["vidrio_verde"])
@@ -1295,9 +1299,11 @@ def bano(M):
     cyl("frasco_1", (5.22, 5.94, 0.90), 0.018, 0.06, M["frasco"], seg=6)
     cyl("frasco_2", (5.27, 5.95, 0.90), 0.018, 0.06, M["frasco"], rot=(R(90), 0, R(40)), seg=6)
 
-    # La silla atrancando la puerta del bano desde el pasillo: el respaldo,
-    # inclinado, queda bajo la manija.
-    chair("silla_atrancada", (3.92, 5.20, 0.0), (R(-25), 0, 0), M, pivot=(0, 0.2, 0))
+    # La silla atrancando la puerta del bano desde el pasillo: el respaldo, un poco inclinado,
+    # queda bajo la manija (su pata izquierda, justo debajo). Poco inclinada y corrida hacia el
+    # este, para que deje pasar a Elias (44 cm de ancho) a la puerta del dormitorio: con 25 grados
+    # ocupaba 76 cm del pasillo, que tiene 1,3 m de fondo.
+    chair("silla_atrancada", (4.00, 5.435, 0.0), (R(-10), 0, 0), M, pivot=(0, 0.2, 0))
 
 
 def backdrops(M):

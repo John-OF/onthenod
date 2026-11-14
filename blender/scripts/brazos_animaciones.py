@@ -20,7 +20,7 @@ Clips (30 cuadros por segundo):
   sacar_dosis         4.0 s: se arrodilla junto al colchon, apoya la izquierda, saca de abajo
                       la media con la jeringa y la levanta frente a la cara (la dosis de la
                       Noche 1; en Unity sigue un corte a negro)
-  tomar_agua          8.6 s: en el fregadero de la cocina, toma con la izquierda la taza sucia,
+  tomar_agua          8.6 s: frente al fregadero, toma con la izquierda la taza sucia de la encimera,
                       la pone bajo la llave, abre el agua con la derecha (la manija en cruz), la
                       cierra, bebe y deja la taza donde estaba (Noche 1, el tutorial)
   tomar_cuaderno      3.6 s: se agacha frente a la mesa de centro, toma el cuaderno por el borde
@@ -385,7 +385,7 @@ KNOB_REL = Vector((0.065, -0.69, 1.01))     # perilla (lado del pasillo) respect
 DOOR_REST = -28.0                           # asi quedo entreabierta en el 4B
 HS = {}                                     # auricular: centro y matriz en reposo
 # Lo que la mano toma en un clip (la jeringa de la mesa de centro, la dosis bajo el colchon, la
-# taza del fregadero, el cuaderno): el punto por donde lo agarra y su matriz en reposo.
+# taza de la encimera, el cuaderno): el punto por donde lo agarra y su matriz en reposo.
 AGARRABLES = {}
 # La llave del fregadero: la manija en cruz (gira para abrir) y el chorro (ver departamento_4b.py)
 MANIJA, CHORRO = "llave_agua_manija", "chorro_agua"
@@ -677,10 +677,11 @@ AGUA = (2.45, 4.20)  # cuando corre el agua en tomar_agua (segundos)
 
 def clip_tomar_agua():
     """El agua de la Noche 1 (el tutorial, seccion 5): parado frente al fregadero de la cocina,
-    toma con la izquierda la taza sucia que esta en el fregadero, la pone bajo el pico de la llave,
-    abre el agua con la derecha (la manija en cruz, un cuarto de vuelta), la cierra cuando la taza
-    se llena, se endereza y bebe echando la cabeza atras. Despues deja la taza donde estaba."""
-    taza = AGARRABLES["taza_1"]["agarre"]          # el centro de la taza en el fregadero
+    toma con la izquierda la taza sucia que esta en la encimera, a la izquierda del fregadero, la
+    pone bajo el pico de la llave, abre el agua con la derecha (la manija en cruz, un cuarto de
+    vuelta), la cierra cuando la taza se llena, se endereza y bebe echando la cabeza atras.
+    Despues deja la taza donde estaba."""
+    taza = AGARRABLES["taza_1"]["agarre"]          # el centro de la taza, en la encimera
     bajo_pico = Vector((PICO.x, PICO.y, 0.975))    # la taza bajo el chorro
     manija = bpy.data.objects[MANIJA].matrix_world.translation + Vector((0, 0, 0.02))
 
@@ -706,12 +707,16 @@ def clip_tomar_agua():
             return Matrix.Rotation(R(manija_angulo(t)), 3, "Z") @ base
         return pose_world(lambda t: manija + Vector((0, 0, up)), r_fn, (0.6, -0.2, -1.0), cur)
 
+    # La taza esta en la encimera, a la izquierda del fregadero: la mano sube por delante del
+    # mueble, pasa por encima del borde y la toma de costado
     left = [
         (0.0, pose_hang(-1)),
-        (0.85, cup(taza, up=0.06, cur=OPEN)),
+        (0.50, cup(taza + Vector((-0.20, 0.0, 0.0)), up=0.10, cur=OPEN)),   # por encima del borde
+        (0.85, cup(taza, up=0.05, cur=OPEN)),
         (1.05, cup(taza, cur=OPEN)),
         (1.25, cup(taza)),                          # la agarra
-        (1.45, cup(taza, up=0.06)),
+        (1.45, cup(taza, up=0.09)),                 # la levanta: pasa sobre el borde del fregadero
+        (1.78, cup(Vector((6.87, 1.14, 1.03)))),
         (2.05, cup(bajo_pico)),                     # bajo el chorro
         (4.40, cup(bajo_pico)),
         (4.65, cup(bajo_pico + Vector((-0.12, 0.02, 0.0)))),   # la saca de abajo del pico
@@ -723,6 +728,7 @@ def clip_tomar_agua():
         (7.45, cup(taza)),                          # la deja
         (7.60, cup(taza, cur=OPEN)),
         (7.80, cup(taza, up=0.05, cur=OPEN)),
+        (8.10, cup(taza + Vector((-0.20, 0.0, 0.0)), up=0.10, cur=OPEN)),
         (8.60, pose_hang(-1)),
     ]
     right = [
@@ -736,13 +742,14 @@ def clip_tomar_agua():
         (5.10, pose_hang(1)),
         (8.60, pose_hang(1)),
     ]
-    # Inclinado sobre el fregadero (la llave queda al fondo: para alcanzarla se inclina mas); se
-    # endereza para beber y se vuelve a inclinar para dejar la taza
-    head = [(0.0, (6.25, 0.98, 1.58), -90.0, -30.0), (0.80, (6.45, 1.00, 1.38), -80.0, -58.0),
-            (1.30, (6.45, 1.00, 1.38), -80.0, -56.0), (2.00, (6.60, 0.98, 1.32), -92.0, -34.0),
+    # Inclinado sobre la encimera, mirando la taza (a su izquierda); despues sobre el fregadero
+    # (la llave queda al fondo: para alcanzarla se inclina mas); se endereza para beber y se
+    # vuelve a inclinar para dejar la taza
+    head = [(0.0, (6.25, 0.98, 1.58), -90.0, -30.0), (0.80, (6.45, 1.04, 1.38), -68.0, -58.0),
+            (1.30, (6.45, 1.04, 1.38), -68.0, -56.0), (2.00, (6.60, 0.98, 1.32), -92.0, -34.0),
             (4.45, (6.60, 0.98, 1.32), -92.0, -33.0), (5.20, (6.30, 0.98, 1.56), -90.0, -4.0),
             (6.25, (6.29, 0.98, 1.57), -90.0, 18.0), (6.70, (6.30, 0.98, 1.56), -88.0, -10.0),
-            (7.40, (6.43, 1.00, 1.40), -80.0, -55.0), (7.80, (6.43, 1.00, 1.40), -80.0, -52.0),
+            (7.40, (6.43, 1.04, 1.40), -68.0, -55.0), (7.80, (6.43, 1.04, 1.40), -68.0, -52.0),
             (8.60, (6.27, 0.98, 1.57), -88.0, -25.0)]
     lean = [(0.0, (0, 0, 0)), (0.8, (0, 0.16, -0.04)), (1.3, (0, 0.16, -0.04)), (2.0, (0, 0.20, -0.04)),
             (4.45, (0, 0.20, -0.04)), (5.2, (0, 0.02, 0)), (6.7, (0, 0.02, 0)), (7.4, (0, 0.16, -0.04)),
@@ -1672,8 +1679,8 @@ def setup_scene():
     HS["center"], HS["rest"] = c, hs.matrix_world.copy()
 
     # Lo que la mano agarra. La jeringa de la mesa de centro, por el medio del cuerpo; la dosis
-    # bajo el colchon, por la parte de la media que asoma (cerca de la punta); la taza del
-    # fregadero, por su centro (la mano la rodea); el cuaderno, por el borde de adelante, sobre
+    # bajo el colchon, por la parte de la media que asoma (cerca de la punta); la taza de la
+    # encimera, por su centro (la mano la rodea); el cuaderno, por el borde de adelante, sobre
     # la tapa.
     body = bpy.data.objects["jeringa_mesa_cuerpo"]
     co = [body.matrix_world @ v.co for v in body.data.vertices]

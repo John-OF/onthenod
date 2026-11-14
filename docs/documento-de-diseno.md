@@ -481,7 +481,7 @@ Primer asset del juego (18 de octubre de 2026). Se generan con `blender/scripts/
 | `telefono_colgar` | 1,8 s | Devuelve el auricular a la base y baja la mano. |
 | `tomar_jeringa` | 3,4 s | Una dosis sobre una mesa (20 de octubre de 2026): se agacha frente a la mesa de centro, toma la jeringa con la derecha y la levanta frente a la cara. Ya no es la dosis de la Noche 1; queda para las dosis que estén sobre una mesa. |
 | `sacar_dosis` | 4 s | La dosis de la Noche 1 (23 de octubre de 2026): se arrodilla junto al colchón del dormitorio, apoya la izquierda en el borde, saca de abajo la media con la jeringa y la levanta frente a la cara: por la boca de la media asoma la jeringa. En el juego sigue un corte a negro. |
-| `tomar_agua` | 8,6 s | El agua de la Noche 1 (23 de octubre de 2026). Frente al fregadero de la cocina, toma con la izquierda la taza sucia que está en el fregadero, la pone bajo la llave y abre el agua con la derecha (la manija en cruz gira 70°). Cuando la taza se llena, cierra, se endereza y bebe echando la cabeza atrás. Después se vuelve a inclinar y deja la taza donde estaba. |
+| `tomar_agua` | 8,6 s | El agua de la Noche 1 (23 de octubre de 2026). Frente al fregadero de la cocina, toma con la izquierda la taza sucia que está en la encimera, al lado del fregadero, la pone bajo la llave y abre el agua con la derecha (la manija en cruz gira 70°). Cuando la taza se llena, cierra, se endereza y bebe echando la cabeza atrás. Después se vuelve a inclinar y deja la taza donde estaba. |
 | `tomar_cuaderno` | 3,6 s | El cuaderno (23 de octubre de 2026): se agacha frente a la mesa de centro, toma el cuaderno por el borde de adelante y lo levanta frente a la cara, con la tapa hacia él. En el juego sigue un corte a negro: Elías escribe y se guarda la partida. |
 | `recoger_mesa` | 3 s | Limpiar los rastros del consumo (23 de octubre de 2026): se agacha frente a la mesa de centro, recoge algo chico con la derecha y lo guarda (la mano baja fuera de cuadro). Se hizo con la jeringa de la mesa; en el juego sirve para cualquier rastro de la mesa. |
 | `recoger_piso` | 3,4 s | Igual, de rodillas y del piso. Se hizo con la jeringa del piso de la sala. |
@@ -496,7 +496,7 @@ Primer asset del juego (18 de octubre de 2026). Se generan con `blender/scripts/
 
 - **Tomar algo chico:** la mano lo agarra con una pinza y, desde ese momento, lo lleva. Como los brazos van pegados a la cabeza, al mirar hacia abajo los hombros se van hacia atrás: para llegar a la mesa de centro, la cabeza se inclina sobre el borde, y para llegar abajo del colchón, que está en el piso, baja hasta 62 cm (de rodillas e inclinado).
 - **La media en la mano:** se agarra por la punta, con los dedos a lo largo de la media. Al levantarla, los dedos apuntan hacia arriba y la palma hacia la cara, así que la media queda parada y se ve de costado, con la jeringa arriba.
-- **La taza:** la izquierda la rodea por su costado, con el pulgar arriba. La llave está al fondo del fregadero: para alcanzar la manija, Elías se inclina sobre el borde de la encimera, con los ojos a 1,32 m. Para beber, la taza se ve un poco más adelante de la boca que en la realidad (si no, quedaría fuera de cuadro) y se inclina hacia la cara mientras la cabeza se echa atrás. La mano la suelta en el mismo lugar donde la tomó, así que la taza vuelve exacta a su lugar.
+- **La taza:** está en la encimera, a la izquierda del fregadero (14 de noviembre de 2026). La izquierda sube por delante del mueble, pasa por encima del borde y la rodea por su costado, con el pulgar arriba; el brazo entra a la imagen desde abajo. Antes la taza estaba dentro del fregadero, que es hondo: con la mano de costado el antebrazo atravesaba la pared de adelante (unos 9 cm), y para entrar por arriba el codo tenía que salir tanto hacia el costado que el brazo se veía doblado en ángulo recto desde el borde de la imagen. Se comprobó cuadro por cuadro, contando los vértices de los brazos que quedan dentro del mueble a la vista de la cámara: ninguno. La llave está al fondo del fregadero: para alcanzar la manija, Elías se inclina sobre el borde de la encimera, con los ojos a 1,32 m. Para beber, la taza se ve un poco más adelante de la boca que en la realidad (si no, quedaría fuera de cuadro) y se inclina hacia la cara mientras la cabeza se echa atrás. La mano la suelta en el mismo lugar donde la tomó, así que la taza vuelve exacta a su lugar.
 - **El chorro:** solo se ve mientras corre el agua (de 2,45 a 4,2 s). En las vistas previas se prende y apaga con el clip; en Unity lo prende el fregadero.
 - **El cuaderno en la mano:** la mano lo toma desde arriba, con la palma sobre la tapa. Al levantarlo, los dedos apuntan hacia arriba y el dorso hacia la cara: se ve la tapa, con la mano abajo, sobre el borde.
 - **Los clips de la Noche 2** se hicieron en el pasillo del 4º piso, que está en las mismas coordenadas que el 4B: el script trae de `pasillo_piso4.blend` la Polaroid, el auricular del teléfono público y, para las vistas previas de esos clips, el pasillo mismo con sus luces (con el 4C). En los de los escondites, la puerta del ropero y la del cuarto de limpieza siguen su propia pista, con el nombre de la puerta, y la mano va pegada a la manija o a la perilla mientras la mueve. La foto (8,8 × 10,7 cm, con el borde de abajo más ancho, como una Polaroid 600) la arma el script. El cable del teléfono público es una barra quieta: se esconde mientras el auricular no está colgado.
@@ -509,6 +509,17 @@ Primer asset del juego (18 de octubre de 2026). Se generan con `blender/scripts/
 - **Los cuatro estados** están en el JSON: la textura de cada uno y el valor de `consumido` (0, 0, 0,45 y 1; en Unity el *blendshape* va de 0 a 100). Los define `brazos_primera_persona.py`, que los guarda en el `.blend`.
 - **La cámara de interacción:** el JSON trae, para cada clip y cuadro a cuadro, dónde está la cabeza (la cámara de Unity), y cómo se mueven la puerta del dormitorio, la manija de la llave, el auricular, la jeringa de la mesa, la dosis bajo el colchón, la taza y el cuaderno. La cabeza está en las coordenadas del 4B. La luz de los brazos y la cámara van relativas a la cabeza. La pista de lo que la mano agarra dice además con qué mano se agarra (la taza va en la izquierda), desde qué segundo y, si la suelta, hasta cuál: mientras tanto, Unity lo pega a esa mano, para que tiemble con ella; después vuelve a seguir su pista. El chorro de agua no va en el JSON: lo prende el fregadero de Unity.
 - **Comparación con Blender:** cuatro cuadros de las vistas previas (`anim_*_claves.png`), con la cámara, la puerta y el auricular siguiendo esas pistas y el temblor sumado. Cada píxel difiere en promedio entre 4 y 6 niveles de 255; las manos y los dedos coinciden, y lo único distinto es la luz que falta en el fondo del pasillo (la precalculada del 4B).
+
+### La sombra de Elías
+Hecho el 14 de noviembre de 2026. Se genera con `blender/scripts/sombra_elias.py`; se ve en `blender/renders/sombra_elias.png` (de frente y de tres cuartos).
+
+En primera persona Elías es solo dos brazos, y su sombra en el piso y en las paredes eran dos brazos flotando. Ahora la sombra la da un cuerpo entero muy simple, que no se dibuja.
+
+- **El cuerpo:** cabeza, cuello, torso, cadera, brazos colgando y piernas, hechos con 16 cajas (192 triángulos). Mide 1,73 m, con los ojos a 1,6 m, como Elías. Es flaco, como él. No tiene textura ni esqueleto: nunca se ve.
+- **En Unity:** `Assets/Art/SombraElias/sombra_elias.fbx`. En Blender lleva la propiedad `solo_sombra`: `ImportadorArte` lo deja sin dibujo, sin colisión y fuera de la luz precalculada, solo proyectando sombra. En la escena es `Sombra de Elias`, hijo de Elías.
+- **Cómo se mueve** (`SombraDeElias`, en Elías): va debajo de la cámara y gira con ella, no con Elías, porque al usar algo la cámara se va con la cabeza de Blender y Elías se queda donde estaba hasta que termina. Cuando la cámara baja (de rodillas frente al colchón, agachado frente a la mesa de centro), el cuerpo se achica con ella, hasta un 35 % de su altura.
+- **Los brazos de verdad ya no dan sombra** (`sinSombra` en `SombraDeElias`): colgaban de la cámara y su sombra se separaba del cuerpo al mirar hacia arriba o hacia abajo. La sombra muestra los brazos del cuerpo, que cuelgan quietos: cuando Elías abre una puerta o levanta la Polaroid, su sombra no mueve los brazos.
+- **Probado en Play:** con la luz de la sala a la espalda, la sombra de Elías en el piso y en la pared es la de una persona entera (cabeza, hombros y cuerpo), y el cuerpo no se ve ni desde afuera.
 
 ### Tomás
 Tercer asset (18 de octubre de 2026). Se genera con `blender/scripts/tomas.py`; los cinco estados están en `blender/renders/tomas_estados.png`.
@@ -597,7 +608,9 @@ Segundo asset (18 de octubre de 2026). Se genera con `blender/scripts/departamen
 | `4b_plano` | Vista desde arriba, sin techo. |
 
 **Detalles que cuentan la historia** (nunca se explican):
-- **La silla en la puerta del baño.** Falta una de las dos sillas del comedor: Elías la usó para trabar la puerta del baño, que abre hacia el pasillo. Bajo el efecto, la silla vuelve a la mesa.
+- **La silla en la puerta del baño.** Falta una de las dos sillas del comedor: Elías la usó para trabar la puerta del baño, que abre hacia el pasillo. Bajo el efecto, la silla vuelve a la mesa, frente a la otra.
+  - **Para que se pueda pasar** (14 de noviembre de 2026): la silla está apenas inclinada (10°), con el respaldo bajo la manija, y corrida hacia el este. Antes, inclinada 25°, ocupaba 76 cm del pasillo, que tiene 1,3 m de fondo, y tapaba el paso a la puerta del dormitorio. Ahora ocupa 56 cm y deja libre el lado de esa puerta. La puerta del baño sigue con la bisagra al este: si se cambiara de lado para correr más la silla, el día que se abra (Noche 5) su hoja quedaría delante de la del dormitorio.
+  - **Bajo el efecto,** la silla que vuelve a la mesa va del lado de la entrada, frente a la otra. Antes estaba al costado de la mesa, en el camino entre el pasillo y la sala.
 - **La luz bajo la puerta del baño.** Por debajo sale una línea de luz fría, aunque nadie abre esa puerta desde hace ocho meses.
 - **La marca de la foto.** En la sala hay un rectángulo de papel tapiz menos gastado y un clavo: ahí colgaba la foto familiar. Bajo el efecto, la foto está.
 - **El calendario** de la cocina quedó en el mes en que murió Tomás, con un día marcado en rojo.
@@ -606,7 +619,7 @@ Segundo asset (18 de octubre de 2026). Se genera con `blender/scripts/departamen
 - **La puerta de entrada por fuera** (24 de octubre de 2026): la placa con el «4B» y el lente de la mirilla, del lado del pasillo. La vuelta 1 de la Noche 2 depende de que se vea ese número (el 4D también dirá «4B»).
 - **El cuaderno** (donde se guarda la partida) está en la mesa de centro, junto a la cuchara quemada, la jeringa y el cinturón. Esa jeringa está vacía: es parte del desorden.
 - **Los rastros del consumo** (23 de octubre de 2026): la jeringa, la cuchara quemada, el cenicero con las colillas, el cinturón y el encendedor de la mesa de centro, la jeringa del piso de la sala y la que está junto al colchón. Cada uno es un solo objeto con el origen en su base: la cuchara, el cenicero y el cinturón juntan sus piezas bajo un vacío. Así Elías los recoge de una vez en el tutorial de la Noche 1 (ver *El 4B jugable*).
-- **La llave del fregadero** (23 de octubre de 2026). Tiene una manija en cruz que gira para abrir el agua, y un chorro que sale del pico y cae dentro de la taza que se pone abajo. El chorro no se ve en las vistas del 4B: aparece solo mientras Elías llena la taza (ver `tomar_agua` en *Brazos de Elías*). En el fregadero, entre los platos sucios, está la taza que usa.
+- **La llave del fregadero** (23 de octubre de 2026). Tiene una manija en cruz que gira para abrir el agua, y un chorro que sale del pico y cae dentro de la taza que se pone abajo. El chorro no se ve en las vistas del 4B: aparece solo mientras Elías llena la taza (ver `tomar_agua` en *Brazos de Elías*). La taza que usa está en la encimera, a la izquierda del fregadero (ver *La taza* en *Brazos de Elías*).
 - **La dosis bajo el colchón** (23 de octubre de 2026). Elías la escondió de sí mismo: una media blanca de franjas rojas con una jeringa adentro, metida bajo el borde del colchón que da al cuarto, cerca de la almohada. Solo asoma la punta de la media (6 cm, pálida contra el piso oscuro); la jeringa sale por la boca de la media, del lado de abajo del colchón, y no se ve hasta sacarla. Junto al colchón ya había una jeringa usada tirada.
 
 **Las dos versiones en una escena.** Los objetos están en colecciones: `Estructura` y `Muebles` (siempre), `Deterioro` (abstinencia) y `Efecto` (bajo el efecto). Paredes, pisos, techo y sofá tienen dos texturas, la sucia y la limpia (`*_limpio.png`). En Unity, cambiar de mundo es mostrar u ocultar un grupo de objetos y cambiar esas texturas.
@@ -693,12 +706,12 @@ Lo que cuesta queda registrado en `Partida`: los días limpio vuelven a 0 y suma
 - **Falta:** cargar la partida y que lo que Elías escribe cambie según lo que hizo y descubrió (6.8).
 
 **El agua** (sección 5; 23 de octubre de 2026) sale de la llave del fregadero de la cocina: es el «buscar agua» del tutorial de la Noche 1. Se usa mirando la llave o el fregadero:
-1. Elías toma con la izquierda la taza sucia del fregadero y la pone bajo la llave (el clip `tomar_agua`).
+1. Elías toma con la izquierda la taza sucia de la encimera, al lado del fregadero, y la pone bajo la llave (el clip `tomar_agua`).
 2. Abre el agua con la derecha: la manija chirría al girar y el chorro cae en la taza. El agua suena más aguda a medida que la taza se llena, y al cerrar caen dos gotas.
 3. Se endereza y bebe: se oyen tres tragos y el aire que sale después.
 4. Deja la taza donde estaba.
 
-- **Solo en la abstinencia:** la taza es parte del deterioro (bajo el efecto no hay platos ni tazas en el fregadero) y bajo el efecto Elías no tiene sed.
+- **Solo en la abstinencia:** la taza es parte del deterioro (bajo el efecto no hay platos ni tazas en el fregadero ni en la encimera) y bajo el efecto Elías no tiene sed.
 - **Para encontrarla:** la llave es demasiado fina para que la mirada la encuentre, así que una caja invisible cubre la llave y el fregadero (53 × 60 cm y 43 cm de alto).
 - **El chorro y los sonidos** los maneja `AguaInteractiva`, con los segundos del clip (los mismos que en `brazos_animaciones.py`). La manija, el agua y la taza suenan en el fregadero; los tragos, en la cabeza de Elías.
 - **Probado en Play** con la E, en cámara lenta: la taza sigue a la mano izquierda como en las vistas previas, el chorro aparece solo mientras corre el agua, la manija gira y vuelve, y al final la taza queda exacta en su lugar y Elías parado frente al fregadero.
@@ -915,7 +928,7 @@ Desde ahí, con el botón de sacar una foto (ver los controles en *El 4B jugable
 | `voz_eli_abreme` | La voz detrás de la puerta: «Eli, ábreme», apagada por la puerta. **Provisional.** |
 | `llave_manija` | La manija de la llave del fregadero al girar: el chirrido del metal que se pega y se suelta. |
 | `agua_taza` | El agua que cae en la taza mientras corre (1,75 s): burbujas y un tono que sube a medida que la taza se llena, con las cañerías viejas abajo. Al cerrar, dos gotas. |
-| `taza_loza` | La taza de loza contra el fregadero de metal, al tomarla y al dejarla. |
+| `taza_loza` | La taza de loza contra el fregadero de metal, al tomarla y al dejarla. Desde el 14 de noviembre de 2026 la taza está en la encimera y el sonido es el mismo. |
 | `beber` | Tres tragos y el aire que sale por la nariz después. |
 | `ambiente_ciudad` | La ciudad de noche, lejos: un rumor grave y dos autos que pasan. 40 s en bucle, sin saltos. |
 | `zumbido_fluorescente` | El fluorescente de la cocina: el zumbido de 120 Hz del balasto y unos chasquidos del tubo. 4 s en bucle. |
@@ -966,7 +979,7 @@ Desde ahí, con el botón de sacar una foto (ver los controles en *El 4B jugable
 - Sofá, cama, mesa, sillas, refrigerador, tele vieja, ventanas tapadas con cartón y periódicos, basura, botellas.
 
 **Personajes**
-- Elías: brazos en primera persona (**hecho**: cuatro estados, ya exportados a Unity con sus clips; ver sección 10) y cuerpo completo para espejos y cinemáticas.
+- Elías: brazos en primera persona (**hecho**: cuatro estados, ya exportados a Unity con sus clips; ver sección 10), un cuerpo simple que solo da su sombra (**hecho**; ver *La sombra de Elías* en la sección 10) y cuerpo completo para espejos y cinemáticas.
 - Tomás vivo y muerto (**hecho**: un modelo con cinco estados, del vivo sonriente a la calavera, ya exportado a Unity como *Humanoid*; ver sección 10).
 - Doña Carmen y su plato tapado (**hecho**: dos vestuarios y las vistas por la mirilla, ya exportada a Unity como *Humanoid*; ver sección 10). En la demo solo se ve por la mirilla. Su plato, frente al 4B en la Noche 2, se puede comer (**hecho**; ver *El plato de Doña Carmen* en la sección 10).
 
