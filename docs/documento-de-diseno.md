@@ -231,6 +231,7 @@ Cada capítulo es una noche. Entre noches, Elías despierta en el 4B y escribe e
 - Golpes en la puerta. Por la mirilla no hay nadie. Una voz: *«Eli, ábreme»*. Al abrir, el pasillo.
 
 ### Noche 2 — El pasillo
+- **Entre la Noche 1 y la 2** (decidido el 25 de octubre de 2026): la Noche 1 termina con el pasillo vacío al abrir la puerta. Sobre el negro, lo que Elías escribe en el cuaderno, y despierta en el colchón del 4B. Doña Carmen toca suave y deja el plato (6.10); por la mirilla no hay nadie. Al abrir, el pasillo.
 - Estilo P.T.: el pasillo del 4º piso se repite. En cada vuelta algo cambia (una puerta de más, un número distinto, una mancha que crece). Para avanzar hay que notar la diferencia.
 - Elías encuentra la cámara Polaroid de Tomás. La primera foto muestra una puerta que a simple vista no existe.
 - Primera aparición de Tomás muerto al fondo del pasillo, a contraluz del elevador. Primera persecución: huir y esconderse.
@@ -319,6 +320,7 @@ Un valor interno de 0 a 100 que nunca se muestra.
 - Mientras busca, cuenta en voz alta como en las escondidas de niños: *«…ocho, nueve, diez. ¡Listo o no, ahí voy!»* (en inglés: *"Ready or not, here I come!"*). Al llegar a diez, sale a buscarte.
 - Esconderse en clósets, bajo la cama o detrás de puertas; contener la respiración (más difícil con abstinencia alta).
 - Si te atrapa: un destello del recuerdo de aquella noche y vuelves al último punto de guardado.
+- **En la demo** (26 de octubre de 2026; ver *La vuelta 5* en *Pasillo del 4º piso*, sección 10): el punto de guardado de la primera persecución es el comienzo de la vuelta 5. Si Tomás atrapa a Elías, Elías vuelve al pie de la escalera A y Tomás, a contar frente al elevador. Escondido, Tomás no lo ve, salvo que lo haya visto meterse: entonces va derecho al escondite y lo saca. Todavía no se puede contener la respiración.
 
 ### 6.8 Guardar: el cuaderno
 - Se guarda escribiendo en el cuaderno de Elías, en el 4B y en algunos puntos seguros.
@@ -483,17 +485,26 @@ Primer asset del juego (18 de octubre de 2026). Se generan con `blender/scripts/
 | `tomar_cuaderno` | 3,6 s | El cuaderno (23 de octubre de 2026): se agacha frente a la mesa de centro, toma el cuaderno por el borde de adelante y lo levanta frente a la cara, con la tapa hacia él. En el juego sigue un corte a negro: Elías escribe y se guarda la partida. |
 | `recoger_mesa` | 3 s | Limpiar los rastros del consumo (23 de octubre de 2026): se agacha frente a la mesa de centro, recoge algo chico con la derecha y lo guarda (la mano baja fuera de cuadro). Se hizo con la jeringa de la mesa; en el juego sirve para cualquier rastro de la mesa. |
 | `recoger_piso` | 3,4 s | Igual, de rodillas y del piso. Se hizo con la jeringa del piso de la sala. |
+| `tomar_polaroid` | 4,1 s | La Polaroid de Tomás (25 de octubre de 2026; Noche 2, vuelta 3): parado frente al teléfono público, toma con la derecha la cámara de la repisa, por arriba, la levanta frente a la cara (se le ve el lente) y la guarda. |
+| `sacar_foto` | 9 s | Una foto (6.4): levanta la cámara con las dos manos frente al pecho y dispara a 1 s. La foto sale por la ranura de adelante; a 1,9 s la derecha la agarra por el borde de arriba y la izquierda baja la cámara. De 2,7 a 8,2 s Elías la mira mientras se revela, con la palma hacia él y la foto delante de la mano; después la guarda. Se hizo en el tramo corto; en Unity se lleva a donde esté Elías. |
+| `telefono_publico_contestar` | 2,4 s | El teléfono público del vestíbulo (vuelta 3): descuelga con la izquierda el auricular, que cuelga al costado izquierdo de la caja, y se lo lleva a la oreja izquierda. |
+| `telefono_publico_colgar` | 1,8 s | Lo vuelve a colgar en el gancho. |
+| `esconderse_ropero` | 4,4 s | El ropero del 4C (26 de octubre de 2026; vuelta 5): abre con la derecha la puerta entreabierta del ropero, se mete, se da vuelta y la cierra desde adentro, casi del todo (14°). Termina mirando por la rendija, hacia el cuarto. |
+| `salir_ropero` | 3,2 s | Empuja la puerta desde adentro, sale al cuarto y la puerta vuelve a quedar entreabierta. |
+| `esconderse_limpieza` | 4,6 s | El cuarto de limpieza: empuja con la izquierda la puerta de celosía, entra hasta el rincón del fondo, fuera del recorrido de la hoja, se da vuelta y la cierra con la derecha. Queda mirando el tramo corto entre las tablillas. |
+| `salir_limpieza` | 3,6 s | Tira de la puerta hacia sí con la derecha, retrocediendo para que la hoja pase, y sale al tramo corto. La puerta vuelve a cerrarse. |
 
 - **Tomar algo chico:** la mano lo agarra con una pinza y, desde ese momento, lo lleva. Como los brazos van pegados a la cabeza, al mirar hacia abajo los hombros se van hacia atrás: para llegar a la mesa de centro, la cabeza se inclina sobre el borde, y para llegar abajo del colchón, que está en el piso, baja hasta 62 cm (de rodillas e inclinado).
 - **La media en la mano:** se agarra por la punta, con los dedos a lo largo de la media. Al levantarla, los dedos apuntan hacia arriba y la palma hacia la cara, así que la media queda parada y se ve de costado, con la jeringa arriba.
 - **La taza:** la izquierda la rodea por su costado, con el pulgar arriba. La llave está al fondo del fregadero: para alcanzar la manija, Elías se inclina sobre el borde de la encimera, con los ojos a 1,32 m. Para beber, la taza se ve un poco más adelante de la boca que en la realidad (si no, quedaría fuera de cuadro) y se inclina hacia la cara mientras la cabeza se echa atrás. La mano la suelta en el mismo lugar donde la tomó, así que la taza vuelve exacta a su lugar.
 - **El chorro:** solo se ve mientras corre el agua (de 2,45 a 4,2 s). En las vistas previas se prende y apaga con el clip; en Unity lo prende el fregadero.
 - **El cuaderno en la mano:** la mano lo toma desde arriba, con la palma sobre la tapa. Al levantarlo, los dedos apuntan hacia arriba y el dorso hacia la cara: se ve la tapa, con la mano abajo, sobre el borde.
+- **Los clips de la Noche 2** se hicieron en el pasillo del 4º piso, que está en las mismas coordenadas que el 4B: el script trae de `pasillo_piso4.blend` la Polaroid, el auricular del teléfono público y, para las vistas previas de esos clips, el pasillo mismo con sus luces (con el 4C). En los de los escondites, la puerta del ropero y la del cuarto de limpieza siguen su propia pista, con el nombre de la puerta, y la mano va pegada a la manija o a la perilla mientras la mueve. La foto (8,8 × 10,7 cm, con el borde de abajo más ancho, como una Polaroid 600) la arma el script. El cable del teléfono público es una barra quieta: se esconde mientras el auricular no está colgado.
 - **Cámara de interacción:** abrir una puerta o contestar el teléfono mueve la cámara a un punto fijo frente al objeto (inclinado sobre la mesita, frente a la perilla), y desde ahí corre la animación. Así la mano siempre llega al objeto.
 - **Luz de los brazos:** una luz tenue pegada a la cámara, que solo ilumina los brazos, para que se lean en los cuartos oscuros.
 
 **En Unity** (19 de octubre de 2026). Los exporta `brazos_animaciones.py` (no `brazos_primera_persona.py`), porque es el que junta el modelo con los clips: `Assets/Art/BrazosElias/` tiene `brazos_elias.fbx`, las cuatro texturas y `brazos_elias_escena.json`. La escena de prueba es `Assets/Scenes/PruebaBrazosElias.unity`: el 4B con los brazos colgando de la cámara.
-- **El FBX:** esqueleto genérico con su *Avatar*, la malla con la forma `consumido` y los catorce clips (`reposo`, `temblor`, `mirar_manos`, `abrir_puerta`, `telefono_contestar`, `telefono_colgar`, `tomar_jeringa`, `sacar_dosis`, `tomar_agua`, `tomar_cuaderno`, `recoger_mesa`, `recoger_piso`, `empujar_puerta` y la pose `mirar_brazos`). `reposo` y `temblor` van en bucle. Cuando se agrega un clip, hay que sumarlo a la lista `clips` del componente `BrazosElias` de la escena.
+- **El FBX:** esqueleto genérico con su *Avatar*, la malla con la forma `consumido` y los veintidós clips (`reposo`, `temblor`, `mirar_manos`, `abrir_puerta`, `telefono_contestar`, `telefono_colgar`, `tomar_jeringa`, `sacar_dosis`, `tomar_agua`, `tomar_cuaderno`, `recoger_mesa`, `recoger_piso`, `empujar_puerta`, `tomar_polaroid`, `sacar_foto`, `telefono_publico_contestar`, `telefono_publico_colgar`, `esconderse_ropero`, `salir_ropero`, `esconderse_limpieza`, `salir_limpieza` y la pose `mirar_brazos`). `reposo` y `temblor` van en bucle. Cuando se agrega un clip, hay que sumarlo a la lista `clips` del componente `BrazosElias` de la escena.
 - **El temblor:** va en una capa aditiva. El clip trae un cuadro de reposo antes del primero, y Unity lo usa como referencia de la capa; así el temblor se suma sin mover la pose de base.
 - **Los cuatro estados** están en el JSON: la textura de cada uno y el valor de `consumido` (0, 0, 0,45 y 1; en Unity el *blendshape* va de 0 a 100). Los define `brazos_primera_persona.py`, que los guarda en el `.blend`.
 - **La cámara de interacción:** el JSON trae, para cada clip y cuadro a cuadro, dónde está la cabeza (la cámara de Unity), y cómo se mueven la puerta del dormitorio, la manija de la llave, el auricular, la jeringa de la mesa, la dosis bajo el colchón, la taza y el cuaderno. La cabeza está en las coordenadas del 4B. La luz de los brazos y la cámara van relativas a la cabeza. La pista de lo que la mano agarra dice además con qué mano se agarra (la taza va en la izquierda), desde qué segundo y, si la suelta, hasta cuál: mientras tanto, Unity lo pega a esa mano, para que tiemble con ella; después vuelve a seguir su pista. El chorro de agua no va en el JSON: lo prende el fregadero de Unity.
@@ -517,11 +528,21 @@ Tercer asset (18 de octubre de 2026). Se genera con `blender/scripts/tomas.py`; 
 - **Una textura de 256×256 por estado**, y dos *blendshapes*: `descompuesto` (adelgaza el cuerpo y hunde las mejillas) y `calavera` (hunde las cuencas y la nariz). En Unity, cambiar de estado es cambiar la textura y mover esos dos valores.
 - **La Polaroid** es un objeto aparte, pegado al pecho: se muestra solo en el estado 0.
 - **Poses incluidas:** `de_pie`, `muerto_de_pie` (encorvado, hombros caídos, la cabeza ladeada), `sentado` y `sentado_muerto`.
+- **Animaciones de Tomás muerto** (26 de octubre de 2026; las escondidas de la vuelta 5): hechas con el script, como las de los brazos de Elías, a partir de `muerto_de_pie`. Van en bucle y en el lugar (el pie apoyado va hacia atrás a la velocidad del paso, así en Unity no patina): lo mueve la navegación. Seis cuadros de cada una, en el estado 2, en `blender/renders/tomas_animaciones.png`, y todas seguidas en `tomas_animaciones.mp4`.
+
+| Animación | Ciclo | Qué hace |
+|---|---|---|
+| `contar` | 4 s | De espaldas al pasillo, la cabeza gacha y las manos sobre la cara. Con cada número (uno por segundo) cabecea un poco. |
+| `buscar` | 4 s | Parado, gira la cabeza despacio a un lado y al otro, y el torso la acompaña. |
+| `caminar_muerto` | 1,8 s | Camina lento (0,5 m/s), encorvado, con la cabeza colgando y la pierna derecha que se arrastra: casi no la levanta. |
+| `perseguir` | 1,2 s | Lo mismo, más rápido (1 m/s), inclinado y con los brazos hacia adelante. |
+
 - **Pruebas en escena:** `tomas_sofa.png` y `tomas_sofa_muerto.png` son la misma toma del 4B, vivo y muerto en el mismo lugar ("al voltear, ya no está"). `tomas_pasillo.png` es la prueba de estilo del pasillo con Tomás muerto en lugar de la silueta.
 
 **En Unity** (20 de octubre de 2026). `tomas.py` lo exporta al final (o solo eso, sin rehacer texturas ni renders, con `-- blender --solo-unity`): `Assets/Art/Tomas/` tiene `tomas.fbx`, las cinco texturas y `tomas_escena.json`.
 - **Humanoid:** Unity reconoce los 22 huesos por sus nombres de Mixamo y arma el *Avatar* con la pose en T del esqueleto de Blender, así que las animaciones de Mixamo le sirven tal cual. En Blender, Tomás mira hacia −Y, que en Unity es −Z; el exportador lo gira 180° para que mire hacia +Z, como pide Unity.
 - **Las cuatro poses** son clips de un cuadro (`de_pie`, `muerto_de_pie`, `sentado` y `sentado_muerto`) y quedan fijas: el cuerpo queda a la altura y en el lugar de Blender (sentado, la cadera baja hasta el sofá).
+- **Las cuatro animaciones** (`contar`, `buscar`, `caminar_muerto` y `perseguir`) van en bucle y, como las poses, sin mover ni girar el personaje: las usa `TomasEnElPasillo` (ver *La vuelta 5* en *Pasillo del 4º piso*).
 - **Los cinco estados** (`estado0` a `estado4`) están en el JSON: la textura, el valor de `descompuesto` y de `calavera` (en Unity, de 0 a 100) y, en `objetos_ocultos`, la Polaroid, que solo se ve en el estado 0. El FBX queda en el estado 1, con la Polaroid incluida.
 - **Comparación con Blender:** las tres pruebas en escena, recreadas en las escenas de prueba del 4B y del pasillo, con Tomás en el mismo lugar, pose y estado. La cadera, las manos y los pies quedan en los mismos puntos que en Blender. En el sofá, vivo y muerto, la zona de Tomás difiere en promedio 2 niveles de 255. En el pasillo difiere 11, pero esa zona ya difería 10,5 sin él: es la bruma del fluorescente del fondo (ver *Estilo PS1 en Unity*).
 
@@ -607,6 +628,7 @@ Primer recorrido jugable (20 de octubre de 2026): `Assets/Scenes/Departamento4B.
 | Caminar | W, A, S, D o las flechas | palanca izquierda |
 | Mirar | mouse | palanca derecha |
 | Usar | E | botón de arriba |
+| Sacar una foto (con la Polaroid) | clic izquierdo o Enter | botón de la izquierda |
 
 - **Caminar:** a 1,3 m/s, con los ojos a 1,6 m, la altura de la cabeza en las animaciones de Blender. Elías choca con paredes y muebles, y pisa la ropa, los cojines caídos y los papeles del piso sin subirse a ellos (ver *Importación* en *Estilo PS1 en Unity*). Todavía no corre ni se agacha (6.1).
 - **Usar:** se mira algo a menos de 1,4 m y se aprieta Usar. Lo que está en el piso se alcanza desde más lejos, porque los ojos están a 1,6 m: la dosis bajo el colchón, desde 2 m (el campo `alcance` de `Interactuable`).
@@ -620,8 +642,9 @@ Primer recorrido jugable (20 de octubre de 2026): `Assets/Scenes/Departamento4B.
   - la llave del fregadero de la cocina: llena una taza y bebe (ver *El agua*);
   - los rastros del consumo: los de la mesa de centro desde 1,8 m y los del piso desde 2 m (ver *El tutorial*);
   - la mirilla de la puerta de entrada: mira por ella hasta que se vuelve a apretar Usar;
-  - la puerta de entrada, solo al final de la Noche 1 (ver *La Noche 1*);
-  - en el pasillo del 4º piso, la puerta entreabierta del 4C, la de arriba de la escalera B, la de abajo de la escalera A y la del cuarto de limpieza (ver *Pasillo del 4º piso*).
+  - la puerta de entrada, al final de la Noche 1 y cuando toca Doña Carmen al empezar la Noche 2 (ver *La Noche 1* y *Entre la Noche 1 y la Noche 2*);
+  - en el pasillo del 4º piso, la puerta entreabierta del 4C, la de arriba de la escalera B, la de abajo de la escalera A (estas dos se cierran solas) y la del cuarto de limpieza (ver *Pasillo del 4º piso*);
+  - el plato de Doña Carmen, frente al 4B en la Noche 2, desde 2 m (ver *El plato de Doña Carmen* en *Pasillo del 4º piso*).
 
   Todos menos la mirilla corren con la cámara de interacción de los brazos (ver *Brazos de Elías*): la cámara va al punto donde empieza el clip y desde ahí sigue a la cabeza de Blender, mientras la puerta, el auricular, la dosis, la taza, la manija o el cuaderno siguen sus pistas. Comparadas en cámara lenta con las hojas de cuadros de Blender (`anim_*_claves.png`) y con las vistas previas, la mano agarra la perilla, el auricular, la jeringa, la media, la taza, la manija y el cuaderno igual que en Blender.
 - **Los brazos** cuelgan de la cámara, con el temblor sumado según la abstinencia. Su luz ilumina solo la capa de luz `Brazos`, y tampoco la niebla. Unity los anima aunque no se vean: si no, en reposo (fuera de cuadro) quedaban congelados y al empezar un clip nunca entraban en cuadro.
@@ -632,7 +655,7 @@ Primer recorrido jugable (20 de octubre de 2026): `Assets/Scenes/Departamento4B.
   - `Abstinencia` (con la respiración, los latidos y el sudor), `AmbienteSonoro`, `Partida` (lo que la partida va acumulando), `Guardado` (el archivo de la partida), `Fundido` (el corte a negro) y `TextoPS1` (el texto sobre la imagen);
   - `EstadosDelMundo`: los dos mundos;
   - `NocheUno`: el orden de la Noche 1, con el tutorial (`RastroInteractivo` y `Pensamientos`) y sus eventos en `AparicionTomas`, `GolpesEnLaPuerta`, `MirillaInteractiva`, `VistaMirilla` (la cámara con ojo de pez) y `PuertaDeEntrada`;
-  - `NocheDos`: el comienzo de la Noche 2, al abrir la puerta del 4B;
+  - `NocheDos`: el paso de la Noche 1 a la 2 y su comienzo, cada vez que se abre la puerta del 4B; `VueltasDelPasillo`: la vuelta y lo que cambia en cada una; `ComidaDeCarmen`: el plato de Doña Carmen;
   - `NieblaPorZonas`: qué luces iluminan la niebla según dónde está Elías.
 
 **La abstinencia** (6.2) es un valor oculto que empieza en 35 (la Noche 1 es el primer día sin consumir) y sube 1,5 por minuto. Se nota en el cuerpo de Elías, cada vez más:
@@ -662,10 +685,11 @@ Lo que cuesta queda registrado en `Partida`: los días limpio vuelven a 0 y suma
 3. Sobre el negro aparece lo que Elías escribe, los días limpio: «Día 1. No consumí.», o «Día 0.» si consumió. Se queda 3 segundos.
 4. La imagen vuelve: Elías está parado frente a la mesa de centro.
 
-- **Lo que se guarda:** la noche, la abstinencia (y si estaba bajo el efecto) y lo que lleva `Partida`: días limpio, dosis, Dependencia y llamadas contestadas y perdidas. Va en `partida.json`, en la carpeta de datos del juego (en Windows, `AppData\LocalLow\Junipshade\On the Nod\`, dentro de la carpeta del usuario). Se escribe primero en un archivo aparte y después se cambia por el anterior: si el juego se cierra a mitad de camino, la partida de antes queda entera. Por ahora solo se guarda; se cargará desde el menú, cuando exista.
+- **Lo que se guarda:** la noche, la abstinencia (y si estaba bajo el efecto) y lo que lleva `Partida`: días limpio, dosis, Dependencia, llamadas contestadas y perdidas, Verdad, platos de Doña Carmen comidos y la vuelta del pasillo en la Noche 2. Va en `partida.json`, en la carpeta de datos del juego (en Windows, `AppData\LocalLow\Junipshade\On the Nod\`, dentro de la carpeta del usuario). Se escribe primero en un archivo aparte y después se cambia por el anterior: si el juego se cierra a mitad de camino, la partida de antes queda entera. Por ahora solo se guarda; se cargará desde el menú, cuando exista.
 - **El texto** lo dibuja `TextoPS1` (ver *Estilo PS1 en Unity*): 16 píxeles de alto en la imagen de 480×270, color crema sucio. La letra es provisional: la que trae Unity.
 - **Para encontrarlo:** se alcanza desde 1,8 m, porque está a 42 cm del piso; basta con pararse junto a la mesa de centro.
 - **Probado en Play** con la E, por los dos caminos: sin consumir («Día 1. No consumí.») y después de la dosis («Día 0.»). El archivo quedó con los valores de cada momento, también al sobrescribirse. Con el clip, el cuaderno sigue a la mano como en Blender y vuelve a la mesa.
+- **Entre noches** también escribe y se guarda la partida, sin tomar el cuaderno (ver *Entre la Noche 1 y la Noche 2*).
 - **Falta:** cargar la partida y que lo que Elías escribe cambie según lo que hizo y descubrió (6.8).
 
 **El agua** (sección 5; 23 de octubre de 2026) sale de la llave del fregadero de la cocina: es el «buscar agua» del tutorial de la Noche 1. Se usa mirando la llave o el fregadero:
@@ -694,7 +718,7 @@ Elías se entera del cambio: bajo el efecto sus brazos se ven sanos (estado 0, l
 3. **El teléfono.** 20 segundos después del tutorial, suena. Si Elías contesta, el timbre se corta al levantar el auricular y en la oreja solo hay estática hasta que cuelga. Si no, se corta solo después de 8 timbres (40 segundos). `Partida` cuenta las llamadas contestadas y las perdidas.
 4. **Tomás.** 15 segundos después de la llamada aparece sentado en el sofá, pero solo mientras Elías no mira hacia ahí; la ropa tirada en el sofá se esconde mientras él está. Cuando Elías lo ve, a los 0,8 segundos dice: «¿Otra vez sin dormir?». En cuanto Elías deja de mirarlo, ya no está. Se ve según el mundo: «vivo, mal» en la abstinencia y sonriente bajo el efecto.
 5. **Los golpes.** 40 segundos después tocan la puerta de entrada: tres golpes cada 7 segundos, hasta 5 veces o hasta que Elías mira por la mirilla. Un segundo y medio antes del primer golpe, la franja de luz bajo la puerta se corta en dos sombras: unos pies. Se quedan hasta el final de la noche, solo en la abstinencia (bajo el efecto no entra luz bajo la puerta). Por la mirilla, el pasillo vacío: los pies no se muestran, solo sus sombras. Cuando deja de mirar (o después del último golpe), una voz detrás de la puerta: «Eli, ábreme».
-6. **La puerta.** Desde ahí se puede usar la puerta de entrada: Elías agarra la perilla (el clip `abrir_puerta`, llevado de la puerta del dormitorio a esta) y, al primer segundo, corte a negro. Ahí empieza la Noche 2 (ver *La Noche 2* en *Pasillo del 4º piso*).
+6. **La puerta.** Desde ahí se puede usar la puerta de entrada: Elías agarra la perilla (el clip `abrir_puerta`, llevado de la puerta del dormitorio a esta) y, al primer segundo, corte a negro. Del otro lado, el pasillo vacío: así termina la Noche 1 (ver *Entre la Noche 1 y la Noche 2* en *Pasillo del 4º piso*).
 
 Los tiempos y los pensamientos se cambian en el inspector de `Noche 1`; para probar lo que viene después del tutorial, se apaga `tutorial`. Se probó entera en *Play*, por los dos caminos del teléfono.
 
@@ -757,7 +781,7 @@ Tercer escenario (24 de octubre de 2026) y el primero de la Noche 2. Se genera c
 - **El vestíbulo del elevador**, al fondo: el elevador de frente, bajo un fluorescente frío y con un papel pegado que dice «NO FUNCIONA»; a la izquierda, el teléfono público con su repisa y el «PISO 4» pintado en rojo.
 - **El tramo corto** (6 m) dobla a la derecha y termina en la puerta de la escalera B, con un cartel verde encima. A mitad de camino está el cuarto de limpieza, con puerta de celosía.
 - **Las dos escaleras** son iguales: una U de dos tramos con un descanso y un muro en el medio, un foco en cada rellano, una lámpara con jaula en el descanso, el «PISO 4» pintado junto a la puerta de arriba y junto a la de abajo, y un 4 grande en el descanso. Elías baja por la B y sale por la A.
-- **Los escondites.** El 4C, un departamento vacío detrás de la puerta entreabierta: un ropero hueco con una puerta entreabierta, muebles tapados con sábanas, cajas y la ventana clavada con tablas, por donde entra la luz naranja de la calle. Y el cuarto de limpieza (1,2 × 1,2 m): repisas con latas y botellas, el balde con el trapeador, una escoba y la caja de fusibles, todo fuera del recorrido de la puerta, que se abre hacia adentro; desde adentro, con la puerta cerrada, se ve el pasillo entre las tablillas.
+- **Los escondites.** El 4C, un departamento vacío detrás de la puerta entreabierta: un ropero hueco con una puerta entreabierta, muebles tapados con sábanas, cajas y la ventana clavada con tablas, por donde entra la luz naranja de la calle. La mesa tapada está contra la pared del pasillo, a la derecha de la puerta (26 de octubre de 2026): antes estaba justo detrás de la puerta y, con la puerta abierta, no dejaba pasar a nadie hasta el ropero. Y el cuarto de limpieza (1,2 × 1,2 m): repisas con latas y botellas, el balde con el trapeador, una escoba y la caja de fusibles, todo fuera del recorrido de la puerta, que se abre hacia adentro; desde adentro, con la puerta cerrada, se ve el pasillo entre las tablillas.
 - **El elevador por dentro:** cabina de acero rayado con piso de goma, pasamanos, un panel de luz en el techo y la botonera, del 6 al 1, PB y un botón sin número: el piso que no debería existir.
 
 Está en las coordenadas del 4B: su puerta de entrada (x 3,0–3,9) da a este pasillo, y el 4B y el 4A quedan donde estaban en la prueba de estilo, así que la mirilla y las vistas de Doña Carmen siguen valiendo. La puerta del 4D se corrió 1,4 m, porque en la prueba caía encima de la cocina del 4B. Del lado del 4B, el muro del pasillo es una piel de 4 cm delante del muro del 4B: en Unity tapa el papel tapiz del 4B, que hoy se ve desde el pasillo.
@@ -783,11 +807,38 @@ Está en las coordenadas del 4B: su puerta de entrada (x 3,0–3,9) da a este pa
 | 2 | Una mancha de humedad en el techo, sobre la puerta del 4B, con el borde amarillento que deja el agua; baja por el muro hasta el marco. Abajo, un charco y tres gotas. |
 | 3 | La Polaroid de Tomás en la repisa del teléfono: la misma cámara que lleva Tomás vivo. |
 | 4 | Desaparecen la puerta de la escalera B, su marco y su cartel (`Vuelta4_Fuera`), y el vano queda tapado con muro (`Vuelta4`). Se apaga la luz del cartel. |
-| 5 | Se apagan los focos y el fluorescente del vestíbulo, y el del tramo corto queda débil. El elevador se abre (en Unity hay que animarlo: cada hoja se corre 56 cm) y se prende la luz de la cabina. En el render, Tomás es una silueta (`SoloRender`). |
+| 5 | Se apagan los focos y el fluorescente del vestíbulo, y el del tramo corto queda débil. El elevador se abre (en Unity lo abre `ElevadorDelPasillo`: cada hoja se corre 56 cm) y se prende la luz de la cabina. En el render, Tomás es una silueta (`SoloRender`). |
 
 **Las dos versiones.** Como en el 4B: `Deterioro` (focos quemados, bolsas de basura, periódicos, manchas, colillas, la planta seca del vestíbulo) y `Efecto` (los cuatro focos prendidos, la planta viva, tapetes frente al 4A y al 4D, y un cuadro entre el 4D y el 4F, del que en la abstinencia solo queda el clavo). El piso, las paredes y el techo del pasillo y de las escaleras tienen su textura limpia (`*_limpio.png`).
 
-**La vuelta en Unity** (falta armarla). Las dos escaleras son copias exactas, con las texturas pegadas a cada escalera y no al mundo, para que no se corran. Al pasar por el descanso de la B, Elías se mueve lo que separa `EscaleraB_ancla` de `EscaleraA_ancla` (en el JSON, `anclas_escalera`), sin girar: las dos escaleras miran hacia el mismo lado. Desde el descanso no se ven las puertas, así que el salto no se nota.
+**La vuelta en Unity** (25 de octubre de 2026). La lleva `VueltasDelPasillo`, en el objeto `Noche 2` de la escena, y empieza con la Noche 2.
+- **El salto.** Las dos escaleras son copias exactas, con las texturas pegadas a cada escalera y no al mundo, para que no se corran. Cuando los pies de Elías llegan a la mitad de abajo de la escalera B (del último escalón del primer tramo para abajo), Elías se mueve lo que separa `EscaleraB_ancla` de `EscaleraA_ancla` (en el JSON, `anclas_escalera`), sin girar: las dos escaleras miran hacia el mismo lado. Solo salta si no está viendo la puerta de arriba de la B, que puede haber quedado abierta (la de arriba de la A está siempre cerrada). Desde el descanso esa puerta sí se ve, por encima del hueco del segundo tramo, así que el salto espera a que Elías mire hacia otro lado. Comparada en Unity, la misma vista desde el descanso de la B y desde el de la A difiere en promedio 0,01 niveles de 255.
+- **Las puertas se cierran solas** (`seCierraSola` en `PuertaInteractiva`): la de arriba de la B y la de abajo de la A tienen brazo cierrapuertas. Cuando Elías está a más de 1,6 m de la bisagra, la puerta espera 0,6 s y se cierra en 2,2 s, rápido al principio y despacio al final, hasta el golpe contra el marco y el pestillo (`puerta_escalera_cierra`). Si Elías vuelve a acercarse, se detiene. Como cada una se abre desde un solo lado, la vuelta va en un solo sentido y cada vuelta empieza con las dos cerradas. Si Elías sube por la escalera A, llega a una puerta que no abre, con el «PISO 4» pintado al lado.
+- **La regla.** Al saltar, si Elías miró la diferencia, el pasillo pasa a la vuelta siguiente (el estado `vueltaN` del JSON); si no, se repite, más notoria. La vuelta 0 no tiene diferencia: de ahí siempre se pasa a la 1. Mirarla es tenerla en el centro de la vista (en la mitad del medio de la imagen), a pocos metros y sin nada que la tape, durante medio segundo. Entonces Elías piensa, abajo en la pantalla, como en el tutorial:
+
+| Vuelta | Qué hay que mirar | Lo que piensa Elías | Si se repite |
+|---|---|---|---|
+| 1 | El «4B» de la puerta del 4D, desde 3,5 m | «Esa también dice 4B.» | El foco quemado de arriba se prende a ratos y deja ver el número. |
+| 2 | La mancha del techo (desde 4 m) o el charco (desde 3 m) | «Está goteando. Justo en mi puerta.» | El goteo suena más fuerte y más seguido, y el foco de enfrente del 4B se corta a ratos. |
+| 3 | El teléfono que suena (desde 4 m) o la Polaroid de la repisa (desde 2,2 m). Para seguir, además, hay que llevarse la Polaroid. | «Ese teléfono no funciona hace años.» y «Es la cámara de Tomás.» | El teléfono suena el doble de tiempo y el fluorescente del vestíbulo se corta a ratos. |
+| 4 | La pared donde estaba la puerta de la escalera B, desde 3,5 m. Una foto de la pared trae la puerta (ver *La Polaroid*). | «La puerta estaba aquí.» y, cuando la foto se revela, «Estaba ahí. Todo el tiempo.» | No se puede repetir: sin la foto no hay por dónde bajar. |
+
+  Con más repeticiones, la luz falla más seguido: desde la segunda, cada 1 a 2,5 segundos.
+- **Al salir de la escalera A** al pasillo largo, Elías piensa: la primera vez, «Bajé un piso. Sigue siendo el cuarto.»; si la vuelta se repite, «Otra vez el cuarto. Algo es distinto.» y, desde la segunda repetición, «Fíjate bien. Algo cambió.».
+- **Una sola vez**, en cualquier vuelta: el plato de Doña Carmen («Otra vez Doña Carmen.», mientras siga ahí) y el «NO FUNCIONA» del elevador («No funciona. Queda la escalera.»), que lleva a buscar la escalera B. Este último, hasta la vuelta 4: en la 5 el elevador está abierto.
+- **El sonido de cada vuelta.** En la 2, el goteo cae en el charco cada 1,2 a 2,2 segundos, con el tono un poco distinto cada vez. Se oye hasta 5 m, así que al bajar por la escalera A se oye detrás de la puerta. En la 3, el teléfono público empieza a sonar cuando Elías sale al pasillo largo y suena 8 veces (48 segundos). Se contesta como el del 4B (`TelefonoInteractivo`, con los clips `telefono_publico_contestar` y `telefono_publico_colgar`): por ahora, en la línea solo hay estática. Contestar o no cuenta para el final (6.5); si Elías baja mientras suena, es una llamada perdida.
+- **Bajo el efecto** el pasillo está limpio y las diferencias no se ven: la vuelta no avanza ni se vuelve más notoria, y su sonido calla. Con el bajón, el pasillo vuelve a la vuelta en que estaba. Bajo el efecto, en la vuelta 4, la puerta de la escalera B está (el estado `efecto` es la vuelta 0 limpia), pero bajar por ahí repite la vuelta 4.
+- La vuelta se guarda con el cuaderno (`vuelta` en `partida.json`).
+- **Probado en Play:** el salto al bajar el primer tramo de la B de espaldas a la puerta, y que no salte mientras se ve la puerta; las dos puertas que se cierran solas; salir por la A con su pensamiento; las vueltas 1 a 4 con sus pensamientos; la vuelta 2 repetida, con el foco que falla; el foco quemado del 4D que se prende a ratos; el goteo y el teléfono; y una dosis en medio de la vuelta 4, con el bajón.
+
+**El plato de Doña Carmen** (6.10; 25 de octubre de 2026). Aparece cuando Doña Carmen toca, al empezar la Noche 2, frente al marco de la puerta del 4B, del lado de la perilla: así se ve por la mirilla, no queda donde Elías se para al salir y no toca el charco de la vuelta 2. Es el plato de `dona_carmen.fbx`, en el objeto `Plato de Carmen` con el componente `ComidaDeCarmen`. Se usa desde 2 m:
+1. Elías se arrodilla y lo levanta por el borde (el clip `recoger_piso`, llevado al plato como a un rastro del consumo); la mano lo baja fuera de cuadro.
+2. Corte a negro: come. La abstinencia baja 10 puntos y suman un plato comido y uno de Verdad (sección 7).
+3. Vuelve la imagen, con Elías parado donde estaba. El plato ya no está.
+
+Se puede comer también bajo el efecto: Doña Carmen es lo único real del juego. Está fuera de la luz precalculada y sin sondas, como las piezas del pasillo. Probado en Play: la mano llega al borde del plato y lo levanta, y la abstinencia y la Verdad cambian.
+
+**El ambiente del pasillo** (en `AmbienteSonoro`, la lista `bucles`): la máquina del elevador, detrás de sus puertas, y el zumbido de los dos fluorescentes, cada uno solo mientras su luz está prendida (si el del vestíbulo falla, el zumbido se corta con él). Entre los ruidos del edificio que suenan de vez en cuando está ahora el elevador que se mueve por el hueco y no llega. Todo eso calla bajo el efecto.
 
 **Las puertas que se abren** (24 de octubre de 2026): la del 4C, la de arriba de la escalera B (desde el tramo corto), la de abajo de la escalera A (desde la escalera, para salir al pasillo largo) y la del cuarto de limpieza. Están hechas como la del dormitorio del 4B, para usar sus clips: se abren empujando, con la bisagra a la derecha de Elías y la perilla a 69 cm de la bisagra (`PERILLA_CLIP`); la del 4C está entreabierta 28°, como aquella. Por eso la vuelta va en un solo sentido: bajando por la B y saliendo por la A. Las otras dos puertas de las escaleras no se abren.
 
@@ -801,11 +852,44 @@ Está en las coordenadas del 4B: su puerta de entrada (x 3,0–3,9) da a este pa
 - **Fuera de la luz precalculada**, como el de la prueba: sus piezas no son fijas, no usan sondas y sus luces van en tiempo real.
 - **Sombras de calidad baja** (256 px, la primera de las tres del proyecto): una luz puntual con sombra ocupa seis mapas, y con las del pasillo Unity tenía que achicar todas para que entraran 31 en el espacio de sombras. A 480×270 no se nota. El indicador del elevador y los carteles de las escaleras no tienen sombra.
 - **La niebla por zonas:** la niebla iluminada no sabe de paredes, así que `NieblaPorZonas` cambia las luces que la iluminan según dónde está Elías: en el 4B, las del 4B; en el pasillo largo y el tramo corto, las ocho del pasillo; en cada escalera, en el 4C, en el cuarto de limpieza y en la cabina, las suyas.
-- **Las puertas** llevan `PuertaInteractiva` con el clip de la del dormitorio llevado a cada una (`pista`: `puerta_dormitorio`, y `giro`, cuánto se gira esa puerta para que quede como esta: 90° el 4C y la escalera B, −90° la escalera A y 180° el cuarto de limpieza). El movimiento de la puerta se cuenta desde el primer cuadro del clip (`desdeElInicio`): la del dormitorio descansa entreabierta y estas, cerradas. La de celosía lleva una caja invisible (`cubrir`): si no, la mirada de Elías pasaba entre las tablillas.
+- **Las puertas** llevan `PuertaInteractiva` con el clip de la del dormitorio llevado a cada una (`pista`: `puerta_dormitorio`, y `giro`, cuánto se gira esa puerta para que quede como esta: 90° el 4C y la escalera B, y −90° la escalera A). El movimiento de la puerta se cuenta desde el primer cuadro del clip (`desdeElInicio`): la del dormitorio descansa entreabierta y estas, cerradas. La del cuarto de limpieza y la del ropero del 4C son escondites (`Escondite`, ver *La vuelta 5*), con sus propios clips. La de celosía lleva una caja invisible (`cubrir`): si no, la mirada de Elías pasaba entre las tablillas.
 - **Probado en Play:** la salida del 4B al final de la Noche 1, las cuatro puertas en cámara lenta (la mano agarra la perilla y la puerta gira alrededor de su bisagra), bajar las dos escaleras por las rampas, salir al pasillo largo por la escalera A y el cambio al efecto y de vuelta.
 - **Comparado con Blender** (diferencia promedio de cada píxel, en niveles de 255): `pasillo4_comienzo`, 4,4; `pasillo4_esquina`, 8,7. En el tramo corto Unity sale más oscuro: el fluorescente es una luz de área en Blender y en Unity un foco muy abierto, como en la cocina del 4B.
 
-**La Noche 2** empieza al abrir la puerta del 4B al final de la Noche 1 (`NocheDos`): a oscuras, la puerta queda abierta (el 4B sigue siendo el refugio), se van los pies de abajo de la puerta y la mirilla deja de usarse; la imagen aclara con Elías en el umbral, mirando el pasillo hacia el elevador, y piensa: «No hay nadie.». Es la vuelta 0. Todavía faltan la vuelta (el salto de una escalera a otra) y lo que cambia en cada una.
+**Entre la Noche 1 y la Noche 2** (25 de octubre de 2026; sección 5: entre noches, Elías despierta en el 4B y escribe en el cuaderno). Lo lleva `NocheDos`, en el objeto `Noche 2`: la puerta de entrada lo llama cada vez que Elías la abre, con la pantalla a oscuras.
+1. **El final de la Noche 1.** Al abrir la puerta después de los golpes, la puerta queda abierta y se van los pies de abajo; la imagen aclara con Elías en el umbral, mirando el pasillo hacia el elevador, y piensa: «No hay nadie.». A los 4 segundos, corte a negro.
+2. **El cuaderno.** A oscuras, la puerta vuelve a estar cerrada y es otro día: los días limpio suben uno. Sobre el negro aparece lo que Elías escribe, «Día 2. No consumí.», o «Día 0.» si consumió en la Noche 1 (entonces la cuenta vuelve a empezar: la Noche 2 es el día 1). Se guarda la partida, ya en la Noche 2. Si estaba bajo el efecto, ya pasó, con su bajón; y la abstinencia sube por lo menos a 50 (6.2: sin consumir, sube hasta la Noche 2 o 3; la Noche 1 empezó en 35).
+3. **El despertar.** Elías despierta sentado en el colchón del dormitorio, mirando hacia la puerta del cuarto: se mira las manos, como en la Noche 1 (el mismo clip, `mirar_manos`, llevado del suelo de la sala al colchón), y se levanta sobre el colchón.
+4. **Doña Carmen.** A los 12 segundos tocan la puerta: dos golpes suaves (`golpes_carmen`), distintos de los de la Noche 1, hasta 4 veces, cada 9 segundos, o hasta que Elías mira por la mirilla. Ahí aparece el plato. Por la mirilla no hay nadie: solo el plato, abajo a la izquierda. Desde el primer golpe, la puerta se puede abrir.
+5. **El pasillo.** Al abrir otra vez, la puerta queda abierta (el 4B sigue siendo el refugio), la mirilla deja de usarse y la imagen aclara con Elías en el umbral, mirando hacia el elevador. Es la vuelta 0; desde ahí, las vueltas las lleva `VueltasDelPasillo` (ver *La vuelta en Unity*).
+
+Probado en Play por los dos caminos, sin consumir y después de una dosis: el pasillo vacío con su pensamiento, el cuaderno («Día 2. No consumí.» y «Día 0.»), el despertar en el colchón, los golpes con el plato por la mirilla y la salida al pasillo. `partida.json` quedó con la Noche 2, los días limpio y la abstinencia de cada camino.
+
+**La Polaroid** (6.4; 25 de octubre de 2026). En la vuelta 3 está en la repisa del teléfono público (`PolaroidInteractiva`): Elías la toma por arriba, la mira y piensa «"Si no hay foto, no pasó." Lo escribió Tomás.» (lo escribió en la correa, ver 3.4), y la guarda (el clip `tomar_polaroid`). Sin ella, la vuelta 3 se repite: sin la foto, la vuelta 4 no tendría salida.
+
+Desde ahí, con el botón de sacar una foto (ver los controles en *El 4B jugable*), Elías la usa (`CamaraPolaroid`, en Elías; el clip `sacar_foto`):
+1. Levanta la cámara con las dos manos y, a 1 s, dispara: el obturador, el flash y el motor que saca la foto (`polaroid_disparo`). El flash ilumina el pasillo 0,12 s.
+2. La foto sale por adelante, la derecha la saca y Elías la mira en la mano mientras se revela, de 2,7 a 8,2 s: la imagen pasa de casi negra a clara.
+3. Después la guarda.
+
+- **La foto muestra lo que es real.** Se dibuja desde los ojos de Elías, con un lente de 42°, en una imagen de 96 × 96 píxeles: a la distancia a la que la mira, como los de la imagen del juego. Mientras se dibuja, el pasillo queda como en la vuelta 0 (`VueltasDelPasillo.Verdad`): lo que cambia en cada vuelta no está. En la vuelta 2, por ejemplo, la foto de la mancha sale sin la mancha. No se dibujan los brazos, ni la cámara ni la foto.
+- **La vuelta 4.** Si en la foto está, sin nada que la tape, donde estaba la puerta de la escalera B (en el centro del cuadro, a menos de 10 m), cuando la foto termina de revelarse el pasillo pasa a la vuelta 0 con la puerta. Al bajar la foto, la puerta está ahí y Elías piensa «Estaba ahí. Todo el tiempo.». Bajar por esa puerta lleva a la vuelta 5.
+- **La película:** quedan 3 fotos en el cartucho de Tomás. Cuando se acaban, Elías piensa «No queda película.». Si se acaban antes de revelar la puerta de la vuelta 4, queda una más; si no, la noche no podría seguir.
+- **La cámara y la foto en la mano** van pegadas a los huesos de las manos, para que tiemblen con ellas; la luz de los brazos las ilumina. La foto se arma en Unity igual que en Blender. La cámara en la mano es la misma de la repisa: la pista de `sacar_foto` cuenta su cambio desde la repisa, y se aplica a donde estaba en Unity (como `EscenaBlender.EnPose`).
+- Se guardan con el cuaderno si tiene la cámara y cuántas fotos sacó (`tieneCamara` y `fotos` en `partida.json`). Todavía no hay álbum (6.4).
+- **Probado en Play:** contestar y colgar el teléfono público, tomar la Polaroid, sacar la foto de la pared de la vuelta 4 (la imagen muestra la puerta y, al revelarse, la puerta aparece), bajar por ella a la vuelta 5, y la vuelta 3 que se repite si Elías baja sin la Polaroid.
+
+**La vuelta 5: las escondidas** (6.7; 26 de octubre de 2026). Al empezar la vuelta, mientras Elías baja por la escalera, la puerta del 4B se cierra y ya no abre, la de arriba de la escalera B tampoco (la vuelta se cierra: no hay por dónde huir), el elevador se abre (`ElevadorDelPasillo`) y Tomás espera frente a la cabina, de espaldas al pasillo, recién muerto (el estado 2; bajo el efecto, el 0). Lo de cada vuelta lo dicen, en `VueltasDelPasillo`, la lista `desactivar` y los eventos `alPonerse` y `alSalirAlPasillo`. A Tomás lo lleva `TomasEnElPasillo`, en el objeto `Tomas en el pasillo` (el FBX de Tomás, apagado hasta la vuelta 5).
+1. **La cuenta.** Cuando Elías sale de la escalera A al pasillo largo, Tomás cuenta en voz alta (`voz_tomas_contando`), con la cabeza contra las manos (`contar`). Elías tiene unos 13 segundos, hasta «¡Listo o no, ahí voy!», para esconderse. Si se le acerca mientras cuenta, lo atrapa.
+2. **La búsqueda.** Tomás se da vuelta y recorre el pasillo arrastrando los pies (`caminar_muerto`, con un `paso_arrastrado` por paso): se asoma al 4C y entra a mirar (se queda justo frente a la rendija del ropero), va hasta la escalera A, vuelve, mira frente al cuarto de limpieza y llega a la escalera B. En cada lugar se queda unos segundos girando la cabeza (`buscar`). El recorrido está en la lista `recorrido`, en las coordenadas de Blender; entero dura unos 100 segundos.
+3. **Si lo ve** (hasta 9 m, en un ángulo de 110°, sin nada en el medio), lo persigue (`perseguir`, a 1,05 m/s; Elías camina a 1,3). Si lo pierde de vista 5 segundos, sigue buscando. Escondido no lo ve, salvo que lo haya visto meterse (hasta 1,2 s antes de que la puerta quede cerrada): entonces va derecho al escondite y lo saca.
+4. **Si lo atrapa:** el recuerdo de aquella noche (`atrapado`, en la cabeza de Elías), todo negro, y Elías vuelve al pie de la escalera A, frente a la puerta. Tomás vuelve a contar frente al elevador cuando Elías sale otra vez al pasillo. Si Elías estaba usando algo (entrando al ropero, sacando una foto), se corta (`Elias.Interrumpir`): la puerta del escondite vuelve a su lugar y la Polaroid se guarda.
+5. **Cuando termina de buscar,** entra a la cabina y, en cuanto Elías no lo mira, ya no está. Cuando Elías sale del escondite, piensa «Se fue. El elevador sigue abierto.». Todavía no lleva a ningún lado.
+
+- **Los escondites** (`Escondite`): el ropero del 4C y el cuarto de limpieza. Desde afuera, la puerta se usa como cualquier otra: Elías entra y la cierra desde adentro (`esconderse_ropero`, `esconderse_limpieza`). Adentro mira, pero no camina (`Elias.quieto`). Para salir, se vuelve a usar la puerta (`salir_ropero`, `salir_limpieza`). Desde el ropero se ve el cuarto por la rendija; desde el cuarto de limpieza, el tramo corto entre las tablillas: Tomás pasa por delante.
+- **Por dónde camina:** un `NavMeshAgent` sobre una navegación que se arma en el momento con las colisiones del pasillo, el 4C, el cuarto de limpieza y la cabina, con las puertas como están. Se vuelve a armar al terminar de contar, por si Elías abrió la del 4C. El agente es angosto (25 cm de radio), para pasar por las puertas. Fuera del editor, Unity solo puede armarla si las mallas se pueden leer: por eso `ImportadorArte` importa los escenarios con *Read/Write*.
+- **Las animaciones** se mezclan de a poco (0,3 s) con un `PlayableGraph`; las de caminar van en el lugar y lo mueve el agente.
+- **Probado en Play:** la cuenta, el recorrido y la salida por la cabina; que lo persiga y lo atrape a la vista, con el regreso al pie de la escalera A y Tomás otra vez contando; entrar caminando al 4C hasta el ropero y esconderse ahí, y en el cuarto de limpieza, sin que lo vea, con Tomás que entra al 4C, pasa frente a los dos escondites sin encontrarlo y se va (desde adentro se lo ve por la rendija y entre las tablillas); el pensamiento al salir; y que lo vea entrar al cuarto de limpieza y lo atrape a mitad del clip, con la puerta que vuelve a su lugar.
 
 ---
 
@@ -841,6 +925,22 @@ Está en las coordenadas del 4B: su puerta de entrada (x 3,0–3,9) da a este pa
 | `respiracion` | Un ciclo de la respiración de Elías, temblorosa. 3,6 s en bucle; el juego la acelera y la sube con la abstinencia. |
 | `latido` | Un latido: los dos golpes del corazón. El juego lo repite a un ritmo que sube con la abstinencia. |
 
+**La Noche 2** (25 de octubre de 2026): los sonidos del pasillo del 4º piso. En el script tienen su propio azar, para que agregarlos no cambiara los de la Noche 1.
+
+| Sonido | Qué es |
+|---|---|
+| `goteo` | Una gota que cae del techo en el charco frente al 4B (vuelta 2): el golpe contra el agua y la burbuja que sube de tono, con el eco del pasillo. |
+| `telefono_publico_timbre` | El teléfono público (vuelta 3): una campana más chica y áspera que las del 4B, para que se reconozca como otro teléfono. Dos repiques de 1 segundo y silencio hasta los 6. Va en bucle. |
+| `elevador_zumbido` | La máquina del elevador, detrás de las puertas: el motor quieto y el aire del hueco. 4 s en bucle. |
+| `elevador_pasa` | El elevador que se mueve por el hueco y no llega: arranca el motor, traquetean los cables, la cabina pasa con un golpe sordo y frena (7 s). |
+| `elevador_puertas` | Las puertas del elevador que se abren: el clac del seguro, el motor y las dos hojas que corren por su riel hasta el tope (2,5 s). En la vuelta 5 el elevador se abre mientras Elías baja, así que todavía no suena: queda para cuando se abra a la vista. |
+| `puerta_escalera_cierra` | La puerta de una escalera que se cierra sola: el soplido del brazo cierrapuertas, la hoja de metal contra el marco y el pestillo, con el eco de la escalera. |
+| `golpes_carmen` | Doña Carmen toca la puerta del 4B al empezar la Noche 2: dos golpes suaves y espaciados, oídos desde adentro. Distintos de los de la Noche 1. |
+| `polaroid_disparo` | La Polaroid de Tomás: el clic del obturador, el chasquido del flash, el motor que saca la foto (0,45 s) y el silbido del flash que se vuelve a cargar. 1 s. |
+| `voz_tomas_contando` | Tomás muerto frente al elevador (vuelta 5): «Uno, dos… diez. ¡Listo o no, ahí voy!», un número por segundo; la frase final empieza a los 10,4 s. Sale de la cabeza de Tomás y se oye hasta 26 m. **Provisional.** |
+| `paso_arrastrado` | Un paso de Tomás muerto en las baldosas: la zapatilla que se apoya y se arrastra un poco antes de levantarse. Suena dos veces por ciclo de `caminar_muerto` o `perseguir`, cada vez con el tono un poco distinto, y se oye hasta 12 m. |
+| `atrapado` | Tomás atrapa a Elías (6.7): un golpe grave, el timbre del teléfono del 4B torcido y un ruido que se corta. Es el destello del recuerdo de aquella noche (2,5 s); suena en la cabeza de Elías, sobre el negro. |
+
 - **Las voces son provisionales:** son la voz sintética de Windows (la única en español es de mujer), con el tono bajado para que suene a hombre. Hay que grabarlas y reemplazar los archivos con el mismo nombre.
 
 ---
@@ -857,29 +957,30 @@ Está en las coordenadas del 4B: su puerta de entrada (x 3,0–3,9) da a este pa
 
 **Escenarios**
 - Departamento 4B: sala, cocina, dormitorio y baño (**hecho**: primera versión, ya exportada a Unity; ver sección 10). El interior del baño ya está modelado; falta su versión para la Noche 5.
-- Pasillo modular: tramos de pared, piso y techo, puertas con marco, focos, fluorescentes, tuberías (**hecho**: el pasillo del 4º piso, en L, con las dos escaleras, el 4C vacío y el cuarto de limpieza; jugable en la escena del 4B desde el final de la Noche 1; ver *Pasillo del 4º piso*, sección 10).
+- Pasillo modular: tramos de pared, piso y techo, puertas con marco, focos, fluorescentes, tuberías (**hecho**: el pasillo del 4º piso, en L, con las dos escaleras, el 4C vacío y el cuarto de limpieza; jugable en la escena del 4B desde el final de la Noche 1, con la vuelta, lo que cambia de la vuelta 0 a la 5 y las escondidas con Tomás en la 5; ver *Pasillo del 4º piso*, sección 10). Falta adónde lleva el elevador.
 - Elevador: exterior e interior (**hecho**: primera versión, en el pasillo del 4º piso).
 
 **Objetos**
-- Teléfono fijo, teléfono público del pasillo, cuaderno, Polaroid, fotos. El teléfono público (**hecho**, en el pasillo del 4º piso). La Polaroid ya existe como objeto (colgada del cuello de Tomás vivo y en la repisa del teléfono, en la vuelta 3); falta poder sacar fotos. El cuaderno de la mesa de centro (**hecho**: guarda la partida, jugable en el 4B; ver *El cuaderno* en *El 4B jugable*, sección 10).
+- Teléfono fijo, teléfono público del pasillo, cuaderno, Polaroid, fotos. El teléfono público (**hecho**, en el pasillo del 4º piso). La Polaroid (**hecho**: se toma de la repisa del teléfono en la vuelta 3 y saca fotos que muestran lo que es real; ver *La Polaroid* en *Pasillo del 4º piso*, sección 10). Falta el álbum de fotos (6.4). El cuaderno de la mesa de centro (**hecho**: guarda la partida, jugable en el 4B; ver *El cuaderno* en *El 4B jugable*, sección 10).
 - Jeringas, cucharas, cinturón, dosis. La dosis de la Noche 1 (**hecho**: la media con la jeringa bajo el colchón, jugable en el 4B; ver *Departamento 4B* y *El 4B jugable* en la sección 10). Los rastros del consumo del 4B (**hecho**: se recogen en el tutorial de la Noche 1; ver *El tutorial* en la sección 10).
 - Sofá, cama, mesa, sillas, refrigerador, tele vieja, ventanas tapadas con cartón y periódicos, basura, botellas.
 
 **Personajes**
 - Elías: brazos en primera persona (**hecho**: cuatro estados, ya exportados a Unity con sus clips; ver sección 10) y cuerpo completo para espejos y cinemáticas.
 - Tomás vivo y muerto (**hecho**: un modelo con cinco estados, del vivo sonriente a la calavera, ya exportado a Unity como *Humanoid*; ver sección 10).
-- Doña Carmen y su plato tapado (**hecho**: dos vestuarios y las vistas por la mirilla, ya exportada a Unity como *Humanoid*; ver sección 10). En la demo solo se ve por la mirilla.
+- Doña Carmen y su plato tapado (**hecho**: dos vestuarios y las vistas por la mirilla, ya exportada a Unity como *Humanoid*; ver sección 10). En la demo solo se ve por la mirilla. Su plato, frente al 4B en la Noche 2, se puede comer (**hecho**; ver *El plato de Doña Carmen* en la sección 10).
 
 **Animaciones**
-- Brazos de Elías: abrir puertas, contestar y colgar el teléfono, temblor, mirarse las manos, tomar la jeringa, sacar la dosis de abajo del colchón, llenar una taza en el fregadero y beber, tomar el cuaderno y recoger algo de la mesa o del piso (**hecho**, ver sección 10). Falta: usar la cámara.
+- Brazos de Elías: abrir puertas, contestar y colgar el teléfono, temblor, mirarse las manos, tomar la jeringa, sacar la dosis de abajo del colchón, llenar una taza en el fregadero y beber, tomar el cuaderno, recoger algo de la mesa o del piso, tomar la Polaroid y sacar una foto, contestar y colgar el teléfono público, y esconderse en el ropero y en el cuarto de limpieza y salir (**hecho**, ver sección 10).
 - Tomás vivo: sentado, de pie, caminar, gestos. (Ya tiene las poses sentado y de pie; el resto, con Mixamo en Unity.)
-- Tomás muerto: quieto, aparecer de golpe, caminar, perseguir. (Ya tiene las poses de pie y sentado; el resto, con Mixamo en Unity.)
+- Tomás muerto: quieto, aparecer de golpe, caminar, perseguir. Contar, buscar, caminar y perseguir (**hecho**: con el script, jugables en la vuelta 5; ver *Tomás* y *La vuelta 5* en la sección 10). Falta aparecer de golpe.
 - Doña Carmen: tocar la puerta, dejar el plato e irse. (Ya tiene las poses; el resto, con Mixamo en Unity.)
 - Escenario: puertas, elevador, luces que parpadean, objetos que se mueven.
 
 **Sonido**
 - La Noche 1: el teléfono (timbre, auricular y estática), los golpes en la puerta, el agua del fregadero (la manija, el chorro, la taza y los tragos) y las dos voces (**hecho**, con las voces provisionales; ver sección 11).
 - El ambiente del 4B y el cuerpo de Elías (la respiración y los latidos, que siguen a la abstinencia) (**hecho**: ver sección 11 y *El 4B jugable* en la sección 10).
+- La Noche 2: el goteo, el teléfono público, el elevador, la puerta de la escalera que se cierra sola, Tomás contando, sus pasos y el recuerdo cuando atrapa a Elías (**hecho**, con la voz provisional; ver sección 11).
 - Falta: la música (también la del efecto), la voz temblorosa de Elías y el resto de las noches.
 
 ### Herramientas y flujo

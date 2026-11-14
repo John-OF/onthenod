@@ -3,9 +3,10 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// La puerta de entrada del 4B en la Noche 1: después de los golpes y de la voz («Eli, ábreme»),
-/// Elías la abre y aparece el pasillo: agarra la perilla, la gira, corte a negro y empieza la
-/// Noche 2 (NocheDos), con la puerta abierta (sección 5).
+/// La puerta de entrada del 4B: se abre cuando la noche lo permite. Al final de la Noche 1,
+/// después de los golpes y de la voz («Eli, ábreme»); al empezar la Noche 2, cuando toca Doña
+/// Carmen. Elías agarra la perilla, la gira y, en el corte a negro, sigue NocheDos: el pasillo
+/// vacío y el final de la noche, o la salida al pasillo de la Noche 2 (sección 5).
 ///
 /// No hay un clip para esta puerta: se usa el comienzo de abrir_puerta (hecho para la puerta del
 /// dormitorio), movido para que la perilla de aquella caiga en la de esta. Va en la puerta.
@@ -29,7 +30,7 @@ public class PuertaDeEntrada : Interactuable
     /// <summary>Solo se puede abrir cuando la noche lo permite (después de los golpes).</summary>
     public bool habilitada;
 
-    [Tooltip("Lo que sigue al abrir: la Noche 2. Sin esto, se queda a oscuras.")]
+    [Tooltip("Lo que sigue al abrir (NocheDos). Sin esto, se queda a oscuras.")]
     public NocheDos siguiente;
 
     /// <summary>Avisa cuando la pantalla ya está a oscuras.</summary>
@@ -54,7 +55,7 @@ public class PuertaDeEntrada : Interactuable
         habilitada = false;
         if (siguiente != null)
         {
-            yield return siguiente.Empezar();
+            yield return siguiente.Abrir();
             yield break;
         }
         // Sin Noche 2: se queda a oscuras, sin volver a responder.

@@ -134,6 +134,27 @@ public class Abstinencia : MonoBehaviour
         efecto = StartCoroutine(Efecto());
     }
 
+    /// <summary>
+    /// Entre una noche y otra (con la pantalla a oscuras): si estaba bajo el efecto, ya pasó, con
+    /// su bajón; y la abstinencia sube por lo menos hasta <paramref name="nivelDeLaNoche"/>, el de la
+    /// noche que empieza (6.2: si no consume, sube hasta la Noche 2 o 3 y después baja).
+    /// </summary>
+    public void EntreNoches(float nivelDeLaNoche)
+    {
+        if (efecto != null)
+        {
+            StopCoroutine(efecto);
+            efecto = null;
+        }
+        if (BajoElEfecto)
+        {
+            BajoElEfecto = false;
+            nivel = Mathf.Min(100f, antesDeConsumir + bajon);
+            mundo.Poner(mundo.Nombres()[0]);
+        }
+        nivel = Mathf.Clamp(Mathf.Max(nivel, nivelDeLaNoche), 0f, 100f);
+    }
+
     IEnumerator Efecto()
     {
         yield return new WaitForSeconds(duracionEfecto);

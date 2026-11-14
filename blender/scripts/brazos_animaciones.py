@@ -31,8 +31,26 @@ Clips (30 cuadros por segundo):
                       para cualquier rastro sobre la mesa (Noche 1: limpiar)
   recoger_piso        3.4 s: igual, de rodillas, del piso. Hecho con la jeringa del piso de la sala
 
-Requiere scenes/departamento_4b.blend y scenes/brazos_primera_persona.blend
-(se generan con departamento_4b.py y brazos_primera_persona.py).
+Clips de la Noche 2, hechos en el pasillo del 4o piso (que esta en las mismas coordenadas):
+  tomar_polaroid      4.1 s: toma la Polaroid de Tomas de la repisa del telefono publico, la mira
+                      y la guarda (vuelta 3)
+  sacar_foto          9.0 s: levanta la camara con las dos manos, dispara, la foto sale por
+                      adelante, la derecha la saca y Elias la mira mientras se revela (6.4). En
+                      Unity se lleva a donde este Elias
+  telefono_publico_contestar  2.4 s: descuelga con la izquierda el auricular del telefono
+                      publico y se lo lleva a la oreja izquierda (vuelta 3)
+  telefono_publico_colgar     1.8 s: lo vuelve a colgar
+  esconderse_ropero   4.4 s: abre el ropero del 4C, se mete y lo cierra desde adentro, casi del
+                      todo; termina mirando por la rendija (vuelta 5)
+  salir_ropero        3.2 s: empuja la puerta desde adentro y sale al cuarto
+  esconderse_limpieza 4.6 s: empuja la puerta de celosia del cuarto de limpieza, entra hasta el
+                      rincon y la cierra; mira el tramo corto entre las tablillas
+  salir_limpieza      3.6 s: tira de la puerta y sale al tramo corto
+
+Requiere scenes/departamento_4b.blend, scenes/brazos_primera_persona.blend y
+scenes/pasillo_piso4.blend (se generan con departamento_4b.py, brazos_primera_persona.py y
+pasillo_piso4.py). Del pasillo trae la Polaroid, el auricular del telefono publico y, para las
+vistas previas de los clips de la Noche 2, el pasillo mismo.
 
 Uso (PowerShell, desde la carpeta del proyecto):
   & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --factory-startup `
@@ -48,13 +66,15 @@ Salidas (dentro de la carpeta blender/):
 
 Y en el proyecto de Unity (ver exportar_unity.py):
   unity/Assets/Art/BrazosElias/brazos_elias.fbx          esqueleto, malla, forma "consumido"
-                                                         y los catorce clips (con mirar_brazos)
+                                                         y los veintidos clips (con mirar_brazos)
   unity/Assets/Art/BrazosElias/brazos_elias_escena.json  luz de los brazos, camara, los cuatro
                                                          estados, los clips y, por clip, el
                                                          movimiento de la cabeza, la puerta,
                                                          el auricular, la jeringa, la dosis,
-                                                         la taza, la manija de la llave y el
-                                                         cuaderno
+                                                         la taza, la manija de la llave, el
+                                                         cuaderno, la Polaroid, la foto, el
+                                                         auricular publico y las puertas de
+                                                         los escondites
   unity/Assets/Art/BrazosElias/Textures/brazos_estado0..3.png
   Para exportar sin renderizar las vistas previas: ... -- blender reposo
 """
@@ -112,6 +132,10 @@ GRIP_PHONE = curls((50, 60, 35), (55, 65, 40), (58, 65, 40), (60, 60, 35), (25, 
 GRIP_SMALL = curls((38, 45, 30), (60, 70, 45), (68, 75, 45), (72, 72, 45), (20, 18, 15))  # pinza: algo chico
 GRIP_CUP = curls((40, 50, 30), (45, 55, 35), (48, 55, 35), (50, 50, 30), (20, 20, 15))     # rodea una taza
 GRIP_EDGE = curls((20, 30, 20), (25, 35, 20), (30, 40, 25), (35, 40, 25), (35, 25, 15))    # el borde del cuaderno
+GRIP_CAMARA = curls((30, 40, 25), (38, 45, 30), (42, 48, 30), (45, 48, 30), (20, 18, 12))  # la Polaroid
+GRIP_DISPARO = curls((55, 45, 25), (38, 45, 30), (42, 48, 30), (45, 48, 30), (20, 18, 12))  # el indice aprieta
+GRIP_FOTO = curls((18, 22, 12), (24, 28, 16), (55, 65, 40), (60, 62, 40), (30, 20, 10))    # pinza en el borde
+GRIP_AURICULAR = curls((55, 60, 40), (60, 65, 40), (62, 65, 40), (64, 62, 38), (10, 15, 10))  # rodea el auricular
 
 scene = bpy.context.scene
 
@@ -292,8 +316,10 @@ def solve_arm(rig, side, root, pose):
     W = pose["G"] - y_h * GRIP_FWD - palm_of(rot, side) * GRIP_PALM
 
     v = W - S
+    if v.length - (LU + LF) > 0.02:
+        REACH.setdefault("faltas", []).append((REACH.get("ahora", 0.0), side, v.length - (LU + LF)))
     if v.length - (LU + LF) > REACH["max"]:
-        REACH["max"], REACH["lado"] = v.length - (LU + LF), side
+        REACH["max"], REACH["lado"], REACH["t"] = v.length - (LU + LF), side, REACH.get("ahora", 0.0)
     n = v.normalized()
     d = min(max(v.length, abs(LU - LF) + 1e-3), LU + LF - 1e-3)
     W = S + n * d
@@ -364,6 +390,25 @@ AGARRABLES = {}
 # La llave del fregadero: la manija en cruz (gira para abrir) y el chorro (ver departamento_4b.py)
 MANIJA, CHORRO = "llave_agua_manija", "chorro_agua"
 PICO = Vector((7.012, 0.92, 1.075))         # por donde sale el agua
+
+
+# Lo que viene del pasillo del 4o piso (pasillo_piso4.blend, en las mismas coordenadas del 4B):
+# para los clips de la Noche 2 y como fondo de sus vistas previas. Solo se ve en esas vistas.
+PASILLO = "PasilloPrevia"
+PASILLO_COLECCIONES = ("Estructura", "Objetos", "Deterioro", "EscaleraB", "Vuelta1_Fuera", "Vuelta3",
+                       "Vuelta4_Fuera", "Luces", "Departamento4C")
+ROPERO = "4c_ropero_puerta_der"        # la puerta entreabierta del ropero del 4C (escondite de la vuelta 5)
+ROPERO_CERRADO = 14.0                  # como queda cerrada desde adentro: una rendija de 14 cm en el borde
+LIMPIEZA = "puerta_limpieza"           # la puerta de celosia del cuarto de limpieza (el otro escondite)
+POLAROID = "Polaroid"                  # la camara de Tomas, en la repisa del telefono publico
+FOTO = "foto_polaroid"                 # la foto que sale de la camara (8,8 x 10,7 cm)
+AURICULAR = "publico_auricular"        # el auricular del telefono publico
+CABLE = "publico_cable"                # su cable: se esconde mientras el auricular no esta colgado
+FOTO_ANCHO, FOTO_ALTO = 0.088, 0.107
+FOTO_IMAGEN = (-0.0395, 0.0395, -0.0295, 0.0475)   # la imagen dentro del marco (x0, x1, z0, z1)
+# sacar_foto: cuando dispara, cuando sale la foto, cuando la agarra la derecha y cuando la mira
+FOTO_TIEMPOS = dict(disparo=1.0, sale=(1.05, 1.5), agarra=1.9, mira=(2.7, 8.2))
+CAMARA_BASE_Z = -0.17  # sacar_foto: la base de la camara, 17 cm abajo de los ojos (y 31 cm adelante)
 
 
 def knob_at(angle):
@@ -798,6 +843,331 @@ def clip_recoger_piso():
                 objeto=dict(nombre="jeringa_piso", agarre=1.35))
 
 
+def clip_tomar_polaroid():
+    """La Polaroid de Tomas (Noche 2, vuelta 3): parado frente al telefono publico, toma con la
+    derecha la camara de la repisa, por arriba, y la levanta frente a la cara: es la de Tomas.
+    Despues la guarda (la mano baja fuera de cuadro, con la camara)."""
+    g = AGARRABLES[POLAROID]["agarre"]
+
+    def on_shelf(up=0.0, cur=OPEN):
+        rot = hand_rot((0.1, 0.85, -0.5), (0, 0, -1), 1)   # la palma sobre la camara, los dedos adelante
+        return pose_world(lambda t: g + Vector((0, 0, up)), lambda t: rot.copy(), (0.6, -0.3, -1.0), cur)
+
+    def in_view(dx=0.0):
+        # La camara colgando de la mano, a la altura del pecho: se le ve el frente, con el lente
+        rot = hand_rot((-0.1, 0.75, -0.65), (0.0, 0.3, -1.0), 1)
+        return pose_rig((0.02 + dx, 0.33, 0.0), rot, (0.6, -0.4, -1.0), GRIP_CAMARA)
+
+    right = [
+        (0.0, pose_hang(1)),
+        (0.85, on_shelf(up=0.07)),
+        (1.05, on_shelf(up=0.01)),
+        (1.25, on_shelf(up=0.01, cur=GRIP_CAMARA)),   # la agarra
+        (1.45, on_shelf(up=0.05, cur=GRIP_CAMARA)),
+        (2.30, in_view()),
+        (3.30, in_view(dx=-0.01)),
+        (4.10, pose_hang_holding(1, GRIP_CAMARA)),    # la guarda
+    ]
+    head = [(0.0, (16.27, -0.80, 1.58), 0.0, -30.0), (0.85, (16.26, -0.66, 1.52), 2.0, -50.0),
+            (1.45, (16.26, -0.66, 1.52), 2.0, -48.0), (2.30, (16.27, -0.76, 1.57), 0.0, -26.0),
+            (3.30, (16.27, -0.76, 1.57), -1.0, -24.0), (4.10, (16.27, -0.80, 1.58), 0.0, -12.0)]
+    lean = [(0.0, (0, 0, 0)), (0.85, (0, 0.12, -0.03)), (1.45, (0, 0.12, -0.03)), (2.3, (0, 0.02, 0)), (4.1, (0, 0, 0))]
+    return dict(dur=4.1, head=head, lean=lean, arms={1: right, -1: [(0.0, pose_hang(-1))]},
+                objetos=[dict(nombre=POLAROID, agarre=1.25)], pasillo=True)
+
+
+def foto_en_camara(s):
+    """La foto en la camara, en el espacio de la camara (frente hacia -Y, arriba +Z): acostada, con
+    la imagen hacia abajo, sale por la ranura de adelante, primero el borde de arriba (el angosto:
+    asi, en la mano, el borde ancho queda abajo). s = 0, adentro; s = 1, afuera (solo queda 1 cm en
+    la ranura)."""
+    y = -0.035 + FOTO_ALTO / 2 - 0.01 - (FOTO_ALTO - 0.02) * s
+    return Matrix.Translation((0.0, y, 0.012)) @ Matrix.Rotation(R(-90), 4, "X") @ Matrix.Rotation(R(180), 4, "Y")
+
+
+def clip_sacar_foto():
+    """Una foto con la Polaroid de Tomas (6.4): levanta la camara con las dos manos frente al
+    pecho, dispara (con flash) y la foto sale por la ranura de adelante. La derecha la saca, la
+    izquierda baja la camara, y Elias mira la foto en la mano mientras se revela. Despues la guarda.
+    Se hizo en el tramo corto, frente a donde estaba la puerta de la escalera B (vuelta 4); en
+    Unity se lleva a donde este Elias, mirando hacia donde mira. La camara y la foto se mueven
+    con FOTO_TIEMPOS (ver bake_sacar_foto)."""
+    T = FOTO_TIEMPOS
+    # Las dos manos a los costados de la camara, los pulgares arriba, los dedos hacia adelante
+    rot_izq = hand_rot_thumb((0.0, 0.2, 1.0), (1.0, 0.0, 0.0), -1)
+    rot_der = hand_rot_thumb((0.0, 0.2, 1.0), (-1.0, 0.0, 0.0), 1)
+
+    def izq():
+        return pose_rig((-0.070, 0.31, CAMARA_BASE_Z + 0.05), rot_izq, (-0.6, -0.3, -1.0), GRIP_CAMARA)
+
+    def der(cur=GRIP_CAMARA):
+        return pose_rig((0.068, 0.32, CAMARA_BASE_Z + 0.065), rot_der, (0.6, -0.3, -1.0), cur)
+
+    # La derecha pellizca la punta de la foto que salio, por arriba
+    punta = Vector((0.0, 0.31 + 0.035 + FOTO_ALTO - 0.02, CAMARA_BASE_Z + 0.012))
+    rot_punta = hand_rot((0.0, 1.0, -0.3), (0, 0, -1), 1)
+
+    def en_punta(up=0.0, cur=OPEN):
+        return pose_rig(punta + Vector((0.0, -0.012, 0.02 + up)), rot_punta, (0.6, -0.3, -1.0), cur)
+
+    # Frente a la cara: los dedos para arriba y la palma hacia Elias. La foto quedo del lado de la
+    # palma, con la imagen hacia ella, y cuelga de la pinza: se ve entera, delante de la mano.
+    rot_mira = hand_rot((0.05, -0.1, 1.0), (0.0, -1.0, -0.1), 1)
+
+    def mirando(dx=0.0, dz=0.0):
+        return pose_rig((0.015 + dx, 0.28, 0.035 + dz), rot_mira, (0.6, -0.4, -1.0), GRIP_FOTO)
+
+    right = [
+        (0.0, pose_hang(1)),
+        (0.70, der()),
+        (0.90, der()),
+        (T["disparo"], der(GRIP_DISPARO)),            # dispara
+        (1.20, der()),
+        (1.55, en_punta(up=0.04)),
+        (1.80, en_punta()),
+        (T["agarra"], en_punta(cur=GRIP_FOTO)),       # agarra la foto
+        (2.10, en_punta(up=0.02, cur=GRIP_FOTO)),
+        (T["mira"][0], mirando()),
+        (5.0, mirando(dx=-0.006, dz=0.004)),
+        (T["mira"][1], mirando(dx=0.004)),
+        (9.0, pose_hang_holding(1, GRIP_FOTO)),       # la guarda
+    ]
+    left = [
+        (0.0, pose_hang_holding(-1, GRIP_CAMARA)),
+        (0.70, izq()),
+        (T["agarra"], izq()),
+        (2.70, pose_hang_holding(-1, GRIP_CAMARA)),   # baja la camara
+        (9.0, pose_hang_holding(-1, GRIP_CAMARA)),
+    ]
+    head = [(0.0, (16.90, -6.00, 1.60), 180.0, -4.0), (0.70, (16.90, -6.01, 1.59), 180.0, -6.0),
+            (1.20, (16.90, -6.00, 1.60), 180.0, -5.0), (T["mira"][0], (16.90, -5.99, 1.58), 180.0, -14.0),
+            (T["mira"][1], (16.90, -5.99, 1.58), 181.0, -13.0), (9.0, (16.90, -6.00, 1.60), 180.0, -6.0)]
+    return dict(dur=9.0, head=head, arms={1: right, -1: left}, pasillo=True,
+                objetos=[dict(nombre=POLAROID, agarre=0.0, mano="hand.L"),
+                         dict(nombre=FOTO, agarre=T["agarra"], mano="hand.R")],
+                hornear=bake_sacar_foto)
+
+
+def auricular_en_mano(up=0.0, cur=GRIP_AURICULAR):
+    """La izquierda sobre el frente del auricular colgado, el pulgar a lo largo, hacia arriba."""
+    c = AGARRABLES[AURICULAR]["agarre"]
+    rot = hand_rot_thumb((0.0, 0.0, 1.0), (0.25, 1.0, 0.0), -1)
+    return pose_world(lambda t: c + Vector((0.0, -0.01, up)), lambda t: rot.copy(), (-0.6, -0.3, -1.0), cur)
+
+
+def auricular_oreja():
+    """El auricular en la oreja izquierda (espacio de la cabeza): la punta del pulgar arriba."""
+    ear, mouth = Vector((-0.075, -0.06, -0.02)), Vector((-0.035, 0.07, -0.15))
+    rot = hand_rot_thumb(ear - mouth, (1, 0, 0), -1)
+    return pose_rig((ear + mouth) / 2, rot, (-0.35, 0.6, -1.0), GRIP_AURICULAR)
+
+
+def clip_telefono_publico_contestar():
+    """El telefono publico del vestibulo (Noche 2, vuelta 3): parado frente a la caja, descuelga
+    con la izquierda el auricular, que cuelga al costado izquierdo, y se lo lleva a la oreja."""
+    left = [
+        (0.0, pose_hang(-1)),
+        (0.55, auricular_en_mano(up=-0.03, cur=OPEN)),
+        (0.75, auricular_en_mano()),                 # agarra
+        (0.95, auricular_en_mano(up=0.06)),          # lo saca del gancho
+        (1.85, auricular_oreja()),
+        (2.40, auricular_oreja()),
+    ]
+    head = [(0.0, (16.27, -0.74, 1.58), 6.0, -20.0), (0.55, (16.25, -0.62, 1.56), 10.0, -24.0),
+            (0.95, (16.25, -0.62, 1.57), 8.0, -18.0), (1.85, (16.30, -0.66, 1.58), -8.0, -10.0),
+            (2.40, (16.31, -0.66, 1.58), -10.0, -10.0)]
+    lean = [(0.0, (0, 0, 0)), (0.55, (0, 0.06, 0)), (0.95, (0, 0.06, 0)), (1.85, (0, 0, 0))]
+    return dict(dur=2.4, head=head, lean=lean, arms={1: [(0.0, pose_hang(1))], -1: left}, pasillo=True,
+                objetos=[dict(nombre=AURICULAR, agarre=0.75, mano="hand.L")], cable=(0.75, None))
+
+
+def clip_telefono_publico_colgar():
+    """Devuelve el auricular al gancho del telefono publico y baja la mano."""
+    left = [
+        (0.0, auricular_oreja()),
+        (0.80, auricular_en_mano(up=0.06)),
+        (0.95, auricular_en_mano()),                 # lo cuelga
+        (1.10, auricular_en_mano(up=-0.03, cur=OPEN)),
+        (1.80, pose_hang(-1)),
+    ]
+    head = [(0.0, (16.31, -0.66, 1.58), -10.0, -10.0), (0.80, (16.25, -0.62, 1.57), 8.0, -18.0),
+            (1.10, (16.25, -0.62, 1.56), 10.0, -24.0), (1.80, (16.27, -0.74, 1.58), 6.0, -18.0)]
+    lean = [(0.0, (0, 0, 0)), (0.80, (0, 0.06, 0)), (1.10, (0, 0.06, 0)), (1.80, (0, 0, 0))]
+    return dict(dur=1.8, head=head, lean=lean, arms={1: [(0.0, pose_hang(1))], -1: left}, pasillo=True,
+                objetos=[dict(nombre=AURICULAR, agarre=None, suelta=0.95, mano="hand.L")], cable=(None, 0.95))
+
+
+# ---------------------------------------------------------------------------
+# Los escondites de la vuelta 5 (6.7): el ropero del 4C y el cuarto de limpieza. Cada puerta tiene
+# el origen en su bisagra y gira alrededor de Z; al salir, vuelve sola a como estaba, para que el
+# escondite empiece siempre igual.
+# ---------------------------------------------------------------------------
+def puerta_local(nombre, punto):
+    """Un punto de la puerta (en el mundo, con la puerta en reposo) en sus coordenadas con el giro
+    en cero: asi se lo puede llevar a cualquier angulo (en_puerta)."""
+    ob = bpy.data.objects[nombre]
+    H = ob.matrix_world.translation
+    return Matrix.Rotation(-ob.rotation_euler.z, 3, "Z") @ (Vector(punto) - H)
+
+
+def en_puerta(nombre, local, angulo):
+    ob = bpy.data.objects[nombre]
+    return ob.matrix_world.translation + Matrix.Rotation(R(angulo), 3, "Z") @ local
+
+
+def mano_en_puerta(nombre, local, angulo_fn, palma, lado, cur=GRIP_KNOB, frozen=None, atras=0.03):
+    """La mano en un punto de la puerta, con la palma hacia ella (palma: en las coordenadas de la
+    puerta, con el giro en cero) y el pulgar arriba. Sigue a la puerta mientras gira."""
+    def a(t):
+        return angulo_fn(frozen if frozen is not None else t)
+
+    def g_fn(t):
+        n = Matrix.Rotation(R(a(t)), 3, "Z") @ Vector(palma)
+        return en_puerta(nombre, local, a(t)) - n * atras
+    def r_fn(t):
+        n = Matrix.Rotation(R(a(t)), 3, "Z") @ Vector(palma)
+        return hand_rot_thumb((0.0, 0.0, 1.0), n, lado)
+    return pose_world(g_fn, r_fn, (0.6 * lado, -0.3, -1.0), cur)
+
+
+def tramos(claves):
+    """claves: [(tiempo, angulo)] -> angulo(t), suave entre una clave y la siguiente."""
+    def f(t):
+        if t <= claves[0][0]:
+            return claves[0][1]
+        for (t0, a0), (t1, a1) in zip(claves, claves[1:]):
+            if t <= t1:
+                return a0 + (a1 - a0) * smooth((t - t0) / (t1 - t0))
+        return claves[-1][1]
+    return f
+
+
+def ropero_manija():
+    """La manija de afuera del ropero y un punto del lado de adentro, cerca del borde libre."""
+    m = bpy.data.objects["4c_ropero_manija_der"]
+    co = [m.matrix_world @ v.co for v in m.data.vertices]
+    k = Vector([(min(p[i] for p in co) + max(p[i] for p in co)) / 2 for i in range(3)])
+    afuera = puerta_local(ROPERO, k)
+    adentro = afuera + Vector((-0.045, 0.02, 0.0))
+    return afuera, adentro
+
+
+def clip_esconderse_ropero():
+    """El ropero del 4C (vuelta 5): Elias abre con la derecha la puerta entreabierta (se abre hacia
+    el cuarto), se mete, se da vuelta y la cierra desde adentro, casi del todo: por la rendija se
+    ve el cuarto. Para agarrarla abierta se asoma un poco afuera."""
+    afuera, adentro = ropero_manija()
+    reposo = math.degrees(bpy.data.objects[ROPERO].rotation_euler.z)
+    angulo = tramos([(0.65, reposo), (1.40, 105.0), (2.95, 105.0), (3.70, ROPERO_CERRADO)])
+    right = [
+        (0.0, pose_hang(1)),
+        (0.45, mano_en_puerta(ROPERO, afuera, angulo, (-1, 0, 0), 1, cur=OPEN, atras=0.08)),
+        (0.65, mano_en_puerta(ROPERO, afuera, angulo, (-1, 0, 0), 1)),         # agarra la manija
+        (1.40, mano_en_puerta(ROPERO, afuera, angulo, (-1, 0, 0), 1)),         # la abre
+        (1.60, mano_en_puerta(ROPERO, afuera, angulo, (-1, 0, 0), 1, cur=OPEN, frozen=1.4, atras=0.07)),
+        (2.10, pose_hang(1)),
+        (2.75, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1, cur=OPEN, atras=0.08)),
+        (2.95, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1)),         # desde adentro
+        (3.70, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1)),         # la cierra
+        (3.90, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1, cur=OPEN, frozen=3.7, atras=0.06)),
+        (4.40, pose_hang(1)),
+    ]
+    head = [(0.0, (9.70, -3.05, 1.58), 100.0, -20.0), (0.60, (9.55, -3.10, 1.56), 107.0, -40.0),
+            (1.40, (9.66, -2.89, 1.56), 30.0, -32.0), (2.00, (9.22, -3.02, 1.56), 50.0, -12.0),
+            (2.40, (8.80, -3.00, 1.57), 0.0, -12.0), (2.85, (9.12, -2.90, 1.55), -54.0, -36.0),
+            (3.40, (9.00, -3.01, 1.55), -100.0, -34.0), (3.70, (8.76, -3.02, 1.57), -125.0, -30.0),
+            (4.40, (8.74, -3.06, 1.58), -118.0, -4.0)]   # mirando por la rendija, hacia el cuarto
+    lean = [(0.0, (0, 0, 0)), (0.6, (0, 0.10, -0.02)), (1.4, (0, 0.06, 0)), (2.1, (0, 0, 0)),
+            (2.85, (0, 0.12, -0.02)), (3.4, (0, 0.06, 0)), (3.7, (0, 0.02, 0)), (4.4, (0, 0, 0))]
+    return dict(dur=4.4, head=head, lean=lean, arms={1: right, -1: [(0.0, pose_hang(-1))]}, pasillo=True,
+                puertas={ROPERO: angulo})
+
+
+def clip_salir_ropero():
+    """Sale del ropero: empuja con la derecha la puerta desde adentro, sale al cuarto y la puerta
+    vuelve sola a quedar entreabierta."""
+    _afuera, adentro = ropero_manija()
+    reposo = math.degrees(bpy.data.objects[ROPERO].rotation_euler.z)
+    angulo = tramos([(0.40, ROPERO_CERRADO), (1.20, 100.0), (2.20, 100.0), (3.20, reposo)])
+    right = [
+        (0.0, pose_hang(1)),
+        (0.25, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1, cur=OPEN, atras=0.07)),
+        (0.40, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1)),         # la empuja
+        (1.00, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1)),
+        (1.20, mano_en_puerta(ROPERO, adentro, angulo, (1, 0, 0), 1, cur=OPEN, frozen=1.0, atras=0.07)),
+        (1.70, pose_hang(1)),
+        (3.20, pose_hang(1)),
+    ]
+    head = [(0.0, (8.74, -3.06, 1.58), -118.0, -4.0), (0.40, (8.75, -3.02, 1.57), -128.0, -36.0),
+            (1.00, (9.05, -2.95, 1.57), -60.0, -26.0), (2.00, (9.55, -3.05, 1.58), -90.0, -6.0),
+            (3.20, (9.75, -3.05, 1.58), -95.0, -3.0)]
+    lean = [(0.0, (0, 0, 0)), (0.4, (0, 0.06, 0)), (1.0, (0, 0.10, 0)), (1.6, (0, 0, 0))]
+    return dict(dur=3.2, head=head, lean=lean, arms={1: right, -1: [(0.0, pose_hang(-1))]}, pasillo=True,
+                puertas={ROPERO: angulo})
+
+
+# La perilla de la puerta del cuarto de limpieza, en sus coordenadas con el giro en cero (la hoja va
+# de la bisagra hacia +Y; afuera es -X, el tramo corto)
+LIMPIEZA_AFUERA = Vector((-0.06, 0.69, 1.01))
+LIMPIEZA_ADENTRO = Vector((0.07, 0.69, 1.01))
+
+
+def clip_esconderse_limpieza():
+    """El cuarto de limpieza (vuelta 5): desde el tramo corto empuja con la izquierda la puerta de
+    celosia (se abre hacia adentro), entra y se da vuelta en el rincon del fondo, fuera del
+    recorrido de la hoja. Con la derecha la empuja para cerrarla, y la puerta termina de cerrarse
+    sola. Queda mirando el tramo corto entre las tablillas."""
+    angulo = tramos([(0.7, 0.0), (1.3, -40.0), (2.0, -95.0), (3.2, -95.0), (3.7, -45.0), (4.1, 0.0)])
+    left = [
+        (0.0, pose_hang(-1)),
+        (0.50, mano_en_puerta(LIMPIEZA, LIMPIEZA_AFUERA, angulo, (1, 0, 0), -1, cur=OPEN, atras=0.08)),
+        (0.70, mano_en_puerta(LIMPIEZA, LIMPIEZA_AFUERA, angulo, (1, 0, 0), -1)),    # la perilla
+        (1.30, mano_en_puerta(LIMPIEZA, LIMPIEZA_AFUERA, angulo, (1, 0, 0), -1)),    # empuja
+        (1.45, mano_en_puerta(LIMPIEZA, LIMPIEZA_AFUERA, angulo, (1, 0, 0), -1, cur=OPEN, frozen=1.3, atras=0.07)),
+        (1.90, pose_hang(-1)),
+        (4.60, pose_hang(-1)),
+    ]
+    right = [
+        (0.0, pose_hang(1)),
+        (3.00, pose_hang(1)),
+        (3.12, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1, cur=OPEN, atras=0.08)),
+        (3.22, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1)),   # desde adentro
+        (3.70, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1)),   # la empuja
+        (3.85, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1, cur=OPEN, frozen=3.7, atras=0.07)),
+        (4.30, pose_hang(1)),
+        (4.60, pose_hang(1)),
+    ]
+    head = [(0.0, (17.25, -4.45, 1.58), -75.0, -20.0), (0.70, (17.42, -4.42, 1.55), -60.0, -40.0),
+            (1.30, (17.83, -4.41, 1.56), -78.0, -30.0), (2.20, (18.55, -4.40, 1.57), -90.0, -8.0),
+            (2.70, (18.80, -4.55, 1.57), -170.0, -12.0), (3.05, (18.71, -4.72, 1.49), -210.0, -38.0),
+            (3.70, (18.72, -4.54, 1.53), -283.0, -30.0), (4.60, (18.85, -4.55, 1.58), -270.0, -5.0)]
+    lean = [(0.0, (0, 0, 0)), (0.7, (0, 0.12, -0.02)), (1.3, (0, 0.04, 0)), (2.0, (0, 0, 0)),
+            (3.15, (0, 0.20, -0.04)), (3.7, (0, 0.06, 0)), (4.3, (0, 0, 0))]
+    return dict(dur=4.6, head=head, lean=lean, arms={1: right, -1: left}, pasillo=True,
+                puertas={LIMPIEZA: angulo})
+
+
+def clip_salir_limpieza():
+    """Sale del cuarto de limpieza: tira de la puerta hacia si con la derecha, retrocediendo hacia
+    el rincon para que la hoja pase, y sale al tramo corto. La puerta vuelve sola a cerrarse."""
+    angulo = tramos([(0.55, 0.0), (1.05, -35.0), (1.60, -95.0), (2.60, -95.0), (3.60, 0.0)])
+    right = [
+        (0.0, pose_hang(1)),
+        (0.40, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1, cur=OPEN, atras=0.08)),
+        (0.55, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1)),   # la perilla
+        (1.05, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1)),   # tira
+        (1.20, mano_en_puerta(LIMPIEZA, LIMPIEZA_ADENTRO, angulo, (-1, 0, 0), 1, cur=OPEN, frozen=1.05, atras=0.07)),
+        (1.70, pose_hang(1)),
+        (3.60, pose_hang(1)),
+    ]
+    head = [(0.0, (18.85, -4.55, 1.58), 90.0, -5.0), (0.50, (18.35, -4.30, 1.54), 77.0, -36.0),
+            (1.05, (18.60, -4.20, 1.52), 120.0, -34.0), (1.60, (18.70, -4.10, 1.57), 95.0, -8.0),
+            (2.60, (17.30, -4.40, 1.58), 90.0, -5.0), (3.60, (17.20, -4.40, 1.58), 90.0, -4.0)]
+    lean = [(0.0, (0, 0, 0)), (0.5, (0, 0.12, -0.02)), (1.05, (0, 0.16, -0.02)), (1.7, (0, 0, 0))]
+    return dict(dur=3.6, head=head, lean=lean, arms={1: right, -1: [(0.0, pose_hang(-1))]}, pasillo=True,
+                puertas={LIMPIEZA: angulo})
+
+
 CLIPS = {
     "reposo": clip_reposo,
     "mirar_manos": clip_mirar_manos,
@@ -811,9 +1181,24 @@ CLIPS = {
     "tomar_cuaderno": clip_tomar_cuaderno,
     "recoger_mesa": clip_recoger_mesa,
     "recoger_piso": clip_recoger_piso,
+    "tomar_polaroid": clip_tomar_polaroid,
+    "sacar_foto": clip_sacar_foto,
+    "telefono_publico_contestar": clip_telefono_publico_contestar,
+    "telefono_publico_colgar": clip_telefono_publico_colgar,
+    "esconderse_ropero": clip_esconderse_ropero,
+    "salir_ropero": clip_salir_ropero,
+    "esconderse_limpieza": clip_esconderse_limpieza,
+    "salir_limpieza": clip_salir_limpieza,
 }
 PREVIEW = ["mirar_manos", "abrir_puerta", "empujar_puerta", "telefono_contestar", "telefono_colgar", "tomar_jeringa", "sacar_dosis",
-           "tomar_agua", "tomar_cuaderno", "recoger_mesa", "recoger_piso"]
+           "tomar_agua", "tomar_cuaderno", "recoger_mesa", "recoger_piso", "tomar_polaroid", "sacar_foto",
+           "telefono_publico_contestar", "telefono_publico_colgar", "esconderse_ropero", "salir_ropero",
+           "esconderse_limpieza", "salir_limpieza"]
+
+
+def objetos_del_clip(clip):
+    """Lo que la mano agarra en el clip: una lista (algunos clips dicen uno solo, en 'objeto')."""
+    return clip.get("objetos") or ([clip["objeto"]] if clip.get("objeto") else [])
 
 
 def nframes(dur):
@@ -828,6 +1213,7 @@ def bake_clip(rig, head, door, name, clip):
     Tambien guarda la accion de la cabeza (y de la puerta) para la vista previa."""
     n = nframes(clip["dur"])
     REACH["max"] = -1.0
+    REACH["faltas"] = []
     rig.animation_data_create()
     rig.animation_data.action = None
     names = arm_bone_names()
@@ -840,6 +1226,7 @@ def bake_clip(rig, head, door, name, clip):
         root = (VM + vec_at(clip.get("lean"), t)
                 + Vector((0, 0, breath(t, period=clip["dur"] if clip.get("loop") else 2.5))))
         ctx = Ctx(t, hw, root)
+        REACH["ahora"] = t
         reset_pose(rig)
         rig.pose.bones["root"].location = root
         bpy.context.view_layer.update()
@@ -928,8 +1315,23 @@ def bake_clip(rig, head, door, name, clip):
         chorro.animation_data.action = None
         chorro.hide_render = True
     lado = "derecho" if REACH.get("lado", 1) > 0 else "izquierdo"
-    print(f"[clip] {name}: {n} cuadros; alcance sobrante {-REACH['max'] * 100:.1f} cm (brazo {lado}); "
+    print(f"[clip] {name}: {n} cuadros; alcance sobrante {-REACH['max'] * 100:.1f} cm (brazo {lado}, a los "
+          f"{REACH.get('t', 0.0):.2f} s); "
           f"desfase del hombro {up_loc * 1000:.2f} mm")
+    if REACH["faltas"]:
+        # Donde no llega: el primer y el ultimo segundo de cada tramo, y cuanto falta como mucho
+        tramos_, actual = [], None
+        for t, lado_, falta in REACH["faltas"]:
+            if actual and abs(t - actual[1]) < 1.5 / FPS and actual[2] == lado_:
+                actual = (actual[0], t, lado_, max(actual[3], falta))
+            else:
+                if actual:
+                    tramos_.append(actual)
+                actual = (t, t, lado_, falta)
+        tramos_.append(actual)
+        for t0, t1, lado_, falta in tramos_:
+            print(f"        no llega {'la derecha' if lado_ > 0 else 'la izquierda'} de {t0:.2f} a {t1:.2f} s "
+                  f"(falta {falta * 100:.0f} cm)")
     return dict(action=act, head=head_act, door=door_act, manija=manija_act, chorro=chorro_act, frames=n)
 
 
@@ -1003,6 +1405,12 @@ def preview_setup(rig, head, door, handset, info, tremor, clip):
         if ob.animation_data:
             ob.animation_data.action = None
         ob.matrix_world = a["reposo"]
+    bpy.data.objects[FOTO].hide_render = True       # aparece al disparar (sacar_foto)
+    cable = bpy.data.objects[CABLE]
+    if cable.animation_data:
+        cable.animation_data.action = None
+    cable.hide_render = False
+    bpy.data.collections[PASILLO].hide_render = not clip.get("pasillo")
     for nombre, clave in ((MANIJA, "manija"), (CHORRO, "chorro")):
         ob = bpy.data.objects[nombre]
         ob.animation_data_create()
@@ -1049,9 +1457,166 @@ def bake_follow(rig, ob, rest, info, grab, release, store, mano="hand.R"):
     return act
 
 
+def mano_en(rig, mano):
+    """La matriz del hueso de la mano en el mundo, en el cuadro de ahora."""
+    return rig.matrix_world @ rig.pose.bones[mano].matrix
+
+
+def hornear_matrices(ob, mats, visible=None):
+    """Guarda en una accion la matriz del objeto en cada cuadro y, si se da, si se ve."""
+    ob.animation_data_create()
+    ob.animation_data.action = None
+    ob.rotation_mode = "QUATERNION"
+    for f, m in enumerate(mats, start=1):
+        loc, rot, _s = m.decompose()
+        ob.location, ob.rotation_quaternion = loc, rot
+        ob.keyframe_insert("location", frame=f)
+        ob.keyframe_insert("rotation_quaternion", frame=f)
+        if visible is not None:
+            ob.hide_render = not visible[f - 1]
+            ob.keyframe_insert("hide_render", frame=f)
+    act = ob.animation_data.action
+    act.use_fake_user = True
+    return act
+
+
+def bake_sacar_foto(rig, head, info, clip, name):
+    """La camara y la foto de sacar_foto (con el temblor incluido, como bake_follow). La camara va
+    en la izquierda todo el clip; mientras la sostiene frente al pecho, tiene la base 31 cm adelante
+    y CAMARA_BASE_Z abajo de los ojos, con el frente hacia adelante. La foto aparece al disparar, sale por
+    la ranura (foto_en_camara) y, desde que la derecha la agarra, va en esa mano."""
+    T = FOTO_TIEMPOS
+    n = info["frames"]
+    scene.frame_set(1 + int(round(0.80 * FPS)))
+    en_cabeza = Matrix.Translation((0.0, 0.31, CAMARA_BASE_Z)) @ Matrix.Rotation(R(180), 4, "Z")
+    offset_cam = mano_en(rig, "hand.L").inverted() @ (head.matrix_world @ en_cabeza)
+    f_agarra = 1 + int(round(T["agarra"] * FPS))
+    camara, foto, offset_foto = [], [], None
+    for f in range(1, n + 1):
+        scene.frame_set(f)
+        t = (f - 1) / FPS
+        cam = mano_en(rig, "hand.L") @ offset_cam
+        camara.append(cam)
+        if f >= f_agarra:
+            if offset_foto is None:
+                offset_foto = mano_en(rig, "hand.R").inverted() @ (cam @ foto_en_camara(1.0))
+            foto.append(mano_en(rig, "hand.R") @ offset_foto)
+        else:
+            foto.append(cam @ foto_en_camara(smooth((t - T["sale"][0]) / (T["sale"][1] - T["sale"][0]))))
+    visible = [(f - 1) / FPS >= T["disparo"] for f in range(1, n + 1)]
+    hornear_matrices(bpy.data.objects[POLAROID], camara).name = POLAROID + "_" + name
+    hornear_matrices(bpy.data.objects[FOTO], foto, visible).name = FOTO + "_" + name
+
+
+def bake_puerta(info, nombre, angulo, name):
+    """Una puerta de un escondite gira alrededor de su bisagra (Z) segun angulo(t), en grados."""
+    ob = bpy.data.objects[nombre]
+    ob.animation_data_create()
+    ob.animation_data.action = None
+    ob.rotation_mode = "XYZ"
+    for f in range(1, info["frames"] + 1):
+        ob.rotation_euler.z = R(angulo((f - 1) / FPS))
+        ob.keyframe_insert("rotation_euler", index=2, frame=f)
+    act = ob.animation_data.action
+    act.name = nombre + "_" + name
+    act.use_fake_user = True
+
+
+def bake_cable(info, clip, name):
+    """El cable del auricular publico es una barra quieta: se esconde mientras el auricular esta
+    descolgado (en Unity, igual)."""
+    desde, hasta = clip["cable"]
+    ob = bpy.data.objects[CABLE]
+    ob.animation_data_create()
+    ob.animation_data.action = None
+    for f in range(1, info["frames"] + 1):
+        t = (f - 1) / FPS
+        ob.hide_render = (desde is None or t >= desde) and (hasta is None or t < hasta)
+        ob.keyframe_insert("hide_render", frame=f)
+    act = ob.animation_data.action
+    act.name = CABLE + "_" + name
+    act.use_fake_user = True
+
+
 # ---------------------------------------------------------------------------
 # Escena: el 4B + Elias
 # ---------------------------------------------------------------------------
+def material_simple(nombre, color, rough=0.8):
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Roughness"].default_value = rough
+    return m
+
+
+def crear_foto(col):
+    """La foto de la Polaroid (8,8 x 10,7 cm): en el plano XZ, con la imagen hacia +Y y el origen en
+    el centro. El marco blanco tiene el borde de abajo mas ancho, como una Polaroid 600. En Unity la
+    foto se arma igual (CamaraPolaroid) y la imagen es lo que vio la camara."""
+    w, h = FOTO_ANCHO / 2, FOTO_ALTO / 2
+    x0, x1, z0, z1 = FOTO_IMAGEN
+    verts = [(-w, 0.0008, -h), (w, 0.0008, -h), (w, 0.0008, h), (-w, 0.0008, h),      # marco, del lado de la imagen
+             (x0, 0.0012, z0), (x1, 0.0012, z0), (x1, 0.0012, z1), (x0, 0.0012, z1),  # imagen
+             (-w, -0.0008, -h), (w, -0.0008, -h), (w, -0.0008, h), (-w, -0.0008, h)]  # atras
+    caras = [(0, 3, 2, 1), (4, 7, 6, 5), (8, 9, 10, 11)]
+    me = bpy.data.meshes.new(FOTO)
+    me.from_pydata(verts, [], caras)
+    me.materials.append(material_simple("FotoMarco", (0.86, 0.84, 0.78)))
+    me.materials.append(material_simple("FotoImagen", (0.05, 0.06, 0.07), rough=0.4))
+    me.polygons[1].material_index = 1
+    ob = bpy.data.objects.new(FOTO, me)
+    col.objects.link(ob)
+    ob.rotation_mode = "QUATERNION"
+    ob.hide_render = True
+    return ob
+
+
+def cargar_pasillo(col_e):
+    """Trae del pasillo del 4o piso (pasillo_piso4.blend, que esta en las mismas coordenadas) lo que
+    usan los clips de la Noche 2: la Polaroid de la repisa, el auricular del telefono publico y,
+    para las vistas previas de esos clips, el pasillo mismo con sus luces. En las vistas del 4B no
+    se ve."""
+    antes = set(bpy.data.objects)
+    with bpy.data.libraries.load(os.path.join(SCENE_DIR, "pasillo_piso4.blend"), link=False) as (src, dst):
+        dst.collections = [c for c in src.collections if c in PASILLO_COLECCIONES]
+    padre = bpy.data.collections.new(PASILLO)
+    scene.collection.children.link(padre)
+    for c in dst.collections:
+        padre.children.link(c)
+        if c.name.startswith("Vuelta3"):
+            c.hide_render = False  # la Polaroid en la repisa (en el .blend del pasillo, la vuelta 0)
+    padre.hide_render = True
+    bpy.context.view_layer.update()  # si no, lo recien cargado tiene la matriz del mundo vacia
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+
+    def nuevo(nombre):
+        return next(o for o in nuevos if o.name == nombre or o.name.startswith(nombre + "."))
+
+    nuevo("telefono_auricular").name = AURICULAR   # el 4B tiene otro con el mismo nombre
+    nuevo("telefono_cable").name = CABLE
+
+    pol = bpy.data.objects[POLAROID]
+    pol.rotation_mode = "QUATERNION"
+    au = bpy.data.objects[AURICULAR]
+    co = [au.matrix_world @ v.co for v in au.data.vertices]
+    c = Vector([(min(p[i] for p in co) + max(p[i] for p in co)) / 2 for i in range(3)])
+    au.data.transform(Matrix.Translation(-(au.matrix_world.inverted() @ c)))
+    au.location = c
+    au.rotation_mode = "QUATERNION"
+    foto = crear_foto(col_e)
+    bpy.context.view_layer.update()
+    AGARRABLES[POLAROID] = {"agarre": pol.matrix_world @ Vector((0.0, 0.0, 0.097)), "reposo": pol.matrix_world.copy()}
+    AGARRABLES[AURICULAR] = {"agarre": c, "reposo": au.matrix_world.copy()}
+    AGARRABLES[FOTO] = {"agarre": Vector(), "reposo": foto.matrix_world.copy()}
+    # Las puertas de los escondites: no se agarran, pero tienen su pista como lo que se agarra
+    for nombre in (ROPERO, LIMPIEZA):
+        AGARRABLES[nombre] = {"agarre": Vector(), "reposo": bpy.data.objects[nombre].matrix_world.copy()}
+        h = bpy.data.objects[nombre].matrix_world.translation
+        print(f"[pasillo] {nombre}: bisagra en {tuple(round(v, 3) for v in h)}, "
+              f"giro {math.degrees(bpy.data.objects[nombre].rotation_euler.z):.1f}")
+    print(f"[pasillo] Polaroid en {tuple(round(v, 3) for v in pol.matrix_world.translation)}, "
+          f"auricular en {tuple(round(v, 3) for v in c)}")
 def setup_scene():
     bpy.ops.wm.open_mainfile(filepath=os.path.join(SCENE_DIR, "departamento_4b.blend"))
     global scene
@@ -1122,6 +1687,7 @@ def setup_scene():
         ob.rotation_mode = "QUATERNION"
         bpy.context.view_layer.update()
         AGARRABLES[nombre] = {"agarre": agarre, "reposo": ob.matrix_world.copy()}
+    cargar_pasillo(col_e)
 
     door = bpy.data.objects["puerta_dormitorio"]
     r = scene.render
@@ -1232,16 +1798,23 @@ def main():
         print("[aviso] no se encontro ffmpeg: solo se guardan las hojas de cuadros")
     videos = []
     store = {}
+    stores = {}  # donde agarro la mano cada objeto: para soltarlo en otro clip (el auricular publico)
     for name in PREVIEW:
         info, clip = infos[name], clips[name]
         preview_setup(rig, head, door, handset, info, tremor, clip)
         if clip.get("handset"):
             bake_handset(rig, handset, info, clip, store).name = "auricular_" + name
-        if clip.get("objeto"):
-            o = clip["objeto"]
-            nombre = o["nombre"]
-            bake_follow(rig, bpy.data.objects[nombre], AGARRABLES[nombre]["reposo"], info, o["agarre"],
-                        o.get("suelta"), {}, o.get("mano", "hand.R")).name = nombre + "_" + name
+        if clip.get("hornear"):
+            clip["hornear"](rig, head, info, clip, name)
+        else:
+            for o in objetos_del_clip(clip):
+                nombre = o["nombre"]
+                bake_follow(rig, bpy.data.objects[nombre], AGARRABLES[nombre]["reposo"], info, o["agarre"],
+                            o.get("suelta"), stores.setdefault(nombre, {}), o.get("mano", "hand.R")).name = nombre + "_" + name
+        if clip.get("cable"):
+            bake_cable(info, clip, name)
+        for nombre, angulo in clip.get("puertas", {}).items():
+            bake_puerta(info, nombre, angulo, name)
         if ONLY and name not in ONLY:
             continue
         v = render_preview(name, info["frames"], ffmpeg)
@@ -1337,9 +1910,12 @@ def exportar_a_unity(rig, head, door, handset, infos, clips):
         for ob, accion in moviles:
             if accion is not None:
                 pista = {"clip": name, "objeto": ob.name, "reposo": reposo[ob.name], "matrices": muestrear(ob, accion, n)}
-                o = clips[name].get("objeto")
-                if o and o["nombre"] == ob.name:
-                    pista["mano"], pista["agarre"] = o.get("mano", "hand.R"), o["agarre"]
+                for o in objetos_del_clip(clips[name]):
+                    if o["nombre"] != ob.name:
+                        continue
+                    pista["mano"] = o.get("mano", "hand.R")
+                    if o.get("agarre") is not None:
+                        pista["agarre"] = o["agarre"]
                     if o.get("suelta") is not None:
                         pista["suelta"] = o["suelta"]
                 pistas.append(pista)

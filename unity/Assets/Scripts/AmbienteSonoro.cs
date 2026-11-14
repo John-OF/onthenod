@@ -4,13 +4,15 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 /// <summary>
-/// El ambiente del 4B (sección 11): la ciudad de noche de fondo, el zumbido del fluorescente de
-/// la cocina y, de vez en cuando, algo del edificio: las cañerías, un golpe en el departamento
-/// de arriba, los vecinos a través de la pared. El zumbido y los ruidos del edificio son de la
-/// abstinencia: bajo el efecto se callan y queda la ciudad.
+/// El ambiente del 4B y del pasillo (sección 11): la ciudad de noche de fondo, el zumbido del
+/// fluorescente de la cocina, los bucles del pasillo (la máquina del elevador, sus fluorescentes)
+/// y, de vez en cuando, algo del edificio: las cañerías, un golpe en el departamento de arriba,
+/// los vecinos a través de la pared, el elevador que se mueve y no llega. Los zumbidos y los
+/// ruidos del edificio son de la abstinencia: bajo el efecto se callan y queda la ciudad.
 ///
 /// Va en un objeto de la escena. Los lugares están en coordenadas de Unity, relativas a la raíz
-/// del 4B (espacio). Los sonidos salen de Assets/Audio (audio/scripts/sonidos.py).
+/// del 4B (espacio; el pasillo está en las mismas). Los sonidos salen de Assets/Audio
+/// (audio/scripts/sonidos.py).
 /// </summary>
 public class AmbienteSonoro : MonoBehaviour
 {
@@ -36,6 +38,25 @@ public class AmbienteSonoro : MonoBehaviour
         public Vector3 lugar;
         [Range(0f, 1f)] public float volumen = 0.6f;
     }
+
+    /// <summary>Un sonido en bucle en un lugar (la máquina del elevador, un fluorescente).</summary>
+    [Serializable]
+    public class Bucle
+    {
+        public AudioClip sonido;
+        public Vector3 lugar;
+        [Range(0f, 1f)] public float volumen = 0.3f;
+        [Tooltip("Hasta cuántos metros se oye.")]
+        public float alcance = 7f;
+        [Tooltip("Suena solo mientras esta luz está prendida (el zumbido de su fluorescente). Vacío: siempre.")]
+        public Light luz;
+        [Tooltip("Se calla bajo el efecto.")]
+        public bool soloEnLaAbstinencia = true;
+        [NonSerialized] public AudioSource fuente;
+    }
+
+    [Header("Otros bucles (el pasillo)")]
+    public Bucle[] bucles;
 
     [Header("Los ruidos del edificio, de vez en cuando")]
     public Suelto[] sueltos;
@@ -63,6 +84,16 @@ public class AmbienteSonoro : MonoBehaviour
 
         edificio = Fuente("Edificio", Vector3.zero, true, 1f, 15f);
         StartCoroutine(DeVezEnCuando());
+
+        if (bucles != null)
+            foreach (var b in bucles)
+            {
+                b.fuente = Fuente(b.sonido != null ? b.sonido.name : "Bucle", b.lugar, true, 1f, b.alcance);
+                b.fuente.clip = b.sonido;
+                b.fuente.loop = true;
+                b.fuente.volume = 0f;
+                b.fuente.Play();
+            }
     }
 
     AudioSource Fuente(string nombre, Vector3 lugar, bool enElEspacio, float cerca = 1f, float lejos = 10f)
@@ -83,6 +114,16 @@ public class AmbienteSonoro : MonoBehaviour
     {
         // El zumbido se apaga despacio bajo el efecto y vuelve con el bajón
         tubo.volume = Mathf.MoveTowards(tubo.volume, EnLaAbstinencia ? volumenZumbido : 0f, 0.5f * Time.deltaTime);
+        if (bucles != null)
+            foreach (var b in bucles)
+            {
+                if (b.fuente == null)
+                    continue;
+                bool suena = (!b.soloEnLaAbstinencia || EnLaAbstinencia) && (b.luz == null || b.luz.isActiveAndEnabled);
+                // Un fluorescente se corta de golpe con su luz; con el efecto se apaga despacio.
+                b.fuente.volume = b.luz != null && !b.luz.isActiveAndEnabled ? 0f
+                                : Mathf.MoveTowards(b.fuente.volume, suena ? b.volumen : 0f, 0.5f * Time.deltaTime);
+            }
     }
 
     IEnumerator DeVezEnCuando()

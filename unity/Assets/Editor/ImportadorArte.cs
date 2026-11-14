@@ -26,6 +26,7 @@ using UnityEngine;
 ///   - Escenarios, para la luz precalculada: coordenadas para el mapa de luz y todo marcado
 ///     como fijo (Contribute GI). Lo chico (menos de 25 cm) toma la luz de las sondas en vez
 ///     del mapa de luz. Lo que se mueve en una escena (la puerta que se abre) se desmarca ahí.
+///   - Escenarios: mallas legibles (Read/Write), para armar la navegación de Tomás en el juego.
 /// Volver a correr un script de Blender reimporta su carpeta con estas reglas.
 /// </summary>
 public class ImportadorArte : AssetPostprocessor
@@ -35,7 +36,7 @@ public class ImportadorArte : AssetPostprocessor
     const float TamanoConColision = 0.25f; // metros
 
     // Subir este número hace que Unity reimporte Assets/Art con las reglas nuevas.
-    public override uint GetVersion() => 12;
+    public override uint GetVersion() => 13;
 
     static bool EsArte(string ruta) => ruta.StartsWith(CarpetaArte);
 
@@ -97,6 +98,9 @@ public class ImportadorArte : AssetPostprocessor
         else if (escena != null)
         {
             importador.generateSecondaryUV = true; // escenario: coordenadas para el mapa de luz
+            // Tomás arma en el momento por dónde puede caminar con sus colisiones (TomasEnElPasillo):
+            // fuera del editor, eso solo se puede con las mallas legibles.
+            importador.isReadable = true;
         }
     }
 

@@ -3,21 +3,35 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// El teléfono del 4B (6.5). Puede sonar (Sonar); Elías contesta (levanta el auricular y se lo
-/// lleva a la oreja), escucha hasta que se vuelve a apretar Interactuar, y cuelga. Al contestar
-/// queda mirando hacia el pasillo y la puerta del baño, como en Blender. En la Noche 1, al
-/// contestar solo hay estática. Si suena y nadie contesta, es una llamada perdida: las dos
-/// cosas cuentan para el final (Partida).
+/// Un teléfono (6.5): el del 4B o el teléfono público del pasillo (Noche 2, vuelta 3). Puede
+/// sonar (Sonar); Elías contesta (levanta el auricular y se lo lleva a la oreja), escucha hasta
+/// que se vuelve a apretar Interactuar, y cuelga. En el 4B, al contestar queda mirando hacia el
+/// pasillo y la puerta del baño, como en Blender. Por ahora, al contestar solo hay estática. Si
+/// suena y nadie contesta, es una llamada perdida: las dos cosas cuentan para el final (Partida).
 ///
-/// Va en la base del teléfono, con una colisión para que la mirada de Elías lo encuentre.
-/// Los sonidos salen de Assets/Audio (audio/scripts/sonidos.py).
+/// Cada teléfono tiene sus clips (telefono_contestar y telefono_colgar en el 4B;
+/// telefono_publico_contestar y telefono_publico_colgar en el pasillo). Va en la base del
+/// teléfono, con una colisión para que la mirada de Elías lo encuentre. Los sonidos salen de
+/// Assets/Audio (audio/scripts/sonidos.py).
 /// </summary>
 public class TelefonoInteractivo : Interactuable
 {
     [Tooltip("La raíz del escenario de Blender (el 4B): las pistas de los clips están en sus coordenadas.")]
     public Transform espacio;
-    [Tooltip("El auricular: su nombre es el de su pista en el JSON de los brazos.")]
+    [Tooltip("El auricular.")]
     public Transform auricular;
+    [Tooltip("Su pista en el JSON de los brazos. Vacío: el nombre del auricular (en el 4B, telefono_auricular).")]
+    public string pista;
+    [Tooltip("Lo que se esconde mientras el auricular no está colgado: el cable del teléfono público, que es una barra quieta.")]
+    public GameObject cable;
+
+    [Header("Clips de los brazos")]
+    public string clipContestar = "telefono_contestar";
+    public string clipColgar = "telefono_colgar";
+    [Tooltip("Segundo de clipContestar en que la mano agarra el auricular (ver brazos_animaciones.py).")]
+    public float agarraAlContestar = 0.75f;
+    [Tooltip("Segundo de clipColgar en que la mano lo suelta en la base.")]
+    public float sueltaAlColgar = 0.95f;
 
     [Header("Sonidos")]
     public AudioClip timbre;
@@ -28,15 +42,14 @@ public class TelefonoInteractivo : Interactuable
 
     [Tooltip("Cuántas veces suena antes de cortarse.")]
     public int vueltas = 8;
+    [Tooltip("Hasta cuántos metros se oye el timbre.")]
+    public float alcanceTimbre = 14f;
 
     /// <summary>Si está sonando ahora.</summary>
     public bool Sonando { get; private set; }
 
     /// <summary>Avisa al terminar una llamada: true si la contestó, false si la dejó sonar.</summary>
     public event Action<bool> Termino;
-
-    // Cuándo la mano agarra y suelta el auricular en cada clip (segundos, ver brazos_animaciones.py).
-    const float AgarraAlContestar = 0.75f, SueltaAlColgar = 0.95f;
 
     AudioSource parlante, oreja;
     bool llamadaEnCurso;
@@ -48,7 +61,7 @@ public class TelefonoInteractivo : Interactuable
         parlante.spatialBlend = 1f;
         parlante.rolloffMode = AudioRolloffMode.Linear;
         parlante.minDistance = 1f;
-        parlante.maxDistance = 14f;
+        parlante.maxDistance = alcanceTimbre;
         parlante.playOnAwake = false;
         oreja = gameObject.AddComponent<AudioSource>();
         oreja.spatialBlend = 0f;
@@ -70,6 +83,19 @@ public class TelefonoInteractivo : Interactuable
         StartCoroutine(Cortarse());
     }
 
+    /// <summary>Deja de sonar ya (Elías se fue): si nadie contestó, es una llamada perdida.</summary>
+    public void Callar()
+    {
+        if (!Sonando)
+            return;
+        StopAllCoroutines();
+        Sonando = false;
+        parlante.Stop();
+        llamadaEnCurso = false;
+        Partida.Llamada(false);
+        Termino?.Invoke(false);
+    }
+
     IEnumerator Cortarse()
     {
         // El clip del timbre es un ciclo entero: suena y calla.
@@ -83,15 +109,17 @@ public class TelefonoInteractivo : Interactuable
         Termino?.Invoke(false);
     }
 
-    public override bool PuedeUsar(Elias elias) => elias.LlegaAlInicio("telefono_contestar", espacio, transform);
+    string Pista => string.IsNullOrEmpty(pista) ? auricular.name : pista;
+
+    public override bool PuedeUsar(Elias elias) => elias.LlegaAlInicio(clipContestar, espacio, transform);
 
     public override IEnumerator Usar(Elias elias)
     {
         bool contesta = Sonando;
         bool agarro = false, solto = false;
-        yield return elias.Reproducir("telefono_contestar", espacio, false, t =>
+        yield return elias.Reproducir(clipContestar, espacio, false, t =>
         {
-            if (agarro || t < AgarraAlContestar)
+            if (agarro || t < agarraAlContestar)
                 return;
             agarro = true;
             if (Sonando)
@@ -100,21 +128,25 @@ public class TelefonoInteractivo : Interactuable
                 parlante.Stop();
             }
             parlante.PlayOneShot(descolgar);
-        }, (auricular.name, auricular));
+            if (cable != null)
+                cable.SetActive(false);
+        }, (Pista, auricular));
         oreja.clip = linea;
         oreja.Play();
 
         yield return elias.EsperarInteraccion();
 
-        yield return elias.Reproducir("telefono_colgar", espacio, true, t =>
+        yield return elias.Reproducir(clipColgar, espacio, true, t =>
         {
-            if (!solto && t >= SueltaAlColgar * 0.8f)
+            if (!solto && t >= sueltaAlColgar * 0.8f)
                 oreja.Stop(); // se aparta de la oreja
-            if (solto || t < SueltaAlColgar)
+            if (solto || t < sueltaAlColgar)
                 return;
             solto = true;
             parlante.PlayOneShot(colgar);
-        }, (auricular.name, auricular));
+            if (cable != null)
+                cable.SetActive(true);
+        }, (Pista, auricular));
 
         if (contesta && llamadaEnCurso)
         {

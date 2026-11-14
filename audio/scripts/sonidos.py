@@ -31,10 +31,26 @@ Elias (la abstinencia, 6.2):
   latido               un latido (los dos golpes del corazon); en Unity suena a un ritmo que sube
                        con la abstinencia
 
+La Noche 2, el pasillo del 4o piso (seccion 5):
+  goteo                  una gota que cae del techo en el charco frente al 4B (vuelta 2)
+  telefono_publico_timbre  un ciclo del timbre del telefono publico (vuelta 3): dos repiques
+                       de 1 s y silencio hasta los 6 s. En Unity va en bucle
+  elevador_zumbido     la maquina del elevador, detras de las puertas. Bucle de 4 s
+  elevador_pasa        el elevador que se mueve por el hueco y no llega (7 s)
+  elevador_puertas     las puertas del elevador que se abren (vuelta 5)
+  puerta_escalera_cierra  la puerta de la escalera que se cierra sola; el golpe a los 0,5 s
+  golpes_carmen        Dona Carmen toca la puerta del 4B al empezar la Noche 2: dos golpes suaves
+  polaroid_disparo     la Polaroid de Tomas: el obturador, el flash, el motor que saca la foto y el
+                       flash que se vuelve a cargar (1 s)
+  paso_arrastrado      un paso de Tomas muerto, que arrastra la zapatilla (vuelta 5)
+  atrapado             Tomas atrapa a Elias: un golpe grave y el timbre del 4B torcido (2,5 s)
+
 Voces PROVISIONALES (sintesis de voz de Windows, bajada de tono para que suene masculina).
 Hay que reemplazarlas por voces grabadas:
   voz_tomas_otra_vez_sin_dormir   Tomas en el sofa (Noche 1): "¿Otra vez sin dormir?"
   voz_eli_abreme                  una voz detras de la puerta (Noche 1): "Eli, abreme"
+  voz_tomas_contando              Tomas muerto frente al elevador (Noche 2, vuelta 5): "Uno,
+                                  dos... diez. ¡Listo o no, ahi voy!", un numero por segundo
 
 Uso (desde la carpeta del proyecto):
   python audio\scripts\sonidos.py            todo
@@ -464,10 +480,216 @@ def latido():
 
 
 # ---------------------------------------------------------------------------
+# La Noche 2: el pasillo del 4o piso (seccion 5)
+# ---------------------------------------------------------------------------
+def eco_pasillo(x, mezcla=0.3, cola=0.9):
+    """El pasillo y las escaleras: baldosa, concreto y paredes duras. Mas cola que el 4B."""
+    return eco(x, cola=cola, mezcla=mezcla, brillo=3000)
+
+
+def goteo():
+    """Una gota que cae del techo en el charco frente al 4B (vuelta 2): el golpe contra el agua y
+    la burbuja, que suena y sube de tono mientras se cierra. En Unity cae cada uno o dos segundos,
+    con el tono un poco distinto cada vez."""
+    x = np.zeros(int(0.9 * SR))
+    t = tiempo(0.008)
+    mezclar(x, 0.35 * filtro(rng.standard_normal(len(t)), bajo=1500, alto=7000) * np.exp(-t / 0.002), 0.0)
+    t = tiempo(0.09)
+    f = 1350 * (1 + 0.5 * (1 - np.exp(-t / 0.03)))
+    mezclar(x, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.022), 0.004)
+    # el salpicon: dos gotitas que vuelven a caer
+    for en in (0.07, 0.11):
+        t = tiempo(0.03)
+        mezclar(x, 0.12 * filtro(rng.standard_normal(len(t)), bajo=2500, alto=8000) * np.exp(-t / 0.004),
+                en + rng.uniform(-0.01, 0.01))
+    guardar("goteo", eco_pasillo(x, 0.35), pico=0.8)
+
+
+# Una campana mas chica y dura que las del 4B: el telefono publico se reconoce como otro
+CAMPANA_PUBLICO = [(1610, 1.0, 0.45), (3520, 0.6, 0.25), (4980, 0.35, 0.15), (7300, 0.2, 0.08)]
+
+
+def telefono_publico_timbre():
+    """Un ciclo del timbre del telefono publico del vestibulo (vuelta 3): dos repiques de 1 s,
+    separados por 0,4 s, y silencio hasta los 6 s. Una sola campana, mas chica y aspera que las
+    del 4B, y la caja de metal que vibra con el martillo. En Unity va en bucle."""
+    ciclo, hz, repique = 6.0, 24.0, 1.0
+    x = np.zeros(int(ciclo * SR))
+    caja = np.zeros(len(x))
+    for inicio in (0.0, repique + 0.4):
+        for k in range(int(repique * hz)):
+            s = np.zeros(int(1.5 * SR))
+            for f, a, d in CAMPANA_PUBLICO:
+                s += a * golpe(f * rng.uniform(0.997, 1.003), d, 1.5, rng.uniform(0, 2 * np.pi))
+            t = tiempo(0.004)
+            s[:len(t)] += 0.7 * filtro(rng.standard_normal(len(t)), bajo=3000) * np.linspace(1, 0, len(t))
+            mezclar(x, s * rng.uniform(0.8, 1.0), inicio + k / hz)
+        i, j = int(inicio * SR), int((inicio + repique) * SR)
+        caja[i:j] = 1.0
+    x += 0.25 * filtro(rng.standard_normal(len(x)), bajo=300, alto=1600) * caja
+    guardar("telefono_publico_timbre", eco_pasillo(x, 0.35))
+
+
+def elevador_zumbido():
+    """La maquina del elevador, detras de las puertas cerradas: el zumbido del motor quieto y el
+    aire que sube por el hueco. Bucle de 4 s (60 Hz da 240 vueltas enteras: no salta)."""
+    largo = 4.0
+    n = int(largo * SR)
+    t = np.arange(n) / SR
+    zumbido = sum(a * np.sin(2 * np.pi * 60 * k * t + rng.uniform(0, 2 * np.pi))
+                  for k, a in ((1, 1.0), (2, 0.5), (3, 0.3), (5, 0.12)))
+    aire = filtro(rng.standard_normal(n), bajo=40, alto=300)
+    x = 0.6 * zumbido + 1.2 * aire / np.max(np.abs(aire))
+    guardar("elevador_zumbido", filtro(x, alto=500), pico=0.5)
+
+
+def elevador_pasa():
+    """El elevador se mueve por el hueco y no llega (seccion 5: no viene). El motor arranca, los
+    cables traquetean, la cabina pasa detras de las puertas con un golpe sordo de las guias y el
+    freno la para. Se oye a traves de las puertas: sin agudos. 7 s."""
+    largo = 7.0
+    n = int(largo * SR)
+    t = np.arange(n) / SR
+    marcha = np.clip(t / 1.2, 0, 1) * np.clip((6.2 - t) / 1.0, 0, 1)
+    f = 95 + 45 * marcha
+    motor = np.tanh(2 * (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR))) * marcha
+    golpeteo = (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(6 + 4 * marcha) / SR)) ** 4
+    cables = filtro(rng.standard_normal(n), bajo=300, alto=1800) * golpeteo * marcha
+    x = 0.7 * motor + 0.5 * cables / np.max(np.abs(cables))
+    for en, fuerza in ((3.1, 1.0), (3.35, 0.5)):
+        tt = tiempo(0.8)
+        g = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt / d) for fr, a, d in ((55, 1.0, 0.15), (90, 0.6, 0.1), (160, 0.3, 0.06)))
+        mezclar(x, 1.5 * fuerza * g, en)
+    tt = tiempo(0.3)
+    mezclar(x, filtro(rng.standard_normal(len(tt)), bajo=200, alto=1500) * np.exp(-tt / 0.02), 6.3)
+    guardar("elevador_pasa", eco(filtro(x, alto=900), cola=0.8, mezcla=0.3, brillo=900), pico=0.8)
+
+
+def elevador_puertas():
+    """Las puertas del elevador que se abren (vuelta 5): el clac del seguro, el motor de las
+    puertas y las dos hojas que corren por su riel hasta el tope. 2,5 s."""
+    largo = 2.5
+    n = int(largo * SR)
+    t = np.arange(n) / SR
+    corre = np.clip((t - 0.25) / 0.3, 0, 1) * np.clip((1.9 - t) / 0.3, 0, 1)
+    motor = 0.4 * np.sin(2 * np.pi * np.cumsum(180 + 60 * corre) / SR) * corre
+    riel = filtro(rng.standard_normal(n), bajo=150, alto=1200) * corre
+    sacudida = filtro(rng.standard_normal(n), alto=20)
+    riel *= 1 + 0.5 * sacudida / np.max(np.abs(sacudida))
+    x = motor + 0.6 * riel / np.max(np.abs(riel))
+    for en, fuerza, grave in ((0.05, 0.5, 400), (1.95, 1.0, 120)):  # el seguro y el tope
+        tt = tiempo(0.4)
+        mezclar(x, fuerza * filtro(rng.standard_normal(len(tt)), bajo=grave, alto=grave * 8) * np.exp(-tt / 0.03), en)
+    guardar("elevador_puertas", eco_pasillo(x, 0.3), pico=0.85)
+
+
+# Modos de una puerta de metal hueca (frecuencia, amplitud, cuanto tarda en apagarse)
+PUERTA_METAL = [(62, 1.0, 0.18), (97, 0.8, 0.14), (151, 0.6, 0.10), (240, 0.45, 0.08), (410, 0.3, 0.05),
+                (780, 0.25, 0.03), (1450, 0.2, 0.02)]
+
+
+def puerta_escalera_cierra():
+    """La puerta de una escalera, que se cierra sola (tiene brazo cierrapuertas): el soplido del
+    brazo, la hoja de metal contra el marco y el clic del pestillo. El golpe cae a los 0,5 s.
+    Suena en la escalera: concreto, mucho eco."""
+    x = np.zeros(int(2.0 * SR))
+    tt = tiempo(0.5)
+    mezclar(x, 0.15 * filtro(rng.standard_normal(len(tt)), bajo=500, alto=2500) * np.sin(np.pi * tt / 0.5) ** 2, 0.0)
+    tt = tiempo(1.2)
+    hoja = sum(a * golpe(f * rng.uniform(0.98, 1.02), d, 1.2, rng.uniform(0, 2 * np.pi)) for f, a, d in PUERTA_METAL)
+    contacto = filtro(rng.standard_normal(len(tt)), bajo=400, alto=4000) * np.exp(-tt / 0.006)
+    mezclar(x, hoja + 0.6 * contacto, 0.5)
+    tt = tiempo(0.04)
+    mezclar(x, 0.5 * filtro(rng.standard_normal(len(tt)), bajo=2500, alto=8000) * np.exp(-tt / 0.003), 0.53)
+    guardar("puerta_escalera_cierra", eco_pasillo(x, 0.35, cola=1.2))
+
+
+def golpes_carmen():
+    """Dona Carmen toca la puerta del 4B al empezar la Noche 2: dos golpes suaves y espaciados,
+    con los nudillos de una mano vieja, oidos desde adentro. Distintos de los de la Noche 1."""
+    x = np.zeros(int(1.6 * SR))
+    for en, fuerza in ((0.0, 0.55), (0.5, 0.45)):
+        mezclar(x, nudillo(fuerza), en + rng.uniform(-0.02, 0.02))
+    guardar("golpes_carmen", eco(filtro(x, alto=1800), cola=0.45, mezcla=0.25, brillo=2000), pico=0.6)
+
+
+def polaroid_disparo():
+    """La Polaroid de Tomas al disparar (6.4): el clic del obturador, el chasquido del flash y
+    enseguida el motor que saca la foto por adelante (0,45 s, lo que tarda en salir en el clip
+    sacar_foto). Al final, el flash que se vuelve a cargar: un silbido agudo que sube. 1 s."""
+    x = np.zeros(int(1.0 * SR))
+    t = tiempo(0.03)
+    mezclar(x, 0.9 * filtro(rng.standard_normal(len(t)), bajo=2000, alto=9000) * np.exp(-t / 0.003), 0.0)
+    mezclar(x, 0.6 * filtro(rng.standard_normal(len(t)), bajo=800, alto=5000) * np.exp(-t / 0.006), 0.012)
+    t = tiempo(0.45)
+    f = 340 + 120 * np.sin(np.pi * t / 0.45)
+    motor = 0.25 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) + 0.3 * filtro(rng.standard_normal(len(t)), bajo=1500, alto=6000)
+    mezclar(x, 0.7 * filtro(motor, alto=4000) * np.sin(np.pi * t / 0.45) ** 0.6, 0.05)
+    t = tiempo(0.4)
+    silbido = np.sin(2 * np.pi * np.cumsum(2500 + 3000 * t / 0.4) / SR) * np.exp(-((t - 0.2) / 0.2) ** 2)
+    mezclar(x, 0.06 * silbido, 0.55)
+    guardar("polaroid_disparo", eco_pasillo(x, 0.25, cola=0.6), pico=0.8)
+
+
+def paso_arrastrado():
+    """Un paso de Tomas muerto en las baldosas del pasillo (vuelta 5): la zapatilla que se apoya y
+    se arrastra un poco antes de levantarse. En Unity suena con cada paso, un poco distinto."""
+    x = np.zeros(int(0.7 * SR))
+    t = tiempo(0.08)
+    mezclar(x, filtro(rng.standard_normal(len(t)), bajo=120, alto=1200) * np.exp(-t / 0.015), 0.0)    # el apoyo
+    t = tiempo(0.4)
+    roce = filtro(rng.standard_normal(len(t)), bajo=900, alto=5000) * np.sin(np.pi * t / 0.4) ** 1.5
+    roce *= 1 + 0.4 * np.sin(2 * np.pi * 23 * t)                                                       # la goma que vibra
+    mezclar(x, 0.35 * roce, 0.05)
+    guardar("paso_arrastrado", eco_pasillo(x, 0.3), pico=0.7)
+
+
+def atrapado():
+    """Tomas atrapa a Elias (vuelta 5; 6.7): un golpe grave, el timbre del telefono del 4B torcido y
+    un ruido que se corta. Es el destello del recuerdo de aquella noche. 2,5 s."""
+    x = np.zeros(int(2.5 * SR))
+    t = tiempo(1.5)
+    mezclar(x, sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, a, d in ((38, 1.0, 0.5), (57, 0.6, 0.35), (90, 0.3, 0.2))), 0.0)
+    for k in range(30):  # el timbre, como el del 4B pero bajado y a destiempo
+        mezclar(x, 0.5 * campanazo(k % 2, 0.6, largo=1.0), 0.05 + k / 23.0 + rng.uniform(-0.01, 0.01))
+    t = tiempo(1.2)
+    ruido = filtro(rng.standard_normal(len(t)), bajo=200, alto=6000) * np.exp(-t / 0.5)
+    mezclar(x, 0.6 * ruido, 0.0)
+    x = np.tanh(2.5 * x)                                                                                 # saturado
+    t = np.arange(len(x)) / SR
+    x *= np.clip((2.4 - t) / 0.3, 0, 1)
+    guardar("atrapado", x, pico=0.95)
+
+
+def recortar_silencio(x, umbral=0.02):
+    """Saca el silencio de antes y de despues de una voz."""
+    i = np.nonzero(np.abs(x) > umbral * np.max(np.abs(x)))[0]
+    return x[max(0, i[0] - 200):i[-1] + 800] if len(i) else x
+
+
+def voz_tomas_contando():
+    """Tomas muerto cuenta frente al elevador, como en las escondidas de ninos (vuelta 5, 6.7):
+    «Uno, dos... diez. ¡Listo o no, ahi voy!». Un numero por segundo: Elias tiene diez segundos
+    para esconderse. La frase final empieza a los 10,4 s. PROVISIONAL."""
+    x = np.zeros(int(14.0 * SR))
+    numeros = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"]
+    for i, numero in enumerate(numeros):
+        mezclar(x, recortar_silencio(sintetizar(numero + ".", tono=0.76)), 0.2 + i)
+    mezclar(x, recortar_silencio(sintetizar("¡Listo o no, ahí voy!", tono=0.76)), 10.4)
+    guardar("voz_tomas_contando", eco_pasillo(x, 0.3))
+
+
+# ---------------------------------------------------------------------------
 # Voces provisionales
 # ---------------------------------------------------------------------------
 def voz(nombre, texto, tono=0.8, detras_de_puerta=False):
     """Sintesis de voz de Windows (Sabina, es-MX), bajada de tono con ffmpeg. PROVISIONAL."""
+    x = sintetizar(texto, tono, detras_de_puerta)
+    guardar(nombre, eco(x, cola=0.3, mezcla=0.2 if detras_de_puerta else 0.12))
+
+
+def sintetizar(texto, tono=0.8, detras_de_puerta=False):
+    """La voz sintetica, sin eco."""
     with tempfile.TemporaryDirectory() as tmp:
         crudo = os.path.join(tmp, "crudo.wav")
         ps = ("Add-Type -AssemblyName System.Speech; "
@@ -484,8 +706,7 @@ def voz(nombre, texto, tono=0.8, detras_de_puerta=False):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", crudo, "-af", ",".join(filtros),
                         "-ar", str(SR), "-ac", "1", salida], check=True)
         with wave.open(salida, "rb") as w:
-            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
-    guardar(nombre, eco(x, cola=0.3, mezcla=0.2 if detras_de_puerta else 0.12))
+            return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768
 
 
 # ---------------------------------------------------------------------------
@@ -506,9 +727,26 @@ def main():
     vecinos_murmullo()
     respiracion()
     latido()
-    if "--sin-voces" not in sys.argv:
+    voces = "--sin-voces" not in sys.argv
+    if voces:
         voz("voz_tomas_otra_vez_sin_dormir", "¿Otra vez sin dormir?")
         voz("voz_eli_abreme", "Eli... ábreme.", detras_de_puerta=True)
+
+    # La Noche 2, con su propio azar: agregar sonidos aqui no cambia los de arriba
+    global rng
+    rng = np.random.default_rng(2)
+    goteo()
+    telefono_publico_timbre()
+    elevador_zumbido()
+    elevador_pasa()
+    elevador_puertas()
+    puerta_escalera_cierra()
+    golpes_carmen()
+    polaroid_disparo()
+    paso_arrastrado()
+    atrapado()
+    if voces:
+        voz_tomas_contando()
 
 
 main()

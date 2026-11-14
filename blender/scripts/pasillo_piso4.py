@@ -1184,7 +1184,9 @@ def departamento_4c(M):
         hoja.rotation_euler.z = R(ang)
     # Muebles tapados con sabanas, cajas, un cuadro caido
     blob("4c_sillon_tapado", (10.95, -4.35, 0.0), (0.48, 0.42, 0.52), M["sabana"], flat=0.6, amp=0.15, seed=11)
-    box("4c_mesa_tapada", (9.9, -3.0, 0.0), (10.9, -2.45, 0.74), M["sabana"])
+    # La mesa, contra la pared del pasillo y a la derecha de la puerta: por delante de la puerta
+    # tiene que quedar paso para llegar al ropero (Elias y Tomas miden unos 45 cm de ancho)
+    box("4c_mesa_tapada", (10.65, -2.6, 0.0), (11.65, -2.08, 0.74), M["sabana"])
     for i, (x, y, z, s) in enumerate(((11.35, -3.6, 0.0, 0.45), (11.35, -3.6, 0.45, 0.38), (11.3, -3.05, 0.0, 0.4))):
         box(f"4c_caja_{i}", (x - s / 2, y - s / 2, z), (x + s / 2, y + s / 2, z + s * 0.9), M["carton"])
     c = Vector((x1 - 0.06, -4.4, 0.32))

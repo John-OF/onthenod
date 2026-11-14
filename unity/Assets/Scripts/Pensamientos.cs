@@ -17,17 +17,25 @@ public class Pensamientos : MonoBehaviour
 
     Coroutine actual;
 
-    /// <summary>Muestra <paramref name="texto"/> (si había otra frase, la reemplaza).</summary>
-    public void Pensar(string texto)
+    /// <summary>La última frase que pensó (para probar desde el editor).</summary>
+    public string Ultimo { get; private set; }
+
+    /// <summary>
+    /// Muestra <paramref name="texto"/> (si había otra frase, la reemplaza). Con
+    /// <paramref name="aunqueEsteOcupado"/>, no espera a que Elías esté libre: para una escena
+    /// (el final de la Noche 1, con Elías en la puerta).
+    /// </summary>
+    public void Pensar(string texto, bool aunqueEsteOcupado = false)
     {
+        Ultimo = texto;
         if (actual != null)
             StopCoroutine(actual);
-        actual = StartCoroutine(Decir(texto));
+        actual = StartCoroutine(Decir(texto, aunqueEsteOcupado));
     }
 
-    IEnumerator Decir(string texto)
+    IEnumerator Decir(string texto, bool aunqueEsteOcupado)
     {
-        while (!elias.Libre || Fundido.Oscuridad > 0f)
+        while ((!aunqueEsteOcupado && !elias.Libre) || Fundido.Oscuridad > 0f)
             yield return null;
         int turno = TextoPS1.Escribir(texto, abajo: true);
         yield return TextoPS1.A(1f, 0.4f, turno);

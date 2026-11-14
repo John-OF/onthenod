@@ -25,6 +25,11 @@ public static class Guardado
         public int dependencia;
         public int llamadasContestadas;
         public int llamadasPerdidas;
+        public int verdad;              // sección 7
+        public int platosComidos;       // los de Doña Carmen (6.10)
+        public int vuelta;              // la vuelta del pasillo en la Noche 2 (de 0 a 5)
+        public bool tieneCamara;        // la Polaroid de Tomás (6.4)
+        public int fotos;               // cuántas sacó
     }
 
     public static string Ruta => Path.Combine(Application.persistentDataPath, "partida.json");
@@ -43,6 +48,11 @@ public static class Guardado
             dependencia = Partida.Dependencia,
             llamadasContestadas = Partida.LlamadasContestadas,
             llamadasPerdidas = Partida.LlamadasPerdidas,
+            verdad = Partida.Verdad,
+            platosComidos = Partida.PlatosComidos,
+            vuelta = Partida.Vuelta,
+            tieneCamara = Partida.TieneCamara,
+            fotos = Partida.Fotos,
         };
 
         // Primero a un archivo aparte y después se cambia por el anterior: si el juego se cierra

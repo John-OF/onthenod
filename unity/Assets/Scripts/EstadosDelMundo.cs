@@ -90,6 +90,9 @@ public class EstadosDelMundo : MonoBehaviour
 
     EscenaBlender Escena => escena ??= JsonUtility.FromJson<EscenaBlender>(datos.text);
 
+    /// <summary>Los grupos (colecciones de Blender) que se esconden en el estado <paramref name="nombre"/>.</summary>
+    public string[] Ocultas(string nombre) => Escena.BuscarEstado(nombre)?.colecciones_ocultas ?? Array.Empty<string>();
+
     /// <summary>Los nombres de los mundos, en el orden del JSON: el primero es el del FBX.</summary>
     public string[] Nombres() => Array.ConvertAll(Escena.estados, e => e.nombre);
 

@@ -28,7 +28,7 @@ public class Elias : MonoBehaviour
     public TextAsset datosBrazos;
 
     [Header("Controles")]
-    [Tooltip("InputSystem_Actions: usa Move, Look e Interact del mapa Player.")]
+    [Tooltip("InputSystem_Actions: usa Move, Look, Interact y Attack (sacar una foto) del mapa Player.")]
     public InputActionAsset controles;
 
     [Header("Caminar y mirar")]
@@ -62,12 +62,15 @@ public class Elias : MonoBehaviour
     /// <summary>Responde a los controles (no está usando nada).</summary>
     public bool Libre { get; private set; } = true;
 
+    /// <summary>Mira y usa, pero no camina: escondido en un ropero o en el cuarto de limpieza (Escondite).</summary>
+    [System.NonSerialized] public bool quieto;
+
     /// <summary>Cuánto tiembla la cámara, en grados. Lo pone la abstinencia.</summary>
     [System.NonSerialized] public float temblorCamara;
 
     CharacterController cuerpo;
     InputActionMap mapa;
-    InputAction mover, mirar, interactuar;
+    InputAction mover, mirar, interactuar, foto;
     [System.NonSerialized] EscenaBlender datos; // se lee del JSON al empezar
     float inclinacion, caida;
     readonly Dictionary<Transform, Matrix4x4> reposos = new Dictionary<Transform, Matrix4x4>();
@@ -79,6 +82,7 @@ public class Elias : MonoBehaviour
         mover = mapa.FindAction("Move", true);
         mirar = mapa.FindAction("Look", true);
         interactuar = mapa.FindAction("Interact", true);
+        foto = mapa.FindAction("Attack", true);
         datos = JsonUtility.FromJson<EscenaBlender>(datosBrazos.text);
         inclinacion = Mathf.DeltaAngle(0f, camara.localEulerAngles.x);
     }
@@ -119,7 +123,8 @@ public class Elias : MonoBehaviour
             return;
         }
         Mirar();
-        Caminar();
+        if (!quieto)
+            Caminar();
         // Después de usar algo, la cámara vuelve sola a la altura de los ojos.
         camara.localPosition = Vector3.MoveTowards(camara.localPosition, new Vector3(0f, alturaOjos, 0f), 0.6f * Time.deltaTime);
         var objeto = Buscar();
@@ -255,14 +260,34 @@ public class Elias : MonoBehaviour
         Soltar();
     }
 
+    /// <summary>Se avisa cuando algo corta de golpe lo que Elías estaba haciendo (Interrumpir).</summary>
+    public event System.Action Interrumpido;
+
+    /// <summary>
+    /// Corta de golpe lo que Elías estaba haciendo (usar algo, sacar una foto): Tomás lo atrapó.
+    /// Los brazos vuelven al reposo y Elías no responde hasta que termine el Escena que siga.
+    /// Lo que se estaba usando se entera por Interrumpido (la Polaroid se guarda).
+    /// </summary>
+    public void Interrumpir()
+    {
+        StopAllCoroutines();
+        Libre = false;
+        brazos.Reposo();
+        Interrumpido?.Invoke();
+    }
+
     /// <summary>
     /// El despertar (Noche 1): Elías está en el suelo, corre el clip (por ejemplo, mirar_manos)
     /// desde su primer cuadro, sin llevar la cámara, y se levanta despacio. Va dentro de Escena.
+    /// <paramref name="reubicar"/> lleva el clip a otro lugar (en las coordenadas del escenario):
+    /// en la Noche 2 despierta en el colchón. Los pies de Elías tienen que estar ya a esa altura,
+    /// porque al levantarse los ojos quedan a alturaOjos de ellos.
     /// </summary>
-    public IEnumerator Despertar(string clip, Transform espacio, float levantarse = 1.6f)
+    public IEnumerator Despertar(string clip, Transform espacio, float levantarse = 1.6f, Matrix4x4? reubicar = null)
     {
-        Poner(camara, espacio.localToWorldMatrix * PistaCabeza(clip).EnTiempo(0f, Fps(clip)));
-        yield return Reproducir(clip, espacio, true);
+        var mover = reubicar ?? Matrix4x4.identity;
+        Poner(camara, espacio.localToWorldMatrix * mover * PistaCabeza(clip).EnTiempo(0f, Fps(clip)));
+        yield return Reproducir(clip, espacio, true, new OpcionesClip { reubicar = mover });
         Ubicar();
         var desde = camara.localPosition;
         var ojos = new Vector3(0f, alturaOjos, 0f);
@@ -369,6 +394,18 @@ public class Elias : MonoBehaviour
         if (volverAlReposo)
             brazos.Reposo();
     }
+
+    /// <summary>
+    /// Si en este cuadro se apretó el botón de sacar una foto (la acción Attack: el clic izquierdo
+    /// o el botón de la izquierda del control). Lo usa CamaraPolaroid.
+    /// </summary>
+    public bool QuiereSacarFoto => Libre && foto.WasPressedThisFrame();
+
+    /// <summary>La pista <paramref name="objeto"/> del clip (en el JSON de los brazos), o null.</summary>
+    public EscenaBlender.Pista PistaDe(string clip, string objeto) => datos.BuscarPista(clip, objeto);
+
+    /// <summary>Dónde está el objeto de la pista en el segundo <paramref name="tiempo"/> del clip (en las coordenadas del escenario).</summary>
+    public Matrix4x4 PistaEnTiempo(string clip, string objeto, float tiempo) => PistaDe(clip, objeto).EnTiempo(tiempo, Fps(clip));
 
     /// <summary>Espera a que el jugador vuelva a apretar Interactuar (por ejemplo, para colgar).</summary>
     public IEnumerator EsperarInteraccion()

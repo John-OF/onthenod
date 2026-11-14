@@ -119,6 +119,56 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &29978625
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29978627}
+  - component: {fileID: 29978626}
+  m_Layer: 0
+  m_Name: Elevador de la vuelta 5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &29978626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29978625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a5191764d59a540ae3082d723c0877, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevadorDelPasillo
+  espacio: {fileID: 1881907350}
+  hojaSur: {fileID: 1969537528}
+  hojaNorte: {fileID: 548094978}
+  corre: 0.56
+  tarda: 1.6
+  sonido: {fileID: 8300000, guid: ea60acef2c7871843a87301c7e25f4c0, type: 3}
+--- !u!4 &29978627
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29978625}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 903640558}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &30703515
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,6 +205,25 @@ MonoBehaviour:
   zumbido: {fileID: 8300000, guid: f0534e0c9ed77ff44accb796f7f233d1, type: 3}
   fluorescente: {x: 6, y: 2.53, z: 2.1}
   volumenZumbido: 0.35
+  bucles:
+  - sonido: {fileID: 8300000, guid: 5f6ab2e52a7db1e4285ff240a4e44ae5, type: 3}
+    lugar: {x: 18, y: 1.2, z: -1.04}
+    volumen: 0.3
+    alcance: 8
+    luz: {fileID: 0}
+    soloEnLaAbstinencia: 1
+  - sonido: {fileID: 8300000, guid: f0534e0c9ed77ff44accb796f7f233d1, type: 3}
+    lugar: {x: 17.1, y: 2.51, z: -1.04}
+    volumen: 0.25
+    alcance: 6
+    luz: {fileID: 1244220405}
+    soloEnLaAbstinencia: 1
+  - sonido: {fileID: 8300000, guid: f0534e0c9ed77ff44accb796f7f233d1, type: 3}
+    lugar: {x: 16.9, y: 2.51, z: -5}
+    volumen: 0.2
+    alcance: 6
+    luz: {fileID: 1958583192}
+    soloEnLaAbstinencia: 1
   sueltos:
   - sonido: {fileID: 8300000, guid: bc73741585a68a54dbe5d7d0de1c652d, type: 3}
     lugar: {x: 5.6, y: 1.2, z: 6.5}
@@ -174,6 +243,9 @@ MonoBehaviour:
   - sonido: {fileID: 8300000, guid: 694ca77a545d3f448bd05e0f85f8d215, type: 3}
     lugar: {x: 1.5, y: 1.4, z: 7.6}
     volumen: 0.4
+  - sonido: {fileID: 8300000, guid: 339e8db6696928a409fc7e093a62cf45, type: 3}
+    lugar: {x: 18.7, y: 1.2, z: -1.04}
+    volumen: 0.6
   entreSueltos: {x: 25, y: 70}
 --- !u!4 &30703517
 Transform:
@@ -338,6 +410,139 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &75496076
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 903640558}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_Name
+      value: Tomas en el pasillo
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 75496079}
+  m_SourcePrefab: {fileID: 100100000, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+--- !u!4 &75496077 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  m_PrefabInstance: {fileID: 75496076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &75496078 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  m_PrefabInstance: {fileID: 75496076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &75496079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 75496078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e89ce34cbda0ba1488eacca25f0f3de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TomasEnElPasillo
+  elias: {fileID: 1214779233}
+  mundo: {fileID: 903640559}
+  vueltas: {fileID: 1935890620}
+  pensamientos: {fileID: 713480715}
+  espacio: {fileID: 1881907350}
+  datos: {fileID: 4900000, guid: 2443871c99083314988f4d26176ac81d, type: 3}
+  texturas:
+  - {fileID: 2800000, guid: 11473c398c9e6f845834d696e92e0d54, type: 3}
+  - {fileID: 2800000, guid: 2a4f8572d5077c84585b0096f33625f7, type: 3}
+  - {fileID: 2800000, guid: af7911727fe1104479eea5fcdc52c5fd, type: 3}
+  - {fileID: 2800000, guid: 505aeeb881321f54ebccaf765ff18c55, type: 3}
+  - {fileID: 2800000, guid: 2514bd1871ced1a499b8377bec5755b4, type: 3}
+  contar: {fileID: 3249040056541532239, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  buscar: {fileID: 1276598896458714358, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  caminar: {fileID: -587964681906727129, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  perseguir: {fileID: 1738090977886262953, guid: 6a06790c6a6285f468f7ef1574d25544, type: 3}
+  voz: {fileID: 8300000, guid: af8f363ec9030154fa6e7015f69115ba, type: 3}
+  terminaDeContar: 12.8
+  paso: {fileID: 8300000, guid: 5da00a3c07f3e4a45890960d40ba98ae, type: 3}
+  atrapado: {fileID: 8300000, guid: 86310a5a5bcae184ebfa1dc4908be5c3, type: 3}
+  dondeCuenta: {x: 17.25, y: -1, z: 0}
+  cabina: {x: 18.6, y: -1.04, z: 0}
+  recorrido:
+  - lugar: {x: 10.05, y: -1.3, z: 0}
+    mira: 1.5
+  - lugar: {x: 10, y: -4, z: 0}
+    mira: 5
+  - lugar: {x: 10.05, y: -1.2, z: 0}
+    mira: 0
+  - lugar: {x: 2.3, y: -1.1, z: 0}
+    mira: 2.5
+  - lugar: {x: 16.9, y: -2.6, z: 0}
+    mira: 0
+  - lugar: {x: 17.2, y: -4.5, z: 0}
+    mira: 3.5
+  - lugar: {x: 16.9, y: -7.4, z: 0}
+    mira: 2.5
+  velocidadBuscando: 0.5
+  velocidadPersiguiendo: 1.05
+  alcanceVista: 9
+  anguloVista: 110
+  distanciaAtrapa: 0.8
+  olvida: 5
+  loVioMeterse: 1.2
+  seFue: Se fue. El elevador sigue abierto.
+  volverA: {x: 1.5, y: -2.8, z: 0}
+  mirandoHacia: {x: 0, y: 1, z: 0}
 --- !u!1 &123890695
 GameObject:
   m_ObjectHideFlags: 0
@@ -783,6 +988,11 @@ MeshRenderer:
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -420619967824341135, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
   m_PrefabInstance: {fileID: 1276239180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &175117990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -166196697111027403, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &186737453
 GameObject:
@@ -2480,6 +2690,96 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -6954427289087449542, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
   m_PrefabInstance: {fileID: 1276239180}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &436556451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 436556452}
+  - component: {fileID: 436556454}
+  - component: {fileID: 436556453}
+  m_Layer: 0
+  m_Name: Carmen_Plato
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &436556452
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436556451}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000053385076, y: 0.7071068, z: -0.70710677, w: -0.00000005338508}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1940425274}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &436556453
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436556451}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -3709991033467169025, guid: cd683637d98d8814aa5b89e74aaa9eff, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &436556454
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436556451}
+  m_Mesh: {fileID: -2143202483337497332, guid: cd683637d98d8814aa5b89e74aaa9eff, type: 3}
 --- !u!1 &439819897 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -658136220387882541, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -4521,6 +4821,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &548094978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -1439795009307026581, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &561379657 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -413680756831743808, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -5034,6 +5339,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &822773083 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7428157897386373910, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &840924927 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1481664231746057652, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -5212,6 +5522,28 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &901590274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5487697156603789759, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &901590278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901590274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8182db6bee02d48a4c96e53c2fa306, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Escondite
+  alcance: 0
+  espacio: {fileID: 1881907350}
+  clipEntrar: esconderse_ropero
+  clipSalir: salir_ropero
+  cubrir: 0
 --- !u!1 &903640557
 GameObject:
   m_ObjectHideFlags: 0
@@ -5244,6 +5576,8 @@ Transform:
   m_Children:
   - {fileID: 1881907350}
   - {fileID: 1326068900}
+  - {fileID: 29978627}
+  - {fileID: 75496077}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &903640559
@@ -5307,6 +5641,11 @@ MonoBehaviour:
   pista: puerta_dormitorio
   giro: 90
   cubrir: 0
+  seCierraSola: 1
+  cerrarDesde: 1.6
+  esperaParaCerrarse: 0.6
+  tardaEnCerrarse: 2.2
+  sonidoAlCerrarse: {fileID: 8300000, guid: 8eeac92cd0f8bed4691ec3119cbef5ed, type: 3}
 --- !u!1 &937608219
 GameObject:
   m_ObjectHideFlags: 0
@@ -5698,6 +6037,24 @@ SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8837483498504718601, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   m_PrefabInstance: {fileID: 1925398660}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1167037170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 175117990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 874cdd52ddeae9f49ab08d39c9020080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PolaroidInteractiva
+  alcance: 0
+  espacio: {fileID: 1881907350}
+  camara: {fileID: 1214779237}
+  pensamientos: {fileID: 713480715}
+  pensamiento: "\xABSi no hay foto, no pas\xF3.\xBB Lo escribi\xF3 Tom\xE1s."
+  margen: 0.03
 --- !u!1 &1190355274
 GameObject:
   m_ObjectHideFlags: 0
@@ -5837,6 +6194,7 @@ GameObject:
   - component: {fileID: 1214779234}
   - component: {fileID: 1214779233}
   - component: {fileID: 1214779236}
+  - component: {fileID: 1214779237}
   m_Layer: 2
   m_Name: Elias
   m_TagString: Untagged
@@ -5866,6 +6224,8 @@ MonoBehaviour:
   velocidadPalanca: 120
   limiteVertical: 80
   alcance: 1.4
+  radioMirada: 0.06
+  punto: 1
   mundo: {fileID: 1839790741}
   estadoBrazos: estado1
 --- !u!143 &1214779234
@@ -5939,6 +6299,31 @@ MonoBehaviour:
   bajon: 15
   elias: {fileID: 1214779233}
   mundo: {fileID: 1839790741}
+--- !u!114 &1214779237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214779232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 249cc72032998494bb965b7ec473afd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CamaraPolaroid
+  elias: {fileID: 1214779233}
+  espacio: {fileID: 1881907350}
+  vueltas: {fileID: 1935890620}
+  pensamientos: {fileID: 713480715}
+  pelicula: 3
+  sinPelicula: "No queda pel\xEDcula."
+  resolucion: 96
+  campo: 42
+  sinRevelar: {r: 0.09, g: 0.1, b: 0.11, a: 1}
+  disparo: {fileID: 8300000, guid: 305534cdf4c803d4e96e62e1e3908fa7, type: 3}
+  duracionFlash: 0.12
+  potenciaFlash: 4
+  alcanceFlash: 7
 --- !u!1 &1215103353
 GameObject:
   m_ObjectHideFlags: 0
@@ -7980,11 +8365,18 @@ MonoBehaviour:
   alcance: 0
   espacio: {fileID: 1276239181}
   auricular: {fileID: 1276239182}
+  pista: 
+  cable: {fileID: 0}
+  clipContestar: telefono_contestar
+  clipColgar: telefono_colgar
+  agarraAlContestar: 0.75
+  sueltaAlColgar: 0.95
   timbre: {fileID: 8300000, guid: 1ffc783a68e56074db917fd992464edf, type: 3}
   descolgar: {fileID: 8300000, guid: 9661df9a2da91ef4899652783030d0e2, type: 3}
   colgar: {fileID: 8300000, guid: b2ee06ffd07d8e045aa3fd5f6a587cf4, type: 3}
   linea: {fileID: 8300000, guid: a23cae02274f73844b0f701352d47b9b, type: 3}
   vueltas: 8
+  alcanceTimbre: 14
 --- !u!65 &1276239186
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8025,6 +8417,11 @@ MonoBehaviour:
   pista: 
   giro: 0
   cubrir: 0
+  seCierraSola: 0
+  cerrarDesde: 1.6
+  esperaParaCerrarse: 0.6
+  tardaEnCerrarse: 2.2
+  sonidoAlCerrarse: {fileID: 0}
 --- !u!23 &1277998320 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -2590068090800885562, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -12359,6 +12756,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1845309171 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5495764534183432000, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1850438297
 GameObject:
   m_ObjectHideFlags: 0
@@ -15296,6 +15698,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5487697156603789759, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 901590278}
     - targetCorrespondingSourceObject: {fileID: -9081189674107799140, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1881907356}
@@ -15304,7 +15709,13 @@ PrefabInstance:
       addedObject: {fileID: 1881907355}
     - targetCorrespondingSourceObject: {fileID: 5255300406116988244, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1881907354}
+      addedObject: {fileID: 1881907360}
+    - targetCorrespondingSourceObject: {fileID: 1382102049969979395, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2070907294}
+    - targetCorrespondingSourceObject: {fileID: -166196697111027403, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1167037170}
     - targetCorrespondingSourceObject: {fileID: 3121972917650271141, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 931955016}
@@ -15329,25 +15740,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -9081189674107799140, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
   m_PrefabInstance: {fileID: 1881907349}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1881907354
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1881907351}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d15a67c56ed0d6449f5144d5ccf97be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuertaInteractiva
-  alcance: 0
-  espacio: {fileID: 1276239181}
-  clip: abrir_puerta
-  abierta: 0
-  pista: puerta_dormitorio
-  giro: 180
-  cubrir: 1
 --- !u!114 &1881907355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15367,6 +15759,11 @@ MonoBehaviour:
   pista: puerta_dormitorio
   giro: 90
   cubrir: 0
+  seCierraSola: 0
+  cerrarDesde: 1.6
+  esperaParaCerrarse: 0.6
+  tardaEnCerrarse: 2.2
+  sonidoAlCerrarse: {fileID: 0}
 --- !u!114 &1881907356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15386,6 +15783,28 @@ MonoBehaviour:
   pista: puerta_dormitorio
   giro: -90
   cubrir: 0
+  seCierraSola: 1
+  cerrarDesde: 1.6
+  esperaParaCerrarse: 0.6
+  tardaEnCerrarse: 2.2
+  sonidoAlCerrarse: {fileID: 8300000, guid: 8eeac92cd0f8bed4691ec3119cbef5ed, type: 3}
+--- !u!114 &1881907360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881907351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd8182db6bee02d48a4c96e53c2fa306, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Escondite
+  alcance: 0
+  espacio: {fileID: 1881907350}
+  clipEntrar: esconderse_limpieza
+  clipSalir: salir_limpieza
+  cubrir: 1
 --- !u!1001 &1925398660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15487,6 +15906,14 @@ MonoBehaviour:
   - {fileID: 371303416380123444, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   - {fileID: 5345457292697994885, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   - {fileID: 1522458538897173368, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -66139050488583886, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 754501641083009503, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -6572270148571700018, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -2342565100097361994, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -6018111719076548647, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 8463958345736077219, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -1297113702142902877, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 2544110167561256273, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   pesoTemblor: 1
   texturas:
   - {fileID: 2800000, guid: b1c1a2fd5b36a1d459c2fe3f720261ed, type: 3}
@@ -15503,6 +15930,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1935890619}
   - component: {fileID: 1935890618}
+  - component: {fileID: 1935890620}
   m_Layer: 0
   m_Name: Noche 2
   m_TagString: Untagged
@@ -15527,12 +15955,25 @@ MonoBehaviour:
   mirilla: {fileID: 1740435814}
   golpes: {fileID: 1267870290}
   pensamientos: {fileID: 713480715}
+  plato: {fileID: 1940425272}
   ojos: {x: 3.45, y: -0.45, z: 1.6}
   mira: {x: 12, y: -1.25, z: 1.4}
   apertura: 100
   aOscuras: 0.8
   aclarar: 2.5
   pensamiento: No hay nadie.
+  mirarPasillo: 4
+  abstinencia: {fileID: 1214779236}
+  espacio: {fileID: 1276239181}
+  leer: 3
+  abstinenciaAlDespertar: 50
+  despierta: {x: 1.15, y: 6.4, z: 1.03}
+  colchon: 0.18
+  giro: -125
+  esperaGolpes: 12
+  golpesSuaves: {fileID: 8300000, guid: a5e609d07da490543b9c3a5665cd5852, type: 3}
+  tandas: 4
+  entreGolpes: 9
 --- !u!4 &1935890619
 Transform:
   m_ObjectHideFlags: 0
@@ -15546,6 +15987,343 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1935890620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935890617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b488221d21eb45a4aaa7937a225d56f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VueltasDelPasillo
+  elias: {fileID: 1214779233}
+  abstinencia: {fileID: 1214779236}
+  noche: {fileID: 1935890618}
+  pensamientos: {fileID: 713480715}
+  pasillo: {fileID: 903640559}
+  datos: {fileID: 4900000, guid: 2162e08c0b7811a4082e65e5a5db4884, type: 3}
+  espacio: {fileID: 1881907350}
+  camara: {fileID: 1214779237}
+  distanciaFoto: 10
+  puertaB: {fileID: 475840466}
+  abajoDesde: {x: -1.2, y: -4.3, z: -2.7}
+  abajoHasta: {x: 1.2, y: 0.1, z: -1}
+  largoDesde: {x: 0.8, y: -1.94, z: -0.5}
+  largoHasta: {x: 16, y: -0.14, z: 1}
+  margenMirada: 0.25
+  tiempoMirando: 0.5
+  primeraLlegada: "Baj\xE9 un piso. Sigue siendo el cuarto."
+  repetida: Otra vez el cuarto. Algo es distinto.
+  repetidaOtraVez: "F\xEDjate bien. Algo cambi\xF3."
+  vueltas:
+  - estado: abstinencia
+    mirables: []
+    sonido: {fileID: 0}
+    lugarSonido: {x: 0, y: 0, z: 0}
+    cadaCuanto: {x: 0, y: 0}
+    volumen: 0.6
+    alcance: 6
+    veces: 8
+    alLlegar: 0
+    telefono: {fileID: 0}
+    hayQueTomarLaCamara: 0
+    estadoRevelado: 
+    pensamientoRevelado: 
+    parpadea: {fileID: 0}
+    comoEsta: {fileID: 0}
+    bombilla: {fileID: 0}
+    bombillaAlReves: {fileID: 0}
+    desactivar: []
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls: []
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls: []
+  - estado: vuelta1
+    mirables:
+    - nombre: el 4D dice 4B
+      lugar: {x: 8.65, y: -0.25, z: 1.62}
+      distancia: 3.5
+      pensamiento: "Esa tambi\xE9n dice 4B."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    sonido: {fileID: 0}
+    lugarSonido: {x: 0, y: 0, z: 0}
+    cadaCuanto: {x: 0, y: 0}
+    volumen: 0.6
+    alcance: 6
+    veces: 8
+    alLlegar: 0
+    telefono: {fileID: 0}
+    hayQueTomarLaCamara: 0
+    estadoRevelado: 
+    pensamientoRevelado: 
+    parpadea: {fileID: 330786721}
+    comoEsta: {fileID: 331464907}
+    bombilla: {fileID: 475840194}
+    bombillaAlReves: {fileID: 8422569585871433447, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+    desactivar: []
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls: []
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls: []
+  - estado: vuelta2
+    mirables:
+    - nombre: la mancha del techo
+      lugar: {x: 3.43, y: -0.52, z: 2.5}
+      distancia: 4
+      pensamiento: "Est\xE1 goteando. Justo en mi puerta."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    - nombre: el charco
+      lugar: {x: 3.46, y: -0.47, z: 0.08}
+      distancia: 3
+      pensamiento: "Est\xE1 goteando. Justo en mi puerta."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    sonido: {fileID: 8300000, guid: de6cff2e6712bc547b3c6b7bd1c5c927, type: 3}
+    lugarSonido: {x: 3.46, y: -0.47, z: 0.05}
+    cadaCuanto: {x: 1.2, y: 2.2}
+    volumen: 0.55
+    alcance: 5
+    veces: 8
+    alLlegar: 0
+    telefono: {fileID: 0}
+    hayQueTomarLaCamara: 0
+    estadoRevelado: 
+    pensamientoRevelado: 
+    parpadea: {fileID: 331464907}
+    comoEsta: {fileID: 0}
+    bombilla: {fileID: 475840445}
+    bombillaAlReves: {fileID: 4973694957687917558, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+    desactivar: []
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls: []
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls: []
+  - estado: vuelta3
+    mirables:
+    - nombre: "el tel\xE9fono"
+      lugar: {x: 16.31, y: -0.33, z: 1.38}
+      distancia: 4
+      pensamiento: "Ese tel\xE9fono no funciona hace a\xF1os."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    - nombre: la Polaroid
+      lugar: {x: 16.23, y: -0.34, z: 1.07}
+      distancia: 2.2
+      pensamiento: "Es la c\xE1mara de Tom\xE1s."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    sonido: {fileID: 0}
+    lugarSonido: {x: 16.31, y: -0.3, z: 1.38}
+    cadaCuanto: {x: 0, y: 0}
+    volumen: 0.8
+    alcance: 24
+    veces: 8
+    alLlegar: 1
+    telefono: {fileID: 2070907294}
+    hayQueTomarLaCamara: 1
+    estadoRevelado: 
+    pensamientoRevelado: 
+    parpadea: {fileID: 1244220405}
+    comoEsta: {fileID: 0}
+    bombilla: {fileID: 475840181}
+    bombillaAlReves: {fileID: 4973694957687917558, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+    desactivar: []
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls: []
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls: []
+  - estado: vuelta4
+    mirables:
+    - nombre: la pared sin puerta
+      lugar: {x: 16.9, y: -7.85, z: 1.1}
+      distancia: 3.5
+      pensamiento: "La puerta estaba aqu\xED."
+      soloSiEsta: {fileID: 0}
+      esLaDiferencia: 1
+      hastaLaVuelta: -1
+    sonido: {fileID: 0}
+    lugarSonido: {x: 0, y: 0, z: 0}
+    cadaCuanto: {x: 0, y: 0}
+    volumen: 0.6
+    alcance: 6
+    veces: 8
+    alLlegar: 0
+    telefono: {fileID: 0}
+    hayQueTomarLaCamara: 0
+    estadoRevelado: abstinencia
+    pensamientoRevelado: "Estaba ah\xED. Todo el tiempo."
+    parpadea: {fileID: 0}
+    comoEsta: {fileID: 0}
+    bombilla: {fileID: 0}
+    bombillaAlReves: {fileID: 0}
+    desactivar: []
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls: []
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls: []
+  - estado: vuelta5
+    mirables: []
+    sonido: {fileID: 0}
+    lugarSonido: {x: 0, y: 0, z: 0}
+    cadaCuanto: {x: 0, y: 0}
+    volumen: 0.6
+    alcance: 6
+    veces: 8
+    alLlegar: 0
+    telefono: {fileID: 0}
+    hayQueTomarLaCamara: 0
+    estadoRevelado: 
+    pensamientoRevelado: 
+    parpadea: {fileID: 0}
+    comoEsta: {fileID: 0}
+    bombilla: {fileID: 0}
+    bombillaAlReves: {fileID: 0}
+    desactivar:
+    - {fileID: 931955016}
+    - {fileID: 30722216}
+    alPonerse:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1935890618}
+          m_TargetAssemblyTypeName: NocheDos, Assembly-CSharp
+          m_MethodName: CerrarPuerta
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 29978626}
+          m_TargetAssemblyTypeName: ElevadorDelPasillo, Assembly-CSharp
+          m_MethodName: Abrir
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 75496079}
+          m_TargetAssemblyTypeName: TomasEnElPasillo, Assembly-CSharp
+          m_MethodName: Preparar
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    alSalirAlPasillo:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 75496079}
+          m_TargetAssemblyTypeName: TomasEnElPasillo, Assembly-CSharp
+          m_MethodName: Contar
+          m_Mode: 0
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  siempre:
+  - nombre: "el plato de Do\xF1a Carmen"
+    lugar: {x: 4.02, y: -0.56, z: 0.2}
+    distancia: 2.5
+    pensamiento: "Otra vez Do\xF1a Carmen."
+    soloSiEsta: {fileID: 1940425272}
+    esLaDiferencia: 0
+    hastaLaVuelta: -1
+  - nombre: el elevador
+    lugar: {x: 17.7, y: -0.81, z: 1.44}
+    distancia: 3.5
+    pensamiento: No funciona. Queda la escalera.
+    soloSiEsta: {fileID: 0}
+    esLaDiferencia: 0
+    hastaLaVuelta: 4
+--- !u!1 &1940425272
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1940425274}
+  - component: {fileID: 1940425273}
+  m_Layer: 0
+  m_Name: Plato de Carmen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1940425273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940425272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 377b4a26fccefe141b434c82b8d30189, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComidaDeCarmen
+  alcance: 2
+  espacio: {fileID: 1276239181}
+  abstinencia: {fileID: 1214779236}
+  clip: recoger_piso
+  pista: jeringa_piso
+  margen: 0.03
+  alivio: 10
+  comiendo: 2.5
+  radio: 0.1
+--- !u!4 &1940425274
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940425272}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.21643962, z: 0, w: 0.976296}
+  m_LocalPosition: {x: 4.02, y: 0, z: -0.56}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 436556452}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1958583190
@@ -15675,6 +16453,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &1969537528 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 587806188490535683, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2039634916
 GameObject:
   m_ObjectHideFlags: 0
@@ -15954,6 +16737,38 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -5844469906503614738, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
   m_PrefabInstance: {fileID: 1276239180}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2070907290 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1382102049969979395, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2070907294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070907290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e08c168dfddd5b449aa3231a5965da30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TelefonoInteractivo
+  alcance: 0
+  espacio: {fileID: 1881907350}
+  auricular: {fileID: 822773083}
+  pista: publico_auricular
+  cable: {fileID: 1845309171}
+  clipContestar: telefono_publico_contestar
+  clipColgar: telefono_publico_colgar
+  agarraAlContestar: 0.75
+  sueltaAlColgar: 0.95
+  timbre: {fileID: 8300000, guid: 861bc468a3044314d97c342184109e03, type: 3}
+  descolgar: {fileID: 8300000, guid: 9661df9a2da91ef4899652783030d0e2, type: 3}
+  colgar: {fileID: 8300000, guid: b2ee06ffd07d8e045aa3fd5f6a587cf4, type: 3}
+  linea: {fileID: 8300000, guid: a23cae02274f73844b0f701352d47b9b, type: 3}
+  vueltas: 8
+  alcanceTimbre: 24
 --- !u!1 &2087840678
 GameObject:
   m_ObjectHideFlags: 0
@@ -16100,3 +16915,4 @@ SceneRoots:
   - {fileID: 903640558}
   - {fileID: 1624641385}
   - {fileID: 1935890619}
+  - {fileID: 1940425274}

@@ -255,6 +255,34 @@
    "fps": 24,
    "loop": false,
    "aditivo": false
+  },
+  {
+   "nombre": "contar",
+   "cuadros": 121,
+   "fps": 24,
+   "loop": true,
+   "aditivo": false
+  },
+  {
+   "nombre": "buscar",
+   "cuadros": 121,
+   "fps": 24,
+   "loop": true,
+   "aditivo": false
+  },
+  {
+   "nombre": "caminar_muerto",
+   "cuadros": 55,
+   "fps": 24,
+   "loop": true,
+   "aditivo": false
+  },
+  {
+   "nombre": "perseguir",
+   "cuadros": 37,
+   "fps": 24,
+   "loop": true,
+   "aditivo": false
   }
  ],
  "humanoide": true,

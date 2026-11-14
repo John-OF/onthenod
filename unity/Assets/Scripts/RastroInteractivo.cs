@@ -30,7 +30,7 @@ public class RastroInteractivo : Interactuable
     public float margen = 0.03f;
 
     /// <summary>Si ya lo recogió.</summary>
-    public bool Recogido { get; private set; }
+    public bool Recogido { get; protected set; }
 
     void Reset() => alcance = 1.8f; // está sobre la mesa o en el piso, lejos de los ojos
 
@@ -77,17 +77,20 @@ public class RastroInteractivo : Interactuable
     /// Lleva el clip de su objeto a este rastro: lo gira alrededor del eje vertical para que Elías
     /// llegue desde donde está, y lo mueve hasta aquí (en las coordenadas del escenario).
     /// </summary>
-    Matrix4x4 Reubicar(Elias elias)
+    protected Matrix4x4 Reubicar(Elias elias)
     {
         var delClip = elias.ReposoDePista(clip, pista).GetPosition();
         var cabeza = elias.CabezaAlEmpezar(clip).GetPosition();
-        var aqui = espacio.InverseTransformPoint(transform.position);
+        var aqui = espacio.InverseTransformPoint(PuntoDeAgarre(elias));
         var ojos = espacio.InverseTransformPoint(elias.camara.position);
         var antes = Vector3.ProjectOnPlane(delClip - cabeza, Vector3.up);
         var ahora = Vector3.ProjectOnPlane(aqui - ojos, Vector3.up);
         float giro = Vector3.SignedAngle(antes, ahora, Vector3.up);
         return Matrix4x4.Translate(aqui) * Matrix4x4.Rotate(Quaternion.Euler(0f, giro, 0f)) * Matrix4x4.Translate(-delClip);
     }
+
+    /// <summary>Dónde agarra la mano (en el mundo): en un rastro, su base; en el plato, el borde.</summary>
+    protected virtual Vector3 PuntoDeAgarre(Elias elias) => transform.position;
 
     public override bool PuedeUsar(Elias elias) =>
         !Recogido && !abstinencia.BajoElEfecto && elias.LlegaAlInicio(clip, espacio, transform, Reubicar(elias));

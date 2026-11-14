@@ -24,10 +24,14 @@ Uso (PowerShell, desde la carpeta del proyecto):
 Salidas (dentro de la carpeta blender/):
   textures/tomas_estado0..4.png
   scenes/tomas.blend                 el modelo, con las poses de_pie, muerto_de_pie, sentado, sentado_muerto
+                                     y las animaciones en bucle contar, buscar, caminar_muerto y perseguir
   renders/tomas_estados.png          los cinco estados: cuerpo y cara
   renders/tomas_sofa.png             vivo en el sofa del 4B (Noche 1)
   renders/tomas_sofa_muerto.png      la misma toma: muerto, donde estaba el vivo
   renders/tomas_pasillo.png          muerto al fondo del pasillo (Noche 2)
+  renders/tomas_animaciones.png      las animaciones de la vuelta 5 (contar, buscar, caminar_muerto,
+                                     perseguir), seis cuadros de cada una
+  renders/tomas_animaciones.mp4      las mismas, en movimiento
 
 Y en el proyecto de Unity (ver exportar_unity.py), como Humanoid y en el estado 1:
   unity/Assets/Art/Tomas/tomas.fbx          esqueleto, cuerpo con las dos formas, la Polaroid
@@ -1059,6 +1063,128 @@ POSES = {"de_pie": pose_de_pie, "muerto_de_pie": pose_muerto, "sentado": pose_se
          "sentado_muerto": pose_sentado_muerto}
 
 
+# ---------------------------------------------------------------------------
+# Animaciones de Tomas muerto (Noche 2, vuelta 5: las escondidas; 6.7). Se hacen en el lugar
+# (sin moverse): en Unity lo mueve el NavMeshAgent. Todas van en bucle, a 30 cuadros por segundo.
+# ---------------------------------------------------------------------------
+FPS = 30
+
+
+def smooth(u):
+    u = min(max(u, 0.0), 1.0)
+    return u * u * (3 - 2 * u)
+
+
+def anim_contar(t):
+    """Cuenta como en las escondidas, de espaldas al pasillo: la cabeza gacha y las manos sobre la
+    cara. Con cada numero (uno por segundo) cabecea un poco."""
+    p = pose_muerto()
+    golpe = max(0.0, math.sin(2 * math.pi * t)) ** 2
+    p["Spine2"] = ((0, -0.30 - 0.06 * golpe, 1), FRONT)
+    p["Neck"] = ((0, -0.45 - 0.08 * golpe, 1), FRONT)
+    p["Head"] = ((0, -0.42 - 0.08 * golpe, 0.90), (0, -0.90, -0.42))
+    for s, nm in ((1, "Left"), (-1, "Right")):
+        p[nm + "Shoulder"] = ((s, -0.25, -0.15), FRONT)
+        p[nm + "Hand"] = ((-0.25 * s, -0.25, 1.0), (0.0, 1.0, 0.25))
+    p["_ik"] = {
+        "LeftArm": ((0.05, -0.22, 1.43 - 0.02 * golpe), (0.6, -0.1, -1.0)),
+        "RightArm": ((-0.05, -0.22, 1.43 - 0.02 * golpe), (-0.6, -0.1, -1.0)),
+    }
+    return p
+
+
+def anim_buscar(t, periodo=4.0):
+    """Parado, buscando: gira la cabeza despacio a un lado y al otro, y el torso la acompana."""
+    p = pose_muerto()
+    a = R(55) * math.sin(2 * math.pi * t / periodo)
+    p["Spine2"] = ((0, -0.22, 1), (-math.sin(a * 0.35), -math.cos(a * 0.35), 0))
+    p["Neck"] = ((0.03, -0.30, 1), (-math.sin(a * 0.6), -math.cos(a * 0.6), 0))
+    p["Head"] = ((0.10 * math.sin(a), -0.25, 0.96), (-math.sin(a), -math.cos(a), -0.15))
+    return p
+
+
+def anim_caminar(t, v=0.5, periodo=1.8, apoyo=0.65, alto=(0.05, 0.022), brazos=0.12, perseguir=False):
+    """Camina como un muerto: lento, encorvado, la cabeza colgando y la pierna derecha que se
+    arrastra (casi no la levanta). En el lugar: el pie apoyado va hacia atras a la velocidad v,
+    asi en Unity no patina. Con perseguir, mas rapido, inclinado y con los brazos hacia adelante."""
+    p = pose_muerto()
+    L = v * periodo * apoyo                       # cuanto recorre el pie mientras esta apoyado
+    w = 2 * math.pi * t / periodo
+    p["_hips"] = (0.015 * math.sin(w), 0.03, 0.925 + 0.012 * math.cos(2 * w))
+    ik = {}
+    for s, nm, desfase, h in ((1, "Left", 0.0, alto[0]), (-1, "Right", 0.5, alto[1])):
+        fase = (t / periodo + desfase) % 1.0
+        if fase < apoyo:
+            u = fase / apoyo
+            y, z = -L / 2 + L * u, 0.09
+            punta = -0.55
+        else:
+            u = (fase - apoyo) / (1 - apoyo)
+            y, z = L / 2 - L * smooth(u), 0.09 + h * math.sin(math.pi * u)
+            punta = -0.55 - 0.35 * math.sin(math.pi * u)
+        afuera = 0.25 if s < 0 else 0.08         # la derecha, la que arrastra, va un poco abierta
+        ik[nm + "UpLeg"] = ((0.10 * s, y, z), (0.05 * s, -1, 0.1))
+        p[nm + "Foot"] = ((afuera * s, -1, punta), UP)
+        p[nm + "ToeBase"] = ((afuera * s, -1, 0), UP)
+        # El brazo va al reves que la pierna de su lado
+        vaiven = brazos * math.cos(2 * math.pi * fase)
+        if perseguir:
+            p[nm + "Arm"] = ((0.18 * s, -0.75 + 0.15 * vaiven, -0.65), FRONT)
+            p[nm + "ForeArm"] = ((0.05 * s, -0.95, -0.25), FRONT)
+            p[nm + "Hand"] = ((0.0, -1.0, -0.15), (0.3 * s, 0, -1))
+        else:
+            p[nm + "Arm"] = ((0.07 * s, -0.12 + vaiven, -1), FRONT)
+            p[nm + "ForeArm"] = ((0.02 * s, -0.06 + 0.6 * vaiven, -1), FRONT)
+    p["_ik"] = ik
+    ladeo = 0.08 * math.sin(w)
+    if perseguir:
+        p["Spine1"] = ((0, -0.30, 1), FRONT)
+        p["Spine2"] = ((0, -0.48, 1), FRONT)
+        p["Neck"] = ((0.04, -0.40, 1), FRONT)
+        p["Head"] = ((0.12 + ladeo, -0.20, 0.97), (0.10, -0.98, -0.15))   # lo mira
+    else:
+        p["Head"] = ((0.30 + ladeo, -0.50, 0.80), (0.15, -0.60, -0.75))
+    return p
+
+
+def anim_perseguir(t):
+    return anim_caminar(t, v=1.0, periodo=1.2, apoyo=0.6, alto=(0.08, 0.05), brazos=0.08, perseguir=True)
+
+
+# nombre: (duracion de un ciclo, funcion del tiempo -> pose)
+ANIMACIONES = {"contar": (4.0, anim_contar), "buscar": (4.0, anim_buscar),
+               "caminar_muerto": (1.8, anim_caminar), "perseguir": (1.2, anim_perseguir)}
+
+
+def key_animaciones(rig):
+    """Cada animacion como una accion: una pose por cuadro, y el ultimo cuadro igual al primero
+    (van en bucle). Los cuaterniones se mantienen del mismo signo de un cuadro al otro."""
+    rig.animation_data_create()
+    for name, (dur, fn) in ANIMACIONES.items():
+        rig.animation_data.action = None
+        n = int(round(dur * FPS))
+        antes = {}
+        for f in range(n + 1):
+            apply_pose(rig, fn((f % n) / FPS))
+            for pb in rig.pose.bones:
+                q = pb.rotation_quaternion.copy()
+                if pb.name in antes and antes[pb.name].dot(q) < 0:
+                    q.negate()
+                antes[pb.name] = q
+                pb.rotation_quaternion = q
+                pb.keyframe_insert("rotation_quaternion", frame=f + 1, group=pb.name)
+                if pb.name == "Hips":
+                    pb.keyframe_insert("location", frame=f + 1, group=pb.name)
+        act = rig.animation_data.action
+        act.name = name
+        act.use_fake_user = True
+        print(f"[animacion] {name}: {n} cuadros")
+    rig.animation_data.action = None
+    for pb in rig.pose.bones:
+        pb.location = (0, 0, 0)
+        pb.rotation_quaternion = (1, 0, 0, 0)
+
+
 def key_poses(rig):
     """Guarda cada pose como una accion de un cuadro (para abrirlas en Blender o en Unity)."""
     rig.animation_data_create()
@@ -1219,6 +1345,60 @@ def studio_sheet(rig, body, pol):
     save_png(sheet, os.path.join(RENDER_DIR, "tomas_estados.png"), 2)
 
 
+def hoja_animaciones(rig, body, pol):
+    """Las animaciones de Tomas muerto (recien muerto, el estado 2), en el estudio de la hoja:
+    seis cuadros de cada una en tomas_animaciones.png, y todas seguidas en tomas_animaciones.mp4
+    (contar y buscar una vez; caminar y perseguir, tres pasos cada una)."""
+    import shutil
+    import subprocess
+    sc = bpy.context.scene
+    col = bpy.data.collections["Estudio"]
+    cd = bpy.data.cameras.new("cam_animaciones")
+    cd.type = "ORTHO"
+    cd.ortho_scale = 2.1
+    cam = bpy.data.objects.new("cam_animaciones", cd)
+    col.objects.link(cam)
+    a = R(40)
+    cam.location = (math.sin(a) * 4, -math.cos(a) * 4, 0.95)
+    look_at(cam, (0, 0, 0.95))
+    set_state(body, pol, 2)
+
+    filas = []
+    for name, (dur, fn) in ANIMACIONES.items():
+        cuadros = []
+        for i in range(6):
+            apply_pose(rig, fn(dur * i / 6))
+            cuadros.append(render_to(cam, (160, 300), f"anim_{name}_{i}"))
+        fila = np.concatenate(cuadros, axis=1)
+        for i in range(1, 6):
+            fila[:, i * 160 - 1:i * 160 + 1] = 0.0
+        filas.append(fila)
+        print(f"[hoja] {name}")
+    hoja = np.concatenate(filas[::-1], axis=0)  # fila 0 = abajo
+    for i in range(1, len(filas)):
+        hoja[i * 300 - 1:i * 300 + 1, :] = 0.0
+    save_png(hoja, os.path.join(RENDER_DIR, "tomas_animaciones.png"), 2)
+
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return
+    tmp = os.path.join(RENDER_DIR, "_cuadros_tomas")
+    os.makedirs(tmp, exist_ok=True)
+    k = 0
+    for name, (dur, fn) in ANIMACIONES.items():
+        vueltas = 1 if name in ("contar", "buscar") else 3
+        for f in range(int(round(dur * FPS)) * vueltas):
+            apply_pose(rig, fn((f % int(round(dur * FPS))) / FPS))
+            q = render_to(cam, (192, 270), "video")
+            save_png(q, os.path.join(tmp, f"f_{k:04d}.png"), 1)
+            k += 1
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(tmp, "f_%04d.png"),
+                    "-vf", "scale=768:1080:flags=neighbor", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16",
+                    os.path.join(RENDER_DIR, "tomas_animaciones.mp4")], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"[video] tomas_animaciones.mp4: {k} cuadros")
+
+
 def append_tomas(path):
     with bpy.data.libraries.load(path, link=False) as (src, dst):
         dst.objects = ["Tomas_Rig", "Tomas", "Tomas_Polaroid"]
@@ -1279,8 +1459,9 @@ def exportar_a_unity(asset):
     set_state(body, pol, 1)  # el FBX queda en el estado 1 (Noche 1)
     # La Polaroid va en el FBX aunque el estado 1 la oculte: Unity la muestra segun el estado.
     pol.hide_render = pol.hide_viewport = False
+    anims = [{"nombre": n} for n in POSES] + [{"nombre": n, "loop": True} for n in ANIMACIONES]
     exportar_unity.exportar(ROOT, "Tomas", "tomas", objetos=[rig, body, pol],
-                            animaciones=[{"nombre": n} for n in POSES], estados=estados, humanoide=True)
+                            animaciones=anims, estados=estados, humanoide=True)
 
 
 # ---------------------------------------------------------------------------
@@ -1321,6 +1502,7 @@ def main():
           f"{len(rig.data.bones)} huesos")
 
     key_poses(rig)
+    key_animaciones(rig)
     set_state(body, pol, 1)
     bpy.ops.wm.save_as_mainfile(filepath=asset)
     try:
@@ -1333,6 +1515,7 @@ def main():
             os.remove(f)
 
     studio_sheet(rig, body, pol)
+    hoja_animaciones(rig, body, pol)
     if not SHEET_ONLY:
         render_in_4b(asset)
         render_in_hallway(asset)

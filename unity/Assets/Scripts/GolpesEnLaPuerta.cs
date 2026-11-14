@@ -2,7 +2,9 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Golpes en la puerta (Noche 1, sección 5): tocan la puerta de entrada varias veces. Por la
+/// Golpes en la puerta. Al empezar la Noche 2, los de Doña Carmen (TocarSuave, ver NocheDos).
+///
+/// En la Noche 1 (sección 5), tocan la puerta de entrada varias veces. Por la
 /// mirilla no hay nadie, pero bajo la puerta, la luz del pasillo se corta en dos sombras: unos
 /// pies. Cuando Elías deja de mirar (o si nunca mira, después del último golpe), una voz detrás
 /// de la puerta: «Eli, ábreme». Desde ahí la puerta se puede abrir.
@@ -86,7 +88,29 @@ public class GolpesEnLaPuerta : MonoBehaviour
 
     public void Empezar() => StartCoroutine(Tocar());
 
-    /// <summary>Ya no hay nadie: Elías abrió la puerta (empieza la Noche 2). Se van las sombras de los pies.</summary>
+    /// <summary>
+    /// Doña Carmen toca al empezar la Noche 2 (NocheDos): golpes suaves, sin pies bajo la puerta
+    /// (ya se fue) y sin voz. Desde el primer golpe la puerta se puede abrir; deja de tocar cuando
+    /// Elías mira por la mirilla o abre.
+    /// </summary>
+    public void TocarSuave(AudioClip suaves, int tandas, float entre) => StartCoroutine(Suave(suaves, tandas, entre));
+
+    IEnumerator Suave(AudioClip suaves, int tandas, float entre)
+    {
+        bool miro = false;
+        void AlMirar() => miro = true;
+        mirilla.Miro += AlMirar;
+        puerta.habilitada = true;
+        for (int n = 0; n < tandas && !miro && puerta.habilitada; n++)
+        {
+            afuera.PlayOneShot(suaves);
+            for (float t = 0f; t < entre && !miro && puerta.habilitada; t += Time.deltaTime)
+                yield return null;
+        }
+        mirilla.Miro -= AlMirar;
+    }
+
+    /// <summary>Ya no hay nadie: Elías abrió la puerta. Se van las sombras de los pies y no se toca más.</summary>
     public void Terminar()
     {
         StopAllCoroutines();
