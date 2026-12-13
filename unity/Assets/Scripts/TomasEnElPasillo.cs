@@ -16,6 +16,7 @@ using Random = UnityEngine.Random;
 ///
 /// Si ve a Elías, lo persigue, más rápido; si lo pierde de vista un rato, sigue buscando. Escondido
 /// (Escondite) no lo ve, salvo que lo haya visto meterse: entonces va derecho al escondite y lo saca.
+/// Tampoco si lo oye respirar al pasar cerca: Elías puede contener la respiración (Aliento).
 /// Si lo atrapa, el recuerdo de aquella noche y Elías vuelve al pie de la escalera A (el último punto
 /// de guardado, 6.7): la vuelta empieza de nuevo cuando sale otra vez al pasillo largo. Cuando
 /// termina de buscar, entra al elevador y, en cuanto Elías no lo mira, ya no está.
@@ -74,6 +75,9 @@ public class TomasEnElPasillo : MonoBehaviour
     public float olvida = 5f;
     [Tooltip("Si lo vio hasta tantos segundos antes de que quedara escondido, sabe dónde está.")]
     public float loVioMeterse = 1.2f;
+    [Tooltip("Cuántos segundos seguidos tiene que oír respirar a Elías escondido para ir a sacarlo " +
+             "(hasta dónde se lo oye lo dice Aliento.Ruido).")]
+    public float oyeDurante = 0.6f;
     [Tooltip("Lo que piensa Elías cuando Tomás se fue (ya afuera del escondite).")]
     public string seFue = "Se fue. El elevador sigue abierto.";
 
@@ -105,7 +109,8 @@ public class TomasEnElPasillo : MonoBehaviour
     Anim anim;
     Transform cabeza;
     AudioSource boca, pies, recuerdo;
-    float paraElPaso, vistoPorUltimaVez = float.NegativeInfinity;
+    float paraElPaso, vistoPorUltimaVez = float.NegativeInfinity, oido;
+    Aliento aliento;
     Coroutine juego;
     readonly Dictionary<Renderer, string> materiales = new Dictionary<Renderer, string>();
     NavMeshBuildSettings? ajustes;
@@ -117,6 +122,7 @@ public class TomasEnElPasillo : MonoBehaviour
     void Awake()
     {
         escena = JsonUtility.FromJson<EscenaBlender>(datos.text);
+        aliento = elias.GetComponent<Aliento>();
         cabeza = Array.Find(GetComponentsInChildren<Transform>(true), t => t.name == "Head");
         boca = Fuente(cabeza.gameObject, 2f, 26f);
         pies = Fuente(gameObject, 1f, 12f);
@@ -244,6 +250,13 @@ public class TomasEnElPasillo : MonoBehaviour
                     yield return Atrapar();
                     yield break;
                 }
+                if (Oye())
+                {
+                    yield return LoOyo(r => atrapo = r);
+                    if (atrapo)
+                        yield break;
+                    break;
+                }
                 yield return null;
             }
         }
@@ -301,6 +314,18 @@ public class TomasEnElPasillo : MonoBehaviour
                 atrapo(true);
                 yield break;
             }
+            if (Oye())
+            {
+                bool a = false;
+                yield return LoOyo(r => a = r);
+                if (a)
+                {
+                    atrapo(true);
+                    yield break;
+                }
+                Caminar(velocidadBuscando, Anim.Caminar);
+                agente.SetDestination(destino);
+            }
             if (!agente.pathPending && agente.remainingDistance <= 0.3f)
                 break;
             // Si no puede llegar (una puerta cerrada), se queda donde termina el camino
@@ -347,6 +372,26 @@ public class TomasEnElPasillo : MonoBehaviour
             yield return null;
         }
         atrapo(false);
+    }
+
+    /// <summary>
+    /// Oyó a Elías respirar en el escondite: se detiene, gira hacia el escondite y va a sacarlo,
+    /// rápido. Si Elías sale antes, lo vuelve a buscar.
+    /// </summary>
+    IEnumerator LoOyo(Action<bool> atrapo)
+    {
+        oido = 0f;
+        var escondite = Escondite.Usado;
+        if (escondite == null)
+        {
+            atrapo(false);
+            yield break;
+        }
+        var hacia = Vector3.ProjectOnPlane(escondite.transform.position - transform.position, Vector3.up);
+        if (hacia.sqrMagnitude > 0.01f)
+            yield return Girar(Quaternion.LookRotation(hacia, Vector3.up), 0.5f);
+        Caminar(velocidadPersiguiendo, Anim.Perseguir);
+        yield return Sacarlo(escondite, atrapo);
     }
 
     /// <summary>Lo vio meterse: va derecho al escondite y lo atrapa ahí (o al salir).</summary>
@@ -448,6 +493,22 @@ public class TomasEnElPasillo : MonoBehaviour
         if (ve)
             vistoPorUltimaVez = Time.time;
         return ve;
+    }
+
+    /// <summary>
+    /// Si oye a Elías respirar en el escondite: más cerca de lo que se lo oye (Aliento.Ruido), un rato
+    /// seguido (oyeDurante). Contenido el aire, no lo oye; si jadea, desde lejos. Va una vez por cuadro.
+    /// </summary>
+    bool Oye()
+    {
+        if (aliento == null || !Escondite.AlguienEscondido || Escondite.Usado == null)
+        {
+            oido = 0f;
+            return false;
+        }
+        bool cerca = Vector3.Distance(cabeza.position, elias.camara.position) < aliento.Ruido;
+        oido = cerca ? oido + Time.deltaTime : Mathf.Max(0f, oido - Time.deltaTime);
+        return oido >= oyeDurante;
     }
 
     bool Cerca(float distancia) =>

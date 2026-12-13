@@ -713,6 +713,52 @@
    "lejos": 60.0
   },
   {
+   "nombre": "Cam_cabina",
+   "posicion": [
+    18.35,
+    -0.95,
+    1.6
+   ],
+   "direccion": [
+    0.98683,
+    -0.13457,
+    -0.08971
+   ],
+   "arriba": [
+    0.08889,
+    -0.01212,
+    0.99597
+   ],
+   "lente": 24.0,
+   "sensor": 36.0,
+   "orto": 0.0,
+   "cerca": 0.03,
+   "lejos": 60.0
+  },
+  {
+   "nombre": "Cam_botonera",
+   "posicion": [
+    18.42,
+    -0.95,
+    1.6
+   ],
+   "direccion": [
+    -0.32623,
+    0.77328,
+    -0.54371
+   ],
+   "arriba": [
+    -0.21134,
+    0.50095,
+    0.83927
+   ],
+   "lente": 24.0,
+   "sensor": 36.0,
+   "orto": 0.0,
+   "cerca": 0.03,
+   "lejos": 60.0
+  },
+  {
    "nombre": "Cam_plano",
    "posicion": [
     9.6,
@@ -1144,6 +1190,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -1570,6 +1621,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -1996,6 +2052,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -2421,6 +2482,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -2846,6 +2912,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -3272,6 +3343,11 @@
     "Vuelta4_Fuera"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",
@@ -3698,6 +3774,11 @@
     "Vuelta4"
    ],
    "objetos_ocultos": [
+    "cabina_indicador_3",
+    "cabina_indicador_2",
+    "cabina_indicador_1",
+    "cabina_indicador_PB",
+    "cabina_indicador_N",
     "escA_rampa_1",
     "escA_rampa_2",
     "escB_rampa_1",

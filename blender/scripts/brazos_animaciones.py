@@ -46,6 +46,9 @@ Clips de la Noche 2, hechos en el pasillo del 4o piso (que esta en las mismas co
   esconderse_limpieza 4.6 s: empuja la puerta de celosia del cuarto de limpieza, entra hasta el
                       rincon y la cierra; mira el tramo corto entre las tablillas
   salir_limpieza      3.6 s: tira de la puerta y sale al tramo corto
+  apretar_6 ... apretar_N
+                      1.6 s: uno por boton de la botonera de la cabina (6 al 1, PB y N): el
+                      indice izquierdo lo toca a los 0.65 s y lo hunde 1 cm (final de la Noche 2)
 
 Requiere scenes/departamento_4b.blend, scenes/brazos_primera_persona.blend y
 scenes/pasillo_piso4.blend (se generan con departamento_4b.py, brazos_primera_persona.py y
@@ -66,7 +69,7 @@ Salidas (dentro de la carpeta blender/):
 
 Y en el proyecto de Unity (ver exportar_unity.py):
   unity/Assets/Art/BrazosElias/brazos_elias.fbx          esqueleto, malla, forma "consumido"
-                                                         y los veintidos clips (con mirar_brazos)
+                                                         y los treinta clips (con mirar_brazos)
   unity/Assets/Art/BrazosElias/brazos_elias_escena.json  luz de los brazos, camara, los cuatro
                                                          estados, los clips y, por clip, el
                                                          movimiento de la cabeza, la puerta,
@@ -136,6 +139,7 @@ GRIP_CAMARA = curls((30, 40, 25), (38, 45, 30), (42, 48, 30), (45, 48, 30), (20,
 GRIP_DISPARO = curls((55, 45, 25), (38, 45, 30), (42, 48, 30), (45, 48, 30), (20, 18, 12))  # el indice aprieta
 GRIP_FOTO = curls((18, 22, 12), (24, 28, 16), (55, 65, 40), (60, 62, 40), (30, 20, 10))    # pinza en el borde
 GRIP_AURICULAR = curls((55, 60, 40), (60, 65, 40), (62, 65, 40), (64, 62, 38), (10, 15, 10))  # rodea el auricular
+SENALA = curls((2, 4, 2), (70, 85, 50), (75, 85, 50), (78, 80, 45), (35, 30, 20))          # el indice estirado
 
 scene = bpy.context.scene
 
@@ -1005,6 +1009,57 @@ def clip_telefono_publico_colgar():
 
 
 # ---------------------------------------------------------------------------
+# La botonera de la cabina del elevador (vuelta 5): un clip por boton, todos iguales. Solo cambia
+# a que boton va el indice, y la cabeza lo mira. En Unity solo responde la N (BotonDelElevador).
+# ---------------------------------------------------------------------------
+BOTONES = ("6", "5", "4", "3", "2", "1", "PB", "N")   # como en pasillo_piso4.py, de arriba abajo
+CABEZA_BOTONERA = Vector((18.32, -0.72, 1.58))          # parado en la cabina, frente a la botonera
+PUNTA_INDICE = 0.095   # la punta del indice, mas alla del punto de agarre (a lo largo de los dedos)
+
+
+def boton_frente(i):
+    """El centro de la cara de adelante del boton i (la que mira hacia la cabina, -Y)."""
+    ob = bpy.data.objects[f"cabina_boton_{i}"]
+    co = [ob.matrix_world @ v.co for v in ob.data.vertices]
+    return Vector(((min(p.x for p in co) + max(p.x for p in co)) / 2, min(p.y for p in co),
+                   (min(p.z for p in co) + max(p.z for p in co)) / 2))
+
+
+def clip_apretar(i):
+    """Aprieta con el indice izquierdo el boton i de la botonera (esta a la izquierda de Elias,
+    junto a la puerta): la mano sube, el indice toca, hunde el boton un centimetro y vuelve.
+    El boton se toca a los 0,7 s (en Unity suena ahi)."""
+    def clip():
+        P = boton_frente(i)
+        mira = P - CABEZA_BOTONERA
+        yaw = math.degrees(math.atan2(-mira.x, mira.y))
+        pitch = math.degrees(math.atan2(mira.z, mira.xy.length))
+        dedos = (mira.normalized() + Vector((0.0, 0.8, 0.0))).normalized()   # hacia la pared
+        rot = hand_rot(dedos, (0.3, 0.0, -1.0), -1)                          # la palma abajo
+
+        def indice(hunde=0.0, atras=0.0, cur=SENALA):
+            punta = P + Vector((0.0, hunde, 0.0)) - dedos * atras
+            return pose_world(lambda t: punta - dedos * PUNTA_INDICE + Vector((0.0, 0.0, -0.03)),
+                              lambda t: rot.copy(), (-0.5, -0.2, -1.0), cur)
+        left = [
+            (0.0, pose_hang(-1)),
+            (0.45, indice(atras=0.06)),
+            (0.65, indice()),                 # toca
+            (0.75, indice(hunde=0.01)),       # lo hunde
+            (0.95, indice(atras=0.05)),
+            (1.60, pose_hang(-1)),
+        ]
+        head = [(0.0, tuple(CABEZA_BOTONERA), yaw * 0.85, pitch * 0.7),
+                (0.6, tuple(CABEZA_BOTONERA + Vector((-0.02, 0.03, -0.02))), yaw, pitch),
+                (1.0, tuple(CABEZA_BOTONERA + Vector((-0.02, 0.03, -0.02))), yaw, pitch),
+                (1.6, tuple(CABEZA_BOTONERA), yaw * 0.85, pitch * 0.7)]
+        lean = [(0.0, (0, 0, 0)), (0.5, (0, 0.12, -0.02)), (1.0, (0, 0.12, -0.02)), (1.6, (0, 0, 0))]
+        return dict(dur=1.6, head=head, lean=lean, arms={1: [(0.0, pose_hang(1))], -1: left}, pasillo=True,
+                    cabina=True)
+    return clip
+
+
+# ---------------------------------------------------------------------------
 # Los escondites de la vuelta 5 (6.7): el ropero del 4C y el cuarto de limpieza. Cada puerta tiene
 # el origen en su bisagra y gira alrededor de Z; al salir, vuelve sola a como estaba, para que el
 # escondite empiece siempre igual.
@@ -1196,11 +1251,12 @@ CLIPS = {
     "salir_ropero": clip_salir_ropero,
     "esconderse_limpieza": clip_esconderse_limpieza,
     "salir_limpieza": clip_salir_limpieza,
+    **{f"apretar_{b}": clip_apretar(i) for i, b in enumerate(BOTONES)},
 }
 PREVIEW = ["mirar_manos", "abrir_puerta", "empujar_puerta", "telefono_contestar", "telefono_colgar", "tomar_jeringa", "sacar_dosis",
            "tomar_agua", "tomar_cuaderno", "recoger_mesa", "recoger_piso", "tomar_polaroid", "sacar_foto",
            "telefono_publico_contestar", "telefono_publico_colgar", "esconderse_ropero", "salir_ropero",
-           "esconderse_limpieza", "salir_limpieza"]
+           "esconderse_limpieza", "salir_limpieza", "apretar_N"]
 
 
 def objetos_del_clip(clip):
@@ -1418,6 +1474,12 @@ def preview_setup(rig, head, door, handset, info, tremor, clip):
         cable.animation_data.action = None
     cable.hide_render = False
     bpy.data.collections[PASILLO].hide_render = not clip.get("pasillo")
+    # La cabina del elevador, prendida como en la vuelta 5 (en el .blend del pasillo esta apagada)
+    luz = next(o for o in bpy.data.objects if o.name.split(".")[0] == "luz_cabina")
+    luz.hide_render = not clip.get("cabina")
+    luz.data.energy = 24.0
+    bpy.data.materials["PanelCabina"].node_tree.nodes["Emision"].inputs["Strength"].default_value = \
+        9.0 if clip.get("cabina") else 0.0
     for nombre, clave in ((MANIJA, "manija"), (CHORRO, "chorro")):
         ob = bpy.data.objects[nombre]
         ob.animation_data_create()

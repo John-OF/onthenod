@@ -66,9 +66,11 @@ public class Abstinencia : MonoBehaviour
     float antesDeConsumir;
     AudioSource aire, corazon;
     Coroutine efecto;
+    Aliento aliento; // contener la respiración: calla la respiración, y al acabarse el aire, el corazón y el sudor
 
     void Awake()
     {
+        aliento = GetComponent<Aliento>();
         aire = gameObject.AddComponent<AudioSource>();
         aire.spatialBlend = 0f;
         aire.loop = true;
@@ -97,13 +99,28 @@ public class Abstinencia : MonoBehaviour
         if (!BajoElEfecto)
             nivel = Mathf.Min(100f, nivel + subePorMinuto * Time.deltaTime / 60f);
         elias.brazos.pesoTemblor = BajoElEfecto ? 0f : Mathf.InverseLerp(manosDesde, manosEntero, nivel);
-        elias.temblorCamara = BajoElEfecto ? 0f : camaraMaxima * Mathf.InverseLerp(camaraDesde, 100f, nivel);
+        // Cuando se le acaba el aire que aguanta (Aliento), tiembla también bajo el efecto
+        float ahogo = aliento != null ? aliento.Ahogo : 0f;
+        elias.temblorCamara = Mathf.Max(BajoElEfecto ? 0f : camaraMaxima * Mathf.InverseLerp(camaraDesde, 100f, nivel), 0.4f * ahogo);
 
         // La respiración cambia de a poco (por ejemplo, al empezar el efecto se va calmando)
         float r = BajoElEfecto ? 0f : Mathf.InverseLerp(respiracionDesde, 100f, nivel);
-        aire.volume = Mathf.MoveTowards(aire.volume, volumenRespiracion * r, 0.1f * Time.deltaTime);
-        aire.pitch = Mathf.MoveTowards(aire.pitch, Mathf.Lerp(1f, respiracionRapida, r), 0.2f * Time.deltaTime);
-        Shader.SetGlobalFloat(IdSudor, BajoElEfecto ? 0f : Mathf.InverseLerp(sudorDesde, 100f, nivel));
+        float volumen = volumenRespiracion * r, tono = Mathf.Lerp(1f, respiracionRapida, r), cambia = 0.1f;
+        if (aliento != null && (aliento.Contenida || aliento.Jadeando))
+        {
+            volumen = 0f; // aguanta el aire, o el jadeo ya lo trae
+            cambia = 3f;
+        }
+        else if (aliento != null && aliento.Agitacion > 0f)
+        {
+            // Recién soltó el aire: respira más fuerte y más rápido
+            volumen = Mathf.Max(volumen, 0.7f * volumenRespiracion * aliento.Agitacion);
+            tono *= 1f + 0.3f * aliento.Agitacion;
+            cambia = 1.5f;
+        }
+        aire.volume = Mathf.MoveTowards(aire.volume, volumen, cambia * Time.deltaTime);
+        aire.pitch = Mathf.MoveTowards(aire.pitch, tono, 2f * cambia * Time.deltaTime);
+        Shader.SetGlobalFloat(IdSudor, Mathf.Max(BajoElEfecto ? 0f : Mathf.InverseLerp(sudorDesde, 100f, nivel), 0.8f * ahogo));
     }
 
     /// <summary>Los latidos: desde latidosDesde, cada vez más fuertes y más seguidos.</summary>
@@ -111,7 +128,8 @@ public class Abstinencia : MonoBehaviour
     {
         while (true)
         {
-            float u = BajoElEfecto ? 0f : Mathf.InverseLerp(latidosDesde, 100f, nivel);
+            float u = Mathf.Max(BajoElEfecto ? 0f : Mathf.InverseLerp(latidosDesde, 100f, nivel),
+                                aliento != null ? aliento.Ahogo : 0f); // también cuando se le acaba el aire
             if (u > 0f)
                 corazon.PlayOneShot(latido, Mathf.Lerp(0.25f, 0.85f, u));
             yield return new WaitForSeconds(60f / Mathf.Lerp(pulsaciones.x, pulsaciones.y, u));

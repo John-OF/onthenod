@@ -42,7 +42,7 @@ Uso (PowerShell, desde la carpeta del proyecto):
   Solo algunas vistas (mas rapido para probar): ... -- blender comienzo,vuelta1
   Sin exportar a Unity (para probar): ... -- blender comienzo --sin-unity
 
-Vistas: comienzo, efecto, esquina, escalera, vuelta1 ... vuelta5, escondite, 4c, ascensor, plano
+Vistas: comienzo, efecto, esquina, escalera, vuelta1 ... vuelta5, escondite, 4c, ascensor, cabina, botonera, plano
 
 Salidas (dentro de la carpeta blender/):
   textures/*.png                    texturas nuevas (y las limpias de la prueba de estilo)
@@ -64,7 +64,7 @@ import time
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exportar_unity  # noqa: E402
@@ -478,6 +478,8 @@ def build_materials():
         "botella_blanca": S("BotellaCloro", (0.62, 0.62, 0.58), rough=0.3, spec=0.5),
         "lata": S("Lata", (0.35, 0.33, 0.30), rough=0.4, metallic=0.6),
         "boton": S("BotonCabina", (0.62, 0.60, 0.55), rough=0.3, metallic=0.5),
+        "rayado": S("RayadoCabina", (0.62, 0.63, 0.62), rough=0.4, metallic=0.3),  # el poema, rayado en el acero
+        "rotulo": S("RotuloCabina", (0.66, 0.64, 0.58), rough=0.6),               # los numeros de la botonera
         "foco_quemado": S("FocoQuemado", (0.30, 0.30, 0.28), rough=0.3),
         "maceta": S("Maceta", (0.42, 0.18, 0.09), rough=0.85),
         "planta": S("Planta", (0.08, 0.26, 0.07), rough=0.8),
@@ -915,6 +917,7 @@ def persiana(nombre, axis, cara, nrm, u0, u1, M, alto=2.0, grosor=0.035, bisagra
 PUERTAS_NORTE = [("4D", 8.2, 9.1), ("4F", 11.4, 12.3)]
 PUERTAS_SUR = [("4A", 5.0, 5.9), ("4C", 9.6, 10.5), ("4E", 13.6, 14.5)]
 ASCENSOR = (-1.64, -0.44)      # el vano del elevador, en la pared final (en y)
+BOTONES = ("6", "5", "4", "3", "2", "1", "PB", "N")   # la botonera de la cabina, de arriba abajo
 LIMPIEZA = (-4.9, -4.1)        # la puerta del cuarto de limpieza, en la misma pared
 X4C = (8.4, 11.7)              # el 4C por dentro (en x); va de YS - T hasta -5.0
 
@@ -1041,16 +1044,34 @@ def ascensor(M):
     panel = box("cabina_panel_luz", (cx0 + 0.4, YC - 0.26, ch - 0.02), (cx1 - 0.4, YC + 0.26, ch), M["fluor_cab"])
     panel.visible_shadow = False
     bar("cabina_pasamanos", (cx1 - 0.05, cy0 + 0.2, 0.9), (cx1 - 0.05, cy1 - 0.2, 0.9), 0.03, 0.03, M["aluminio"])
-    # Botonera de adentro: 6 al 1, PB y uno sin numero (el piso que no deberia existir)
+    # Botonera de adentro: 6 al 1, PB y uno sin numero, con una sola letra: N, la tierra de Nod
+    # (seccion 3.4), el piso que no deberia existir. En Unity solo responde la N (BotonDelElevador).
     box("cabina_botonera", (cx0 + 0.08, cy1 - 0.02, 0.95), (cx0 + 0.28, cy1, 1.62), M["acero"])
-    for i, label in enumerate(("6", "5", "4", "3", "2", "1", "PB", "")):
+    for i, label in enumerate(BOTONES):
         z = 1.53 - i * 0.075
         box(f"cabina_boton_{i}", (cx0 + 0.13, cy1 - 0.03, z), (cx0 + 0.16, cy1 - 0.02, z + 0.03), M["boton"])
-        if label:
-            text_obj(f"cabina_boton_{i}_numero", label, 0.028, M["numero"], (cx0 + 0.215, cy1 - 0.021, z + 0.015),
-                     face_rot("x", -1))
+        text_obj(f"cabina_boton_{i}_numero", label, 0.034, M["rotulo"], (cx0 + 0.22, cy1 - 0.021, z + 0.015),
+                 face_rot("x", -1))
     box("cabina_indicador", (cx0, YC - 0.1, 2.21), (cx0 + 0.02, YC + 0.1, 2.28), M["negro"])
     text_obj("cabina_indicador_numero", "4", 0.05, M["led"], (cx0 + 0.021, YC, 2.245), face_rot("y", 1))
+    # Los pisos por los que pasa al bajar (BajadaDelElevador los prende de a uno): no salen en
+    # los renders
+    for label in ("3", "2", "1", "PB", "N"):
+        text_obj(f"cabina_indicador_{label}", label, 0.05, M["led"], (cx0 + 0.021, YC, 2.245),
+                 face_rot("y", 1)).hide_render = True
+
+    # El poema, escrito a mano en la pared del fondo (seccion 3.4: Emily Dickinson, «I felt a
+    # Funeral, in my Brain»): rayado en el acero con una llave, asi que se lee claro en la penumbra.
+    # Se lee al entrar. Inclinado, torcido y de tamanos distintos, como escrito apurado y de pie.
+    base = Euler(face_rot("y", -1)).to_matrix()
+    for n, (texto, y, z, tam, torcido) in enumerate((
+            ("And then a Plank in Reason, broke,", -0.98, 1.74, 0.072, 3.0),
+            ("And I dropped down, and down -", -1.12, 1.56, 0.080, -2.0))):
+        linea = text_obj(f"cabina_poema_{n + 1}", texto, tam, M["rayado"], (cx1 - 0.002, y, z))
+        linea.rotation_euler = (base @ Matrix.Rotation(R(torcido), 3, "Z")).to_euler()
+        linea.data.shear = 0.28
+        linea.data.space_character = 0.92
+        linea.data.offset = 0.0022   # trazos gruesos: finos, a 480 x 270 se pierden
 
 
 def telefono(M):
@@ -1567,6 +1588,8 @@ def cameras():
     camera("Cam_escondite", (XE + T + 0.55, -4.5, 1.55), (16.0, -4.4, 1.35))  # desde el cuarto de limpieza
     camera("Cam_4c", (10.85, -2.6, 1.6), (9.0, -4.4, 0.9), lens=20.0)        # adentro del 4C, junto a la puerta
     camera("Cam_ascensor", (16.2, -1.35, 1.6), (19.4, -0.9, 1.1))             # la cabina abierta
+    camera("Cam_cabina", (18.35, -0.95, 1.6), (19.45, -1.1, 1.5))             # adentro: el poema del fondo
+    camera("Cam_botonera", (18.42, -0.95, 1.6), (18.15, -0.31, 1.15))         # adentro: la botonera, con la N
     camera("Cam_plano", (9.6, -5.8, 20.0), None, ortho=22.0)                  # desde arriba, sin techo
 
 
@@ -1669,6 +1692,8 @@ VIEWS = {
     "escondite": dict(cam="Cam_escondite", state="abstinencia"),
     "4c": dict(cam="Cam_4c", state="abstinencia"),
     "ascensor": dict(cam="Cam_ascensor", state="vuelta5"),
+    "cabina": dict(cam="Cam_cabina", state="vuelta5"),
+    "botonera": dict(cam="Cam_botonera", state="vuelta5"),
     "plano": dict(cam="Cam_plano", state="plano", res=(640, 400), up=3),
 }
 SHEET = [["comienzo", "efecto"], ["esquina", "escalera"], ["vuelta1", "vuelta2"], ["vuelta3", "vuelta4"],

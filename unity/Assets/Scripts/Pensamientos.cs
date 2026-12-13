@@ -33,11 +33,27 @@ public class Pensamientos : MonoBehaviour
         actual = StartCoroutine(Decir(texto, aunqueEsteOcupado));
     }
 
+    /// <summary>
+    /// Borra la frase de ahora, si hay una (por ejemplo, el «No responde.» de un botón cuando la N
+    /// sí responde).
+    /// </summary>
+    public void Callar()
+    {
+        if (actual == null)
+            return;
+        StopCoroutine(actual);
+        actual = null;
+        if (TextoPS1.Turno == turnoActual)
+            StartCoroutine(TextoPS1.A(0f, 0.3f, turnoActual));
+    }
+
+    int turnoActual;
+
     IEnumerator Decir(string texto, bool aunqueEsteOcupado)
     {
         while ((!aunqueEsteOcupado && !elias.Libre) || Fundido.Oscuridad > 0f)
             yield return null;
-        int turno = TextoPS1.Escribir(texto, abajo: true);
+        int turno = turnoActual = TextoPS1.Escribir(texto, abajo: true);
         yield return TextoPS1.A(1f, 0.4f, turno);
         yield return new WaitForSeconds(duracion);
         yield return TextoPS1.A(0f, 0.8f, turno);

@@ -30,6 +30,10 @@ Elias (la abstinencia, 6.2):
                        acelera y sube de volumen con la abstinencia
   latido               un latido (los dos golpes del corazon); en Unity suena a un ritmo que sube
                        con la abstinencia
+  aguantar_aire        toma aire de golpe para contener la respiracion en un escondite (6.7)
+  soltar_aire          suelta despacio el aire que aguantaba y vuelve a respirar
+  jadeo                se le acabo el aire: lo suelta de golpe, traga aire, tose y respira rapido
+                       (2,6 s). Tomas lo oye desde lejos
 
 La Noche 2, el pasillo del 4o piso (seccion 5):
   goteo                  una gota que cae del techo en el charco frente al 4B (vuelta 2)
@@ -44,6 +48,9 @@ La Noche 2, el pasillo del 4o piso (seccion 5):
                        flash que se vuelve a cargar (1 s)
   paso_arrastrado      un paso de Tomas muerto, que arrastra la zapatilla (vuelta 5)
   atrapado             Tomas atrapa a Elias: un golpe grave y el timbre del 4B torcido (2,5 s)
+  boton_cabina         un boton de la botonera de la cabina del elevador (vuelta 5)
+  elevador_baja        la cabina baja hacia Nod, oida desde adentro: pasa por los pisos, sigue
+                       bajando sin pisos y se corta la luz (24 s; el final de la Noche 2)
 
 Voces PROVISIONALES (sintesis de voz de Windows, bajada de tono para que suene masculina).
 Hay que reemplazarlas por voces grabadas:
@@ -583,6 +590,109 @@ def elevador_puertas():
     guardar("elevador_puertas", eco_pasillo(x, 0.3), pico=0.85)
 
 
+def boton_cabina():
+    """Un boton de la cabina del elevador: el clic del plastico al hundirse y el del contacto,
+    con un golpecito de la placa de acero. 0,25 s."""
+    x = np.zeros(int(0.25 * SR))
+    for en, fuerza, bajo in ((0.0, 1.0, 1500), (0.035, 0.6, 2500)):
+        tt = tiempo(0.03)
+        mezclar(x, fuerza * filtro(rng.standard_normal(len(tt)), bajo=bajo, alto=7000) * np.exp(-tt / 0.004), en)
+    mezclar(x, 0.25 * sum(a * golpe(f, d, 0.2) for f, a, d in ((820, 1.0, 0.03), (1730, 0.5, 0.02))), 0.0)
+    guardar("boton_cabina", eco(x, cola=0.25, mezcla=0.12), pico=0.7)
+
+
+# Cuando pasa la cabina por cada piso al bajar (elevador_baja, y BajadaDelElevador en Unity):
+# el 3, el 2, el 1 y la PB. Despues ya no hay pisos.
+BAJADA_PISOS = (3.0, 5.5, 8.0, 10.5)
+BAJADA_SIN_PISO, BAJADA_SE_CORTA, BAJADA_LARGO = 12.5, 20.0, 24.0
+
+
+def elevador_baja():
+    """La cabina baja, oida desde adentro (el final de la Noche 2: el boton N). Se suelta el
+    freno, arranca el motor y pasa por los pisos con un golpe sordo de las guias en cada uno.
+    Despues de la PB ya no hay pisos: un tiron, el motor se arrastra cada vez mas grave, los cables
+    traquetean y el aire sube por el hueco, como si cayera. Un chasquido electrico corta la luz
+    y queda solo la caida, que se apaga. 24 s; los tiempos son los de BAJADA_*."""
+    n = int(BAJADA_LARGO * SR)
+    t = np.arange(n) / SR
+    arranque = np.clip((t - 0.3) / 1.2, 0, 1)
+    abajo = np.clip((t - BAJADA_SIN_PISO) / (BAJADA_SE_CORTA - BAJADA_SIN_PISO), 0, 1)   # 0 -> 1 sin pisos
+    motor_vivo = arranque * np.clip((BAJADA_SE_CORTA + 0.15 - t) / 0.15, 0, 1)
+    f = 90 + 25 * arranque - 55 * abajo ** 1.5
+    motor = np.tanh(2 * (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.35 * np.sin(2 * np.pi * np.cumsum(2.02 * f) / SR)))
+    golpeteo = (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(5 + 6 * arranque + 8 * abajo) / SR)) ** 4
+    cables = filtro(rng.standard_normal(n), bajo=250, alto=1600) * golpeteo * arranque * (0.5 + 1.5 * abajo)
+    aire = filtro(rng.standard_normal(n), bajo=30, alto=400)
+    aire *= arranque * (0.25 + 1.2 * abajo) * np.clip((BAJADA_LARGO - t) / 3.5, 0, 1)
+    x = 0.55 * motor * motor_vivo + 0.35 * cables / np.max(np.abs(cables)) + 0.9 * aire / np.max(np.abs(aire))
+
+    def sordo(en, fuerza):
+        tt = tiempo(0.9)
+        g = sum(a * np.sin(2 * np.pi * fr * tt) * np.exp(-tt / d) for fr, a, d in ((48, 1.0, 0.18), (85, 0.6, 0.12), (150, 0.3, 0.07)))
+        mezclar(x, fuerza * g, en)
+    tt = tiempo(0.3)
+    mezclar(x, 0.6 * filtro(rng.standard_normal(len(tt)), bajo=300, alto=2500) * np.exp(-tt / 0.02), 0.2)  # el freno
+    for en in BAJADA_PISOS:
+        sordo(en, 0.9)
+    sordo(BAJADA_SIN_PISO, 2.2)                                                    # el tiron: no hay piso
+    sordo(BAJADA_SIN_PISO + 0.18, 1.0)
+    tt = tiempo(0.15)                                                              # se corta la luz
+    mezclar(x, 0.8 * filtro(rng.standard_normal(len(tt)), bajo=1200, alto=6000) * np.exp(-tt / 0.01), BAJADA_SE_CORTA)
+    guardar("elevador_baja", eco(filtro(x, alto=2500), cola=0.4, mezcla=0.2, brillo=1500), pico=0.85)
+
+
+# ---------------------------------------------------------------------------
+# Contener la respiracion en los escondites (6.7): suenan en la cabeza de Elias
+# ---------------------------------------------------------------------------
+def aire_por(largo, bajo, alto, forma, temblor=7.0):
+    """Aire que pasa por la nariz o la boca: ruido filtrado con la forma dada (0..1 en el tiempo)
+    y el temblor de la abstinencia."""
+    n = int(largo * SR)
+    t = np.arange(n) / SR
+    x = filtro(rng.standard_normal(n), bajo=bajo, alto=alto) * forma(t / largo)
+    return x * (1 + 0.18 * np.sin(2 * np.pi * temblor * t + rng.uniform(0, 6)))
+
+
+def aguantar_aire():
+    """Elias toma aire de golpe para aguantarlo: una inspiracion corta y alta por la nariz, que se
+    corta en seco (la garganta que se cierra). 0,6 s."""
+    x = np.zeros(int(0.6 * SR))
+    mezclar(x, aire_por(0.42, 900, 4200, lambda u: np.sin(np.pi * np.clip(u * 0.62, 0, 0.5)) ** 1.2
+                        * np.clip((1 - u) / 0.04, 0, 1)), 0.0)
+    tt = tiempo(0.03)                                                      # la glotis que se cierra
+    mezclar(x, 0.25 * filtro(rng.standard_normal(len(tt)), bajo=300, alto=1500) * np.exp(-tt / 0.006), 0.41)
+    guardar("aguantar_aire", x, pico=0.6)
+
+
+def soltar_aire():
+    """Suelta el aire que aguantaba, despacio para no hacer ruido: una espiracion larga y temblorosa
+    por la boca y, enseguida, una inspiracion honda. 2,4 s."""
+    x = np.zeros(int(2.4 * SR))
+    mezclar(x, aire_por(1.3, 250, 1700, lambda u: np.sin(np.pi * u) ** 1.5, temblor=9.0), 0.0)
+    mezclar(x, 1.2 * aire_por(0.9, 500, 3200, lambda u: np.sin(np.pi * u) ** 1.3), 1.3)
+    guardar("soltar_aire", x, pico=0.55)
+
+
+def jadeo():
+    """Se le acaba el aire: lo suelta de golpe, traga aire con la garganta cerrada (un silbido
+    ronco), tose dos veces y respira rapido. 2,6 s. Es lo que oye Tomas desde lejos."""
+    x = np.zeros(int(2.6 * SR))
+    mezclar(x, 1.4 * aire_por(0.25, 200, 1500, lambda u: np.exp(-u * 3)), 0.0)          # suelta de golpe
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    silbido = np.sin(2 * np.pi * np.cumsum(520 + 180 * t / 0.55) / SR) * 0.25
+    trago = (filtro(rng.standard_normal(n), bajo=700, alto=4500) + silbido) * np.sin(np.pi * t / 0.55) ** 0.8
+    mezclar(x, 1.6 * trago, 0.22)
+    for en, fuerza in ((0.85, 1.0), (1.15, 0.7)):                                      # tos
+        tt = tiempo(0.18)
+        tos = filtro(rng.standard_normal(len(tt)), bajo=180, alto=2200) * np.exp(-tt / 0.05)
+        tos += 0.5 * np.sin(2 * np.pi * 140 * tt) * np.exp(-tt / 0.04)
+        mezclar(x, fuerza * 1.5 * tos, en)
+    for i, en in enumerate(np.arange(1.45, 2.4, 0.36)):                                # respira rapido
+        mezclar(x, (0.9 - 0.12 * i) * aire_por(0.3, 400, 2800, lambda u: np.sin(np.pi * u) ** 1.5), en)
+    guardar("jadeo", suavizar_bordes(x), pico=0.85)
+
+
 # Modos de una puerta de metal hueca (frecuencia, amplitud, cuanto tarda en apagarse)
 PUERTA_METAL = [(62, 1.0, 0.18), (97, 0.8, 0.14), (151, 0.6, 0.10), (240, 0.45, 0.08), (410, 0.3, 0.05),
                 (780, 0.25, 0.03), (1450, 0.2, 0.02)]
@@ -747,6 +857,17 @@ def main():
     atrapado()
     if voces:
         voz_tomas_contando()
+
+    # El elevador que baja a Nod (el final de la Noche 2), con su propio azar
+    rng = np.random.default_rng(7)
+    boton_cabina()
+    elevador_baja()
+
+    # Contener la respiracion en los escondites, con su propio azar
+    rng = np.random.default_rng(11)
+    aguantar_aire()
+    soltar_aire()
+    jadeo()
 
 
 main()

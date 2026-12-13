@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 29978627}
   - component: {fileID: 29978626}
+  - component: {fileID: 29978628}
   m_Layer: 0
   m_Name: Elevador de la vuelta 5
   m_TagString: Untagged
@@ -169,6 +170,49 @@ Transform:
   m_Children: []
   m_Father: {fileID: 903640558}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &29978628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29978625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c3b8cccfb0706f4996d0c40d04a933a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BajadaDelElevador
+  elias: {fileID: 1214779233}
+  abstinencia: {fileID: 1214779236}
+  pensamientos: {fileID: 713480715}
+  tomas: {fileID: 75496079}
+  elevador: {fileID: 29978626}
+  luz: {fileID: 370078662}
+  panel: {fileID: 475840165}
+  pisos:
+  - {fileID: 1646877486}
+  - {fileID: 1881907358}
+  - {fileID: 1881907359}
+  - {fileID: 1881907361}
+  - {fileID: 1881907354}
+  - {fileID: 1881907357}
+  botonN: {fileID: 475840442}
+  clic: {fileID: 8300000, guid: 7ea66208e5e771344874e7e26c5408da, type: 3}
+  baja: {fileID: 8300000, guid: a056dd0a8de27c1458f0bb4db21530d0, type: 3}
+  pasaPorLosPisos:
+  - 3
+  - 5.5
+  - 8
+  - 10.5
+  sinPiso: 12.5
+  apareceLaN: 15.5
+  fallaLaLuz: 14
+  seCorta: 20
+  aNegro: 21.5
+  temblorMaximo: 1.2
+  noResponde: No responde.
+  cartel: Fin de la demo.
+  leer: 3
 --- !u!1 &30703515
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,6 +584,7 @@ MonoBehaviour:
   distanciaAtrapa: 0.8
   olvida: 5
   loVioMeterse: 1.2
+  oyeDurante: 0.6
   seFue: Se fue. El elevador sigue abierto.
   volverA: {x: 1.5, y: -2.8, z: 0}
   mirandoHacia: {x: 0, y: 1, z: 0}
@@ -4741,6 +4786,28 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -2847180529805874259, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
   m_PrefabInstance: {fileID: 1881907349}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &523421085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3437996272742441299, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &523421088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523421085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 2
+  toca: 0.7
 --- !u!1 &534280691
 GameObject:
   m_ObjectHideFlags: 0
@@ -5043,6 +5110,28 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &702747495 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5323137022935802484, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &702747498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702747495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: N
+  toca: 0.7
 --- !u!1 &713480712
 GameObject:
   m_ObjectHideFlags: 0
@@ -5130,6 +5219,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pensamientos
   elias: {fileID: 1214779233}
   duracion: 4
+--- !u!1 &713964872 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7102637734174128204, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &713964875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 713964872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 4
+  toca: 0.7
 --- !u!1 &715478855 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1714186487783910360, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -6268,6 +6379,7 @@ GameObject:
   - component: {fileID: 1214779236}
   - component: {fileID: 1214779237}
   - component: {fileID: 1214779238}
+  - component: {fileID: 1214779239}
   m_Layer: 2
   m_Name: Elias
   m_TagString: Untagged
@@ -6417,6 +6529,36 @@ MonoBehaviour:
   alturaOjos: 1.6
   atras: 0.08
   agachado: 0.35
+--- !u!114 &1214779239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214779232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1f0237e2d727fd41854f5142ff5a652, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Aliento
+  elias: {fileID: 1214779233}
+  abstinencia: {fileID: 1214779236}
+  pensamientos: {fileID: 713480715}
+  tomas: {fileID: 75496079}
+  aguantaSano: 16
+  aguantaEnAbstinencia: 8
+  seRecupera: 6
+  aireParaAguantar: 0.15
+  despuesDelJadeo: 2.5
+  oyeCalmo: 1.6
+  oyeAgitado: 2.4
+  oyeBajoElEfecto: 1.2
+  oyeSoltando: 1
+  oyeJadeo: 8
+  aguantar: {fileID: 8300000, guid: 85cdc4f31257a2c4ca6d182dd4f8927b, type: 3}
+  soltar: {fileID: 8300000, guid: ed58d1e74ffcb4a4b93fb347680acb8b, type: 3}
+  jadeo: {fileID: 8300000, guid: c67f84e0f259d294bbf9f5af036acdc5, type: 3}
+  alEsconderse: "Si respiro, me va a o\xEDr."
 --- !u!1 &1215103353
 GameObject:
   m_ObjectHideFlags: 0
@@ -9232,6 +9374,28 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8264843927328624364, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
   m_PrefabInstance: {fileID: 1276239180}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1516646350 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6672919170156733438, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1516646353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516646350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 1
+  toca: 0.7
 --- !u!65 &1524627467
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9275,6 +9439,28 @@ MonoBehaviour:
   sonidoAgua: {fileID: 8300000, guid: d2aebbc513e9482438a1e055b8c19357, type: 3}
   sonidoTaza: {fileID: 8300000, guid: a3aa8b56729b8594da5f7cc5fcc3b9f2, type: 3}
   sonidoBeber: {fileID: 8300000, guid: 6c14b4e2645cc5a46be38bdeef3c7e61, type: 3}
+--- !u!1 &1530867771 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5398065235132553715, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1530867774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530867771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 5
+  toca: 0.7
 --- !u!4 &1541881259 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7315789268240010615, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -9389,6 +9575,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1646877486 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6740268169356993057, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1647664371 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1628123668610449627, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -9412,6 +9603,28 @@ MonoBehaviour:
   clip: recoger_mesa
   pista: jeringa_mesa
   margen: 0.03
+--- !u!1 &1693542708 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8648834595551514698, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1693542711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693542708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 3
+  toca: 0.7
 --- !u!114 &1719928881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9735,6 +9948,28 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1806052131 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6121752694285295746, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1806052134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806052131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: 6
+  toca: 0.7
 --- !u!1 &1818910823 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6396971638763703661, guid: d9045590cd776af4ba90a3ef9d22e621, type: 3}
@@ -13480,6 +13715,10 @@ PrefabInstance:
       propertyPath: m_LightProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6606100099487108664, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -6598192829595128998, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
@@ -13522,6 +13761,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6385701356442466877, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6344721900625404840, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -6335920942543019794, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
@@ -13820,12 +14063,20 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3860230558356560332, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -3847764906500134702, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3833720868375704591, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3818101313257072110, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3789875647857143225, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
@@ -15236,6 +15487,10 @@ PrefabInstance:
       propertyPath: m_LightProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5347467899764513815, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5421609820732625540, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
@@ -15824,6 +16079,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5255300406116988244, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1881907360}
+    - targetCorrespondingSourceObject: {fileID: -6121752694285295746, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1806052134}
+    - targetCorrespondingSourceObject: {fileID: -5398065235132553715, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1530867774}
+    - targetCorrespondingSourceObject: {fileID: -7102637734174128204, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 713964875}
+    - targetCorrespondingSourceObject: {fileID: 8648834595551514698, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1693542711}
+    - targetCorrespondingSourceObject: {fileID: -3437996272742441299, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 523421088}
+    - targetCorrespondingSourceObject: {fileID: 6672919170156733438, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1516646353}
+    - targetCorrespondingSourceObject: {fileID: 8660439563460227227, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2142023071}
+    - targetCorrespondingSourceObject: {fileID: 5323137022935802484, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 702747498}
     - targetCorrespondingSourceObject: {fileID: 1382102049969979395, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2070907294}
@@ -15852,6 +16131,11 @@ GameObject:
 --- !u!1 &1881907353 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -9081189674107799140, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1881907354 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6606100099487108664, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
   m_PrefabInstance: {fileID: 1881907349}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1881907355
@@ -15902,6 +16186,21 @@ MonoBehaviour:
   esperaParaCerrarse: 0.6
   tardaEnCerrarse: 2.2
   sonidoAlCerrarse: {fileID: 8300000, guid: 8eeac92cd0f8bed4691ec3119cbef5ed, type: 3}
+--- !u!1 &1881907357 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6344721900625404840, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1881907358 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3860230558356560332, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1881907359 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3818101313257072110, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1881907360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15919,6 +16218,11 @@ MonoBehaviour:
   clipEntrar: esconderse_limpieza
   clipSalir: salir_limpieza
   cubrir: 1
+--- !u!1 &1881907361 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5347467899764513815, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1925398660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16028,6 +16332,14 @@ MonoBehaviour:
   - {fileID: 8463958345736077219, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   - {fileID: -1297113702142902877, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   - {fileID: 2544110167561256273, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 5257298286803180319, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 3668504382909881429, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 3560635215974180131, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -3413981204728753626, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 5204058406391112281, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 4918251624025222161, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: 6750558024262888755, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
+  - {fileID: -8849269284983660612, guid: 1ca245a58ba3e2a4b89c708591fb3f77, type: 3}
   pesoTemblor: 1
   texturas:
   - {fileID: 2800000, guid: b1c1a2fd5b36a1d459c2fe3f720261ed, type: 3}
@@ -17010,6 +17322,28 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &2142023068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8660439563460227227, guid: 4327dde13ac90b444bd7c9e4b17435a7, type: 3}
+  m_PrefabInstance: {fileID: 1881907349}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2142023071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142023068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd82c4a5e554e54383c32912ac9d215, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BotonDelElevador
+  alcance: 0
+  bajada: {fileID: 29978628}
+  espacio: {fileID: 1881907350}
+  rotulo: PB
+  toca: 0.7
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
