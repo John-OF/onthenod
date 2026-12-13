@@ -1,8 +1,9 @@
 // Shader de los objetos del juego, estilo PS1.
 //
-// Es el Simple Lit de URP (luz difusa, sin brillos especulares) con dos cambios:
+// Es el Simple Lit de URP (luz difusa, sin brillos especulares) con estos cambios:
 //   - temblor de vértices: las posiciones en pantalla se redondean a píxeles enteros
-//     (ver PS1Vertices.hlsl);
+//     (ver PS1Vertices.hlsl). La profundidad que se compara es la de la superficie sin el
+//     temblor, para que lo casi pegado (pintura, manchas, diarios) no parpadee;
 //   - las texturas se ven con píxeles duros: eso lo da el filtro Point de cada textura,
 //     que el importador (Assets/Editor/ImportadorArte.cs) pone solo;
 //   - niebla iluminada: las luces iluminan la niebla que tienen cerca (ver PS1Niebla.hlsl y
@@ -105,6 +106,7 @@ Shader "OnTheNod/PS1"
             #ifdef _WRITE_RENDERING_LAYERS
                 , out uint outRenderingLayers : SV_Target1
             #endif
+                , out float outDepth : SV_Depth
             )
             {
                 LitPassFragmentSimple(input, outColor
@@ -113,6 +115,8 @@ Shader "OnTheNod/PS1"
             #endif
                 );
                 outColor.rgb += PS1NieblaIluminada(input.positionWS);
+                // Que lo casi pegado no parpadee con el temblor (ver PS1Vertices.hlsl)
+                outDepth = PS1ProfundidadVerdadera(input.positionWS, input.positionCS);
             }
             ENDHLSL
         }
