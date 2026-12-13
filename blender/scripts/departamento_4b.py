@@ -512,8 +512,14 @@ def build_materials():
         "botella_agua": S("BotellaAgua", (0.42, 0.52, 0.58), rough=0.15, spec=0.6),
         "agua": S("Agua", (0.55, 0.66, 0.72), rough=0.1, spec=0.7),
         "jeringa": S("Jeringa", (0.78, 0.78, 0.74), rough=0.25, spec=0.5),
-        "media": S("Media", (0.66, 0.64, 0.55), rough=0.95, spec=0.1),
-        "media_franja": S("MediaFranja", (0.40, 0.08, 0.06), rough=0.95, spec=0.1),
+        # La media de la dosis: lana gris oscura, con la puntera y el talon mas claros y el
+        # elastico de la boca mas oscuro. Blanca y con franjas rojas parecia el cuerpo de una
+        # jeringa gigante con sus marcas de medida.
+        "media": S("Media", (0.17, 0.18, 0.21), rough=0.95, spec=0.1),
+        "media_talon": S("MediaTalon", (0.58, 0.54, 0.45), rough=0.95, spec=0.1),
+        "media_puno": S("MediaPuno", (0.08, 0.08, 0.09), rough=0.95, spec=0.1),
+        # La jeringa de la dosis, cargada: el cuerpo se ve cafe por lo que tiene adentro
+        "jeringa_cargada": S("JeringaCargada", (0.28, 0.12, 0.035), rough=0.25, spec=0.5),
         "cuero": S("Cuero", (0.10, 0.06, 0.04), rough=0.5),
         "bolsa": S("BolsaBasura", (0.02, 0.02, 0.025), rough=0.35, spec=0.5),
         "ropa_azul": S("RopaAzul", (0.12, 0.15, 0.22), rough=0.95, spec=0.1),
@@ -884,11 +890,11 @@ def architecture(M):
 # ---------------------------------------------------------------------------
 # Objetos chicos (jeringas, botellas, sillas...)
 # ---------------------------------------------------------------------------
-def syringe(name, loc, yaw, M):
-    """Jeringa usada, tirada (sin tapa)."""
+def syringe(name, loc, yaw, M, cuerpo="jeringa"):
+    """Jeringa usada, tirada (sin tapa). cuerpo: el material del cuerpo (jeringa_cargada, la dosis)."""
     root = empty(name, (loc[0], loc[1], loc[2] + 0.0065), (0, R(90), yaw))
     return parent([
-        cyl(name + "_cuerpo", (0, 0, 0), 0.0065, 0.08, M["jeringa"], seg=6),
+        cyl(name + "_cuerpo", (0, 0, 0), 0.0065, 0.08, M[cuerpo], seg=6),
         box(name + "_embolo", (-0.002, -0.002, 0.08), (0.002, 0.002, 0.115), M["jeringa"]),
         cyl(name + "_tope", (0, 0, 0.115), 0.009, 0.003, M["jeringa"], seg=6),
         cyl(name + "_pico", (0, 0, -0.008), 0.003, 0.008, M["jeringa"], seg=5),
@@ -1246,25 +1252,61 @@ def hidden_dose(M):
     por la boca, que queda bajo el colchon, asi que no se ve hasta sacarla. La raiz esta en el
     piso, bajo el eje de la media. No usa el generador de ruido, para no cambiar el resto del 4B."""
     use("Deterioro")
-    r, flat = 0.027, 0.8      # la media va aplastada bajo el colchon
-    zc = r * flat
+    flat = 0.8                # la media va aplastada bajo el colchon
+    zc = 0.027 * flat         # altura del eje
 
-    def tube(name, y0, y1, rad, mat, rad2=None):
-        """Tramo de la media a lo largo de Y; rad en el extremo y0, rad2 en el y1."""
-        m = (Matrix.Translation((0, (y0 + y1) / 2, zc)) @ Matrix.Diagonal((1, 1, flat, 1))
-             @ Matrix.Rotation(R(-90), 4, "X"))
-        return mesh_obj(name, lambda bm: bmesh.ops.create_cone(
-            bm, cap_ends=True, cap_tris=False, segments=8, radius1=rad, radius2=rad if rad2 is None else rad2,
-            depth=y1 - y0, matrix=m), mat)
+    # Recorrido de la media, en el plano del piso (x, y) y con su ancho en cada anillo: el pie va
+    # a lo largo de Y, de la punta (y = -0.10, lo que asoma y lo que la mano agarra) al talon; ahi
+    # la pierna de la media se dobla 30 grados hacia +X hasta la boca. Los anchos distintos son las
+    # arrugas: recta y pareja, en la mano parecia el cuerpo de una jeringa gigante.
+    doblez = R(30)
+    pierna = Vector((math.sin(doblez), math.cos(doblez), 0.0))
+    talon_c = Vector((0.0, -0.012, 0.0))
+    anillos = [((0.0, -0.100), 0.010), ((0.0, -0.092), 0.019), ((0.0, -0.082), 0.025), ((0.0, -0.064), 0.027),
+               ((0.0, -0.046), 0.024), ((0.0, -0.028), 0.028), ((0.0, -0.012), 0.029)]
+    for s, rad in ((0.018, 0.025), (0.036, 0.028), (0.052, 0.025), (0.066, 0.027), (0.084, 0.029)):
+        p = talon_c + pierna * s
+        anillos.append(((p.x, p.y), rad))
 
+    def tramo(name, i0, i1, mat):
+        """La media entre el anillo i0 y el i1: anillos de 8 lados, perpendiculares al recorrido,
+        aplastados en Z. Los tramos comparten sus anillos de borde, asi que no se abren rendijas."""
+        def build(bm):
+            ring_verts = []
+            for i in range(i0, i1 + 1):
+                (x, y), rad = anillos[i]
+                a = Vector(anillos[max(i - 1, 0)][0] + (0.0,))
+                b = Vector(anillos[min(i + 1, len(anillos) - 1)][0] + (0.0,))
+                t = (b - a).normalized()
+                lado = Vector((t.y, -t.x, 0.0))
+                ring_verts.append([bm.verts.new(Vector((x, y, zc)) + lado * math.cos(k * math.pi / 4) * rad
+                                                + Vector((0, 0, 1)) * math.sin(k * math.pi / 4) * rad * flat)
+                                   for k in range(8)])
+            for r0, r1 in zip(ring_verts, ring_verts[1:]):
+                for k in range(8):
+                    bm.faces.new((r0[k], r0[(k + 1) % 8], r1[(k + 1) % 8], r1[k]))
+            if i0 == 0:
+                bm.faces.new(list(reversed(ring_verts[0])))
+            if i1 == len(anillos) - 1:
+                bm.faces.new(ring_verts[-1])
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return mesh_obj(name, build, mat)
+
+    # El talon: un bulto del lado de afuera del doblez
+    talon = mesh_obj("dosis_media_talon", lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0),
+                     M["media_talon"], loc=(-0.017, -0.018, zc), scale=(0.021, 0.024, 0.019), uv=None)
     root = empty("dosis_colchon", DOSIS, (0, 0, R(DOSIS_GIRO)))
+    # cargada (el cuerpo cafe), a lo largo de la pierna: asoma por la boca 4,6 cm del cuerpo y el embolo
+    jeringa_base = talon_c + pierna * 0.05
     return parent([
-        tube("dosis_media", -0.08, 0.06, r, M["media"]),
-        tube("dosis_media_punta", -0.10, -0.08, 0.014, M["media"], rad2=r),
-        tube("dosis_media_franja_1", 0.035, 0.042, r + 0.0015, M["media_franja"]),
-        tube("dosis_media_franja_2", 0.047, 0.054, r + 0.0015, M["media_franja"]),
-        # el embolo hacia la boca de la media: asoma 7 cm
-        syringe("dosis_jeringa", (0.0, 0.012, zc - 0.0065), R(90), M),
+        # de la punta a la boca: puntera clara (es lo que asoma bajo el colchon), pie y pierna
+        # oscuros, el talon claro y el elastico de la boca, mas oscuro
+        tramo("dosis_media_puntera", 0, 3, M["media_talon"]),
+        tramo("dosis_media", 3, 10, M["media"]),
+        tramo("dosis_media_puno", 10, 11, M["media_puno"]),
+        talon,
+        syringe("dosis_jeringa", (jeringa_base.x, jeringa_base.y, zc - 0.0065), R(90) - doblez, M,
+                cuerpo="jeringa_cargada"),
     ], root)
 
 
