@@ -9959,9 +9959,9 @@ MonoBehaviour:
   precalculadas:
   - estado: efecto
     luz:
-    - {fileID: 2800000, guid: 84da3b6a7056aa140b8f62f5755643a0, type: 3}
+    - {fileID: 2800000, guid: c88b1d4843095e34fb3c8ea8982af774, type: 3}
     mascara:
-    - {fileID: 2800000, guid: 6c32f8367783acb4ea0b31991ad5a0d9, type: 3}
+    - {fileID: 2800000, guid: 059193cb07a0598499219d01e0fa54f5, type: 3}
     sondas: {fileID: 25800000, guid: c613c55f055c0204696fb13aec491a71, type: 2}
     renderers:
     - {fileID: 1225270219}
@@ -10581,10 +10581,10 @@ MonoBehaviour:
     - {fileID: 1857214212}
     indices: 00000000ffffffffffffffff00000000fffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000fffffffffffffffffffffffffffffffffeff0000ffffffff00000000ffffffff00000000ffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000ffffffffffffffffffffffffffffffff0000000000000000ffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff00000000000000000000feff000000000000fffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffeff0000ffffffff0000000000000000ffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffff00000000feff0000ffffffffffffffff00000000ffffffffffffffffffffffff00000000feff0000fffffffffffffffffeff0000ffffffffffffffffffffffff00000000ffffffffffffffff00000000ffffffff0000000000000000ffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffff00000000ffffffff0000000000000000ffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffff000000000000000000000000ffffffffffffffff00000000feff0000feff0000ffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffeff0000ffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffeff000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffff00000000ffffffff00000000ffffffff0000000000000000fffffffffffffffffffffffffeff0000ffffffffffffffff00000000ffffffff00000000ffffffffffffffffffffffff00000000ffffffff00000000fffffffffffffffffffffffffffffffffeff0000fffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffeff0000ffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffff0000000000000000ffffffffffffffffffffffff00000000fffffffffffffffffffffffffeff000000000000ffffffffffffffffffffffff0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000fffffffffffffffffeff0000ffffffffffffffffffffffffffffffff00000000ffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffff00000000ffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000feff00000000000000000000ffffffffffffffff00000000ffffffffffffffffffffffff00000000ffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffff00000000ffffffff00000000ffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000fffffffffeff0000feff0000ffffffffffffffff00000000ffffffff00000000fffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffff00000000ffffffffffffffff00000000ffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff00000000ffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffff
     escalas:
-    - {x: 0.11910966, y: 0.11969815, z: 0.82931185, w: 0.657421}
+    - {x: 0.11910966, y: 0.11969815, z: 0.78731966, w: 0.19160071}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.0674846, y: 0.068465635, z: 0.50903785, w: 0.89278084}
+    - {x: 0.0674846, y: 0.068465635, z: 0.8879441, w: 0.092976175}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.6719542, y: 0.64502597, z: -0.041118704, w: -0.038844727}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10606,33 +10606,31 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.022410722, y: 0.022801716, z: 0.5957227, w: 0.7753339}
+    - {x: 0.022410722, y: 0.022801716, z: 0.5605664, w: 0.93744326}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.059708428, y: 0.060607728, z: 0.73418355, w: 0.0016926234}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.059708428, y: 0.060607728, z: 0.8289101, w: -0.00026050163}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.008307729, y: 0.008630244, z: 0.71610427, w: 0.14965217}
-    - {x: 0.012415506, y: 0.011658361, z: 0.61744094, w: 0.9593712}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.008307729, y: 0.008630244, z: 0.9680574, w: 0.6418397}
+    - {x: 0.012415506, y: 0.011658361, z: 0.51783156, w: 0.870504}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.22546385, y: 0.21697135, z: 0.63450927, w: -0.020333294}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.09162861, y: 0.09231741, z: 0.5403601, w: 0.8001024}
+    - {x: 0.09162861, y: 0.09231741, z: 0.5345007, w: 0.801079}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.054319367, y: 0.053682283, z: 0.4523376, w: 0.9103833}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03213189, y: 0.031963944, z: 0.47542688, w: 0.5115784}
+    - {x: 0.054319367, y: 0.053682283, z: 0.92694694, w: 0.6623364}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.03213189, y: 0.031963944, z: 0.06331751, w: 0.93638307}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10640,7 +10638,9 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.041247573, y: 0.042064786, z: 0.9323068, w: 0.9371158}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.041247573, y: 0.042064786, z: 0.14129122, w: 0.9400455}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10677,17 +10677,17 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04870402, y: 0.04963837, z: 0.11985577, w: 0.9342383}
-    - {x: 0.119075954, y: 0.1186829, z: 0.7688194, w: 0.1926579}
+    - {x: 0.04870402, y: 0.04963837, z: 0.7516917, w: -0.00033200765}
+    - {x: 0.094968475, y: 0.09555218, z: 0.8460432, w: 0.20832898}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.16604997, y: 0.16477843, z: 0.81875527, w: 0.49066088}
-    - {x: 0.08040895, y: 0.080741525, z: 0.8918946, w: 0.0061394656}
+    - {x: 0.08040895, y: 0.080741525, z: 0.18193364, w: 0.86258477}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05168634, y: 0.051001634, z: 0.6954418, w: 0.16325878}
+    - {x: 0.04279956, y: 0.042530622, z: 0.71095407, w: 0.9141004}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10702,10 +10702,10 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.34528142, y: 0.3698922, z: 0.69384897, w: 0.7222104}
-    - {x: 0.021025442, y: 0.022084817, z: 0.9484579, w: 0.64453644}
-    - {x: 0.0073216045, y: 0.0074613425, z: 0.64482445, w: 0.66433334}
+    - {x: 0.021025442, y: 0.022084817, z: 0.85568446, w: 0.80566925}
+    - {x: 0.0073216045, y: 0.0074613425, z: 0.36455098, w: 0.8449974}
     - {x: 0.30024183, y: 0.26834196, z: -0.017546937, w: 0.3297275}
-    - {x: 0.04499692, y: 0.045790337, z: 0.5664548, w: 0.25778446}
+    - {x: 0.04499692, y: 0.045790337, z: 0.5830564, w: 0.25876102}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10717,25 +10717,25 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.23192336, y: 0.23169762, z: -0.012482347, w: 0.456295}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.046153583, y: 0.046342593, z: 0.79587275, w: 0.38960865}
+    - {x: 0.046153583, y: 0.046342593, z: 0.8359118, w: 0.9316008}
     - {x: 0.13032068, y: 0.12935902, z: 0.4094799, w: 0.78352636}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007321599, y: 0.0074613527, z: 0.71025413, w: 0.9182396}
+    - {x: 0.007321599, y: 0.0074613527, z: 0.3909182, w: 0.58620834}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043912333, y: 0.043769807, z: 0.84762025, w: -0.002954474}
+    - {x: 0.043912333, y: 0.043769807, z: 0.93844056, w: 0.2529049}
     - {x: 0.119972885, y: 0.12284974, z: 0.8780311, w: 0.19022906}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.065274835, y: 0.06489846, z: 0.91705936, w: 0.58993024}
+    - {x: 0.065274835, y: 0.06489846, z: 0.91705936, w: 0.5147349}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.050168917, y: 0.04969463, z: 0.40127918, w: 0.9257264}
+    - {x: 0.050168917, y: 0.04969463, z: 0.9247167, w: 0.16107796}
     - {x: 0.22546385, y: 0.21697135, z: 0.60325927, w: 0.5109167}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10743,37 +10743,37 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.061241895, y: 0.06081934, z: 0.77848184, w: 0.8546762}
+    - {x: 0.05081339, y: 0.04994373, z: 0.93538344, w: 0.42372596}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043912333, y: 0.043769814, z: 0.5859015, w: 0.9355221}
+    - {x: 0.043912333, y: 0.043769814, z: 0.9325812, w: 0.051733024}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.058259957, y: 0.05794601, z: 0.37276953, w: 0.83666193}
-    - {x: 0.007321611, y: 0.0074613304, z: 0.8157229, w: 0.71120834}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05825996, y: 0.057946008, z: 0.94015235, w: 0.8200604}
+    - {x: 0.058259957, y: 0.05794601, z: 0.94796485, w: 0.74486506}
+    - {x: 0.007321611, y: 0.0074613304, z: 0.96513695, w: 0.57839584}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.05825996, y: 0.057946008, z: 0.9391758, w: 0.79955256}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.033705313, y: 0.032811917, z: 0.18402682, w: 0.59917086}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07812895, y: 0.078013524, z: 0.18084301, w: 0.87811345}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.050799597, y: 0.050304726, z: 0.9325661, w: 0.3027171}
-    - {x: 0.06637906, y: 0.06572202, z: 0.69643015, w: 0.22380632}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.033705313, y: 0.032811917, z: 0.67621434, w: 0.9468271}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.07812895, y: 0.078013524, z: 0.1525227, w: 0.7316291}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.050799597, y: 0.050304726, z: 0.7841286, w: 0.856428}
+    - {x: 0.06637906, y: 0.06572202, z: 0.8907661, w: 0.013845377}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03402633, y: 0.033065166, z: 0.94358724, w: 0.061868977}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.03402633, y: 0.033065166, z: 0.6008138, w: 0.7718299}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10782,12 +10782,12 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.011940614, y: 0.012453014, z: 0.004676476, w: 0.47135973}
+    - {x: 0.011940614, y: 0.012453014, z: 0.92166865, w: 0.8629613}
     - {x: 0.23075397, y: 0.23011178, z: 0.0052589225, w: 0.6292908}
     - {x: 0.15430106, y: 0.15473936, z: 0.7201075, w: 0.30896607}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.107726924, y: 0.10694939, z: 0.8733355, w: 0.2717956}
+    - {x: 0.107726924, y: 0.10694939, z: 0.26005426, w: 0.8538268}
     - {x: 0.22546385, y: 0.21697123, z: 0.3845093, w: 0.54216677}
     - {x: 0.0905221, y: 0.110851124, z: -0.0023460723, w: 0.8998681}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10796,7 +10796,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.057920147, y: 0.05803134, z: 0.66421646, w: 0.3282708}
+    - {x: 0.057920147, y: 0.05803134, z: 0.65640396, w: 0.83413017}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10810,7 +10810,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.0219563, y: 0.021004027, z: 0.9561219, w: 0.3624749}
+    - {x: 0.0219563, y: 0.021004027, z: 0.24127816, w: 0.95622486}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10818,12 +10818,12 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07023163, y: 0.06931639, z: 0.9045173, w: 0.4153011}
+    - {x: 0.07023163, y: 0.06931639, z: 0.49924383, w: 0.8899105}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.3161054, y: 0.31201017, z: -0.025126722, w: 0.6316512}
-    - {x: 0.021737106, y: 0.020436097, z: 0.6355298, w: 0.9501418}
+    - {x: 0.021737106, y: 0.020436097, z: 0.62967044, w: 0.50092304}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10835,7 +10835,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.019921696, y: 0.018813863, z: 0.39544111, w: 0.7002681}
+    - {x: 0.019921696, y: 0.018813863, z: 0.8983708, w: 0.94636184}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10850,11 +10850,11 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.16229029, y: 0.1634672, z: 0.647415, w: -0.009012407}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07226394, y: 0.07347724, z: 0.82987, w: 0.9020747}
+    - {x: 0.07226394, y: 0.07347724, z: 0.8796747, w: 0.7663325}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.053932413, y: 0.054509375, z: 0.35667345, w: 0.8937487}
+    - {x: 0.053932413, y: 0.054509375, z: 0.92405623, w: 0.9249987}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04016919, y: 0.039899606, z: 0.05938124, w: 0.9363586}
+    - {x: 0.04016919, y: 0.039899606, z: 0.9275453, w: 0.7224914}
     - {x: 0.13665146, y: 0.13568695, z: 0.71116483, w: 0.7824764}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10864,13 +10864,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17415416, y: 0.17429654, z: 0.65647745, w: 0.6594046}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.13076846, y: 0.12984563, z: 0.8445728, w: 0.7713558}
+    - {x: 0.13076846, y: 0.12984563, z: 0.8309009, w: 0.6541683}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.11866113, y: 0.118539326, z: 0.5881854, w: 0.8186574}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.02300999, y: 0.023297526, z: 0.48842728, w: 0.30966327}
+    - {x: 0.02300999, y: 0.023297526, z: 0.62221634, w: 0.93661636}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10885,7 +10885,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.10978577, y: 0.10887361, z: 0.8914769, w: 0.105373554}
+    - {x: 0.10978577, y: 0.10887361, z: 0.00768787, w: 0.85342044}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.13434213, y: 0.09360107, z: 0.9001721, w: 0.34425378}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10911,7 +10911,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.06085635, y: 0.0600037, z: 0.6463662, w: 0.22942355}
+    - {x: 0.06085635, y: 0.0600037, z: 0.9198037, w: 0.5907517}
     - {x: 0.1529641, y: 0.15290505, z: 0.74157184, w: 0.038448036}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10921,11 +10921,11 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.04161968, y: 0.08394561, z: 0.9469802, w: 0.5032311}
-    - {x: 0.014587227, y: 0.015283592, z: 0.8843431, w: 0.9252686}
+    - {x: 0.014587227, y: 0.015283592, z: 0.69781965, w: 0.16843265}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05289449, y: 0.052769277, z: 0.71700436, w: 0.9113479}
+    - {x: 0.05289449, y: 0.052769277, z: 0.6437622, w: 0.23459011}
     - {x: 0.23748142, y: 0.23776346, z: 0.5072569, w: 0.021901827}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10940,10 +10940,10 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.040475544, y: 0.039103102, z: 0.61565614, w: 0.2525096}
-    - {x: 0.030556625, y: 0.031133637, z: 0.21925697, w: 0.94574606}
-    - {x: 0.030169027, y: 0.031291507, z: 0.4939017, w: 0.8756016}
-    - {x: 0.007321599, y: 0.0074613527, z: 0.76494163, w: 0.96902084}
+    - {x: 0.040475544, y: 0.039103102, z: 0.7963202, w: 0.69098616}
+    - {x: 0.030556625, y: 0.031133637, z: 0.9477726, w: 0.117621064}
+    - {x: 0.030169027, y: 0.031291507, z: 0.48022982, w: 0.51232034}
+    - {x: 0.007321599, y: 0.0074613527, z: 0.8000979, w: 0.6448021}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.3534289, y: 0.31138614, z: 0.32233012, w: -0.01701314}
@@ -10951,9 +10951,9 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.011130491, y: 0.0095629655, z: 0.7506039, w: 0.44338304}
+    - {x: 0.011130491, y: 0.0095629655, z: 0.9390805, w: 0.3896721}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.08285242, y: 0.08335678, z: -0.0006620323, w: 0.8782253}
+    - {x: 0.08285242, y: 0.08335678, z: 0.3216036, w: 0.8733425}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10964,11 +10964,9 @@ MonoBehaviour:
     - {x: 0.18986973, y: 0.18911423, z: 0.64199066, w: 0.47208086}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.058259957, y: 0.05794601, z: 0.9421055, w: 0.7643963}
+    - {x: 0.058259957, y: 0.05794601, z: 0.7565586, w: 0.21068534}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.06759333, y: 0.06843509, z: 0.9005298, w: 0.88779366}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.06759333, y: 0.06843509, z: 0.8878345, w: 0.8741218}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10976,10 +10974,12 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007965597, y: 0.0081394175, z: 0.002498758, w: 0.44681463}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.021190884, y: 0.02032283, z: 0.89530444, w: 0.08299276}
+    - {x: 0.007965597, y: 0.0081394175, z: 0.3941003, w: 0.7710334}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.021190884, y: 0.02032283, z: 0.56424975, w: 0.25486776}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -10992,22 +10992,19 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.041619644, y: 0.083945505, z: 0.9469802, w: 0.87823105}
     - {x: 0.041619644, y: 0.083945505, z: 0.9469802, w: 0.62823105}
-    - {x: 0.027071392, y: 0.026451914, z: 0.54921675, w: 0.9487225}
-    - {x: 0.024560174, y: 0.02411845, z: 0.393706, w: 0.53831357}
+    - {x: 0.027071392, y: 0.026451914, z: 0.065818325, w: 0.9116131}
+    - {x: 0.024560174, y: 0.02411845, z: 0.57241696, w: -0.00074892817}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03802347, y: 0.03749237, z: 0.9374544, w: 0.5546903}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.10835188, y: 0.10734771, z: 0.2629939, w: 0.8528666}
+    - {x: 0.03802347, y: 0.03749237, z: 0.9394075, w: 0.47656527}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.008307729, y: 0.008630244, z: 0.93583083, w: 0.3703553}
+    - {x: 0.10835188, y: 0.10734771, z: 0.8362361, w: 0.3782572}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.008307729, y: 0.008630244, z: 0.39872146, w: 0.5969178}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11016,10 +11013,10 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043590154, y: 0.043312036, z: 0.7977983, w: -0.001007712}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.043590154, y: 0.043312036, z: 0.5810014, w: 0.9335626}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11034,12 +11031,15 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.023034506, y: 0.02224285, z: 0.8770407, w: 0.09977783}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.023034506, y: 0.02224285, z: 0.6455954, w: 0.95622313}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03699137, y: 0.03675875, z: 0.6601851, w: 0.9404799}
+    - {x: 0.03699137, y: 0.03675875, z: 0.38577104, w: 0.93071425}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11050,7 +11050,7 @@ MonoBehaviour:
     - {x: 0.33223554, y: 0.33283034, z: 0.20746769, w: 0.0072670355}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.02510696, y: 0.02440964, z: 0.62644815, w: -0.0023491636}
+    - {x: 0.02510696, y: 0.02440964, z: 0.7504716, w: 0.27792427}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11076,20 +11076,16 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.10729247, y: 0.10822689, z: 0.84118545, w: 0.38608074}
+    - {x: 0.10729247, y: 0.10822689, z: 0.83044326, w: 0.8265104}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.066814154, y: 0.066186085, z: 0.65139943, w: 0.87799376}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.058259957, y: 0.05794601, z: 0.9421055, w: 0.7067791}
+    - {x: 0.066814154, y: 0.066186085, z: 0.6504229, w: 0.88873595}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.058259957, y: 0.05794601, z: 0.8005039, w: 0.40892753}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11097,14 +11093,18 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007975661, y: 0.007230966, z: 0.52195, w: 0.81403553}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.08061114, y: 0.07998352, z: 0.8957103, w: 0.2199617}
-    - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.040188577, y: 0.038510386, z: 0.39098662, w: 0.64900833}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.051134363, y: 0.05020227, z: 0.77742875, w: 0.9200676}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.007975661, y: 0.007230966, z: 0.4057391, w: 0.66266835}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.08061114, y: 0.07998352, z: 0.7502025, w: 0.9094148}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.040188577, y: 0.038510386, z: 0.39001006, w: 0.7076021}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 1, y: 1, z: 0, w: 0}
+    - {x: 0.051134363, y: 0.05020227, z: 0.6534053, w: 0.32827076}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11114,7 +11114,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.030148469, y: 0.031036766, z: 0.7614053, w: 0.44391254}
+    - {x: 0.030148469, y: 0.031036766, z: 0.94695216, w: 0.35992816}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11132,9 +11132,9 @@ MonoBehaviour:
     - {x: 0.37617192, y: 0.34531868, z: 0.19775528, w: 0.5158219}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043590154, y: 0.043312036, z: 0.6561967, w: 0.8310235}
+    - {x: 0.043590154, y: 0.043312036, z: 0.097602956, w: 0.9335626}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03861907, y: 0.03977443, z: 0.80055964, w: 0.4342106}
+    - {x: 0.03861907, y: 0.03977443, z: 0.94313776, w: 0.20764808}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11143,7 +11143,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.028815154, y: 0.02988851, z: 0.6233718, w: 0.7697045}
+    - {x: 0.028815154, y: 0.02988851, z: 0.1507155, w: 0.89958733}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.42968634, y: 0.4292664, z: -0.0025106007, w: -0.0025076699}
@@ -11151,7 +11151,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.088458575, y: 0.088866554, z: 0.8859641, w: 0.68380094}
+    - {x: 0.088458575, y: 0.088866554, z: 0.6955344, w: 0.19649625}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -11175,13 +11175,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.065385595, y: 0.066184714, z: 0.9180427, w: 0.4922206}
+    - {x: 0.065385595, y: 0.066184714, z: 0.41999587, w: 0.9092128}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07496693, y: 0.07511823, z: 0.15650775, w: 0.7307201}
+    - {x: 0.07496693, y: 0.07511823, z: 0.8811171, w: 0.30103263}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.012543831, y: 0.011970877, z: 0.44874042, w: 0.5347667}
+    - {x: 0.012543831, y: 0.011970877, z: 0.480967, w: 0.93906355}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12026,10 +12026,10 @@ MonoBehaviour:
     - {fileID: 1857214212}
     indices: 0000000000000000feff000000000000fffffffffeff0000fffffffffffffffffeff0000feff0000feff0000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffeff000000000000ffffffffffffffffffffffffffffffff0000000000000000feff0000feff000000000000feff0000feff0000feff0000ffffffff00000000ffffffffffffffff0000000000000000ffffffff00000000feff0000fffffffffeff0000ffffffff000000000000000000000000fffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffeff0000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffffffffffeff0000ffffffff00000000feff0000fffffffffffffffffeff00000000000000000000feff0000fffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000ffffffffffffffffffffffffffffffff0000000000000000ffffffffffffffff00000000ffffffffffffffff00000000ffffffffffffffff00000000feff0000ffffffff00000000fffffffffffffffffeff0000fffffffffeff00000000000000000000feff0000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffeff0000fffffffffeff0000ffffffff0000000000000000ffffffff00000000feff0000fffffffffffffffffeff0000feff0000ffffffff00000000feff0000ffffffffffffffff0000000000000000feff0000ffffffff00000000feff0000fffffffffeff0000feff0000ffffffff00000000ffffffff00000000fffffffffffffffffffffffffeff0000ffffffff00000000fffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffff00000000ffffffffffffffffffffffff00000000ffffffff00000000ffffffff0000000000000000feff0000ffffffff00000000ffffffff0000000000000000fffffffffffffffffeff0000feff0000ffffffffffffffffffffffff00000000000000000000000000000000ffffffffffffffff00000000feff0000feff0000fffffffffeff0000ffffffff00000000ffffffffffffffff00000000fffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffff00000000feff0000fffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffeff000000000000fffffffffffffffffffffffffffffffffffffffffeff0000ffffffff00000000fffffffffffffffffeff0000fffffffffeff0000ffffffff00000000ffffffff00000000ffffffff0000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff00000000ffffffff00000000fffffffffeff0000ffffffff00000000feff000000000000fffffffffffffffffffffffffffffffffeff0000fffffffffeff0000fffffffffffffffffeff0000ffffffffffffffffffffffffffffffff00000000fffffffffeff0000ffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000ffffffffffffffff00000000ffffffff0000000000000000ffffffffffffffffffffffff0000000000000000feff0000fffffffffeff000000000000ffffffffffffffffffffffff000000000000000000000000ffffffff00000000fffffffffffffffffeff0000fffffffffffffffffffffffffeff0000ffffffffffffffffffffffff00000000000000000000000000000000ffffffff00000000feff0000ffffffff00000000feff0000ffffffff00000000ffffffff00000000feff0000fffffffffeff0000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff0000feff00000000000000000000ffffffffffffffff00000000ffffffffffffffff0000000000000000feff0000ffffffffffffffff00000000feff0000fffffffffffffffffffffffffffffffffffffffffffffffffeff0000fffffffffffffffffeff000000000000fffffffffeff0000fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeff000000000000fffffffffffffffffffffffffeff0000ffffffffffffffff00000000fffffffffffffffffeff0000fffffffffffffffffeff0000ffffffff00000000ffffffffffffffff00000000feff0000fffffffffeff0000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffeff0000feff0000feff0000fffffffffffffffffeff0000fffffffffffffffffffffffffeff0000feff0000fffffffffeff0000feff0000ffffffff00000000ffffffffffffffffffffffff00000000feff000000000000fffffffffeff0000ffffffffffffffff00000000fffffffffffffffffffffffffeff0000ffffffff00000000ffffffffffffffffffffffff00000000ffffffff00000000ffffffff00000000ffffffffffffffff00000000feff0000feff0000fffffffffffffffffeff000000000000feff0000fffffffffeff000000000000fffffffffffffffffeff000000000000feff000000000000fffffffffffffffffffffffffffffffffffffffffeff0000fffffffffeff0000feff0000fffffffffffffffffffffffffeff0000ffffffffffffffffffffffff00000000fffffffffeff0000ffffffffffffffffffffffff00000000ffffffffffffffff00000000fffffffffffffffffeff0000fffffffffffffffffeff000000000000fffffffffffffffffffffffffeff0000fffffffffffffffffffffffffffffffffeff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000fffffffffeff000000000000000000000000000000000000ffffffffffffffffffffffffffffffff00000000fffffffffffffffffffffffffeff0000ffffffff00000000ffffffffffffffffffffffff
     escalas:
-    - {x: 0.11910966, y: 0.11969815, z: 0.82931185, w: 0.657421}
-    - {x: 0.040170897, y: 0.039981626, z: 0.3906225, w: 0.5380995}
+    - {x: 0.11910966, y: 0.11969815, z: 0.78731966, w: 0.19160071}
+    - {x: 0.040170897, y: 0.039981626, z: 0.49609125, w: 0.8769667}
     - {x: 0.11363178, y: 0.07905903, z: 0.6821621, w: 0.46741316}
-    - {x: 0.0674846, y: 0.068465635, z: 0.6945847, w: 0.2169996}
+    - {x: 0.0674846, y: 0.068465635, z: 0.5158738, w: 0.88985115}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.3359771, y: 0.32251298, z: -0.020559352, w: -0.019422363}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12050,29 +12050,29 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.025921373, y: 0.026152378, z: 0.6584346, w: 0.0021475088}
-    - {x: 0.022410722, y: 0.022801716, z: 0.39455083, w: 0.6727948}
+    - {x: 0.025921373, y: 0.026152378, z: 0.49827835, w: 0.95624906}
+    - {x: 0.022410722, y: 0.022801716, z: 0.1924024, w: 0.5722089}
     - {x: 0.06514479, y: 0.044866327, z: 0.5753691, w: 0.9536589}
     - {x: 0.07759081, y: 0.09089486, z: 0.42943904, w: 0.6923423}
-    - {x: 0.059708428, y: 0.060607728, z: 0.8298867, w: 0.004622311}
+    - {x: 0.059708428, y: 0.060607728, z: 0.5740273, w: 0.2546223}
     - {x: 0.02117463, y: 0.029328251, z: 0.16082819, w: 0.0033327648}
     - {x: 0.21766771, y: 0.22003502, z: 0.10382283, w: 0.27538255}
     - {x: 0.10611947, y: 0.12053418, z: -0.01017629, w: 0.5342552}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04066042, y: 0.04158155, z: 0.5901124, w: 0.26091737}
+    - {x: 0.04066042, y: 0.04158155, z: 0.61452645, w: 0.770683}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.008307729, y: 0.008630244, z: 0.1868074, w: 0.7932069}
-    - {x: 0.012415506, y: 0.011658361, z: 0.6291597, w: 0.27382436}
+    - {x: 0.008307729, y: 0.008630244, z: 0.5979402, w: 0.009027174}
+    - {x: 0.012415506, y: 0.011658361, z: 0.07056593, w: 0.95351183}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.031946037, y: 0.032432187, z: 0.9529089, w: 0.93922627}
+    - {x: 0.031946037, y: 0.032432187, z: 0.94314325, w: 0.31422627}
     - {x: 0.026521817, y: 0.028602835, z: 0.7818833, w: 0.35944498}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.112731926, y: 0.10848568, z: 0.36412963, w: 0.47420835}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.09162861, y: 0.09231741, z: 0.5403601, w: 0.8001024}
-    - {x: 0.042372745, y: 0.042538274, z: 0.16667691, w: 0.6002561}
-    - {x: 0.054319367, y: 0.053682283, z: 0.8390563, w: 0.9055005}
+    - {x: 0.09162861, y: 0.09231741, z: 0.5345007, w: 0.801079}
+    - {x: 0.042372745, y: 0.042538274, z: 0.3805441, w: 0.93228734}
+    - {x: 0.054319367, y: 0.053682283, z: 0.76483756, w: 0.9103833}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12085,7 +12085,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.041247573, y: 0.042064786, z: 0.61394745, w: 0.76914704}
+    - {x: 0.041247573, y: 0.042064786, z: 0.21355684, w: 0.94297516}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17550522, y: 0.18515638, z: 0.7096345, w: -0.026530638}
@@ -12102,13 +12102,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.108654745, y: 0.12252087, z: 0.54889333, w: -0.016340137}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.025921373, y: 0.026152378, z: 0.9035518, w: 0.086131886}
+    - {x: 0.025921373, y: 0.026152378, z: 0.9426143, w: 0.28730375}
     - {x: 0.02117463, y: 0.029328251, z: 0.9264532, w: 0.6752078}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17550522, y: 0.18515638, z: 0.7565095, w: 0.44221938}
-    - {x: 0.040735148, y: 0.04098633, z: 0.47664005, w: 0.50982255}
-    - {x: 0.025290754, y: 0.02528386, z: 0.8160397, w: 0.3707282}
+    - {x: 0.040735148, y: 0.04098633, z: 0.9356244, w: 0.88775223}
+    - {x: 0.025290754, y: 0.02528386, z: 0.391235, w: 0.656861}
     - {x: 0.030034173, y: 0.02387124, z: 0.5957312, w: 0.76880276}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12122,33 +12122,33 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04870402, y: 0.04963837, z: 0.56809795, w: 0.93814456}
-    - {x: 0.119075954, y: 0.1186829, z: 0.7688194, w: 0.1926579}
+    - {x: 0.04870402, y: 0.04963837, z: 0.7595042, w: -0.00033200765}
+    - {x: 0.094968475, y: 0.09555218, z: 0.8460432, w: 0.20832898}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.16604997, y: 0.16477843, z: 0.81875527, w: 0.49066088}
-    - {x: 0.08040895, y: 0.080741525, z: 0.8918946, w: 0.0061394656}
+    - {x: 0.08040895, y: 0.080741525, z: 0.32548833, w: 0.87918633}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05168634, y: 0.051001634, z: 0.64368397, w: 0.22868846}
+    - {x: 0.04279956, y: 0.042530622, z: 0.795915, w: 0.39554575}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.021190884, y: 0.02032283, z: 0.8152263, w: 0.4540865}
+    - {x: 0.021190884, y: 0.02032283, z: 0.9538982, w: 0.8271334}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.21730205, y: 0.21619657, z: 0.23232336, w: 0.6395678}
     - {x: 0.17550522, y: 0.18515638, z: 0.6627595, w: 0.8172194}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04237081, y: 0.043462887, z: 0.49308735, w: 0.8621379}
+    - {x: 0.04237081, y: 0.043462887, z: 0.93547016, w: 0.80159104}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.030034173, y: 0.02387124, z: 0.15823121, w: 0.22192778}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17264071, y: 0.1849461, z: 0.28442448, w: 0.2517302}
-    - {x: 0.021025442, y: 0.022084817, z: 0.5607626, w: 0.0029348675}
-    - {x: 0.0073216045, y: 0.0074613425, z: 0.9202151, w: 0.38210675}
+    - {x: 0.021025442, y: 0.022084817, z: 0.0011922931, w: 0.6044974}
+    - {x: 0.0073216045, y: 0.0074613425, z: 0.51494163, w: 0.8166771}
     - {x: 0.15012091, y: 0.13417098, z: -0.008773468, w: 0.86798877}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12162,39 +12162,39 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.11596168, y: 0.11584881, z: 0.44688383, w: 0.2281475}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.046153583, y: 0.046342593, z: 0.940404, w: 0.8271086}
+    - {x: 0.046153583, y: 0.046342593, z: 0.9267321, w: 0.06831959}
     - {x: 0.13032068, y: 0.12935902, z: 0.4094799, w: 0.78352636}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007321599, y: 0.0074613527, z: 0.5413088, w: 0.015895817}
+    - {x: 0.007321599, y: 0.0074613527, z: 0.62626976, w: 0.53445053}
     - {x: 0.047308523, y: 0.04338029, z: 0.51694083, w: 0.75185525}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.20510763, y: 0.2224093, z: -0.024250988, w: 0.48866934}
     - {x: 0.20510763, y: 0.2224093, z: 0.17887402, w: 0.48866934}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043912333, y: 0.043769807, z: 0.9433234, w: 0.63376427}
+    - {x: 0.043912333, y: 0.043769807, z: 0.562464, w: 0.93649864}
     - {x: 0.059986442, y: 0.06142487, z: 0.6890155, w: 0.32948953}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.065274835, y: 0.06489846, z: 0.8897156, w: 0.21102399}
-    - {x: 0.037670966, y: 0.03760612, z: 0.9469205, w: 0.0660626}
+    - {x: 0.065274835, y: 0.06489846, z: 0.41998905, w: 0.9112193}
+    - {x: 0.037670966, y: 0.03760612, z: 0.3727018, w: 0.8424298}
     - {x: 0.036886595, y: 0.02716683, z: 0.76706177, w: 0.1281168}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.050168917, y: 0.04969463, z: 0.6952245, w: 0.16400765}
+    - {x: 0.050168917, y: 0.04969463, z: 0.14249013, w: 0.9286561}
     - {x: 0.112731926, y: 0.10848568, z: 0.09850463, w: 0.44295835}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.108654745, y: 0.12252087, z: 0.58014333, w: 0.53053486}
     - {x: 0.11969403, y: 0.1192098, z: 0.9134909, w: 0.5229314}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.027341802, y: 0.028513856, z: 0.78479075, w: 0.8490817}
+    - {x: 0.027341802, y: 0.028513856, z: -0.003295203, w: 0.49458948}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.061241895, y: 0.06081934, z: 0.9181303, w: 0.5724496}
+    - {x: 0.05081339, y: 0.04994373, z: 0.9265944, w: 0.6629838}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.01864066, y: 0.016380377, z: 0.7886107, w: 0.24179046}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007321611, y: 0.0074613304, z: 0.28447285, w: 0.9758568}
+    - {x: 0.007321611, y: 0.0074613304, z: 0.6311526, w: 0.48073956}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12203,22 +12203,22 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.028997835, y: 0.029551176, z: 0.38196793, w: 0.89360535}
+    - {x: 0.028997835, y: 0.029551176, z: 0.66614765, w: -0.0009258962}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.033705313, y: 0.032811917, z: 0.9476987, w: 0.29057714}
+    - {x: 0.033705313, y: 0.032811917, z: 0.8910581, w: 0.07768651}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07812895, y: 0.078013524, z: 0.89861643, w: 0.6974494}
+    - {x: 0.07812895, y: 0.078013524, z: 0.18572582, w: 0.87323064}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.050799597, y: 0.050304726, z: 0.9403786, w: 0.77537334}
-    - {x: 0.06637906, y: 0.06572202, z: 0.7804145, w: 0.87419695}
+    - {x: 0.050799597, y: 0.050304726, z: 0.7841286, w: 0.8622874}
+    - {x: 0.06637906, y: 0.06572202, z: 0.88685983, w: 0.85075945}
     - {x: 0.09106502, y: 0.12105715, z: 0.4732896, w: 0.46706563}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.053622544, y: 0.054673035, z: 0.773048, w: -0.0014406755}
+    - {x: 0.053622544, y: 0.054673035, z: 0.82382923, w: 0.9311765}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04309837, y: 0.04219249, z: 0.36814994, w: 0.84478456}
-    - {x: 0.03402633, y: 0.033065166, z: 0.19944659, w: 0.77280647}
+    - {x: 0.04309837, y: 0.04219249, z: 0.9286968, w: 0.43072206}
+    - {x: 0.03402633, y: 0.033065166, z: 0.80296224, w: 0.4388221}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.12174413, y: 0.10690945, z: 0.87920004, w: 0.7252941}
@@ -12226,22 +12226,22 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.058519475, y: 0.060212396, z: 0.6340661, w: 0.939611}
-    - {x: 0.011940614, y: 0.012453014, z: 0.66092646, w: 0.92643785}
+    - {x: 0.058519475, y: 0.060212396, z: 0.83133173, w: -0.0027717794}
+    - {x: 0.011940614, y: 0.012453014, z: 0.39237177, w: 0.6178441}
     - {x: 0.23075397, y: 0.23011178, z: 0.0052589225, w: 0.6292908}
     - {x: 0.15430106, y: 0.15473936, z: 0.7201075, w: 0.30896607}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.107726924, y: 0.10694939, z: 0.8733355, w: 0.2717956}
+    - {x: 0.107726924, y: 0.10694939, z: 0.26005426, w: 0.8538268}
     - {x: 0.112731926, y: 0.10848562, z: 0.25475463, w: 0.39608338}
     - {x: 0.04526105, y: 0.055425562, z: 0.35820195, w: 0.715559}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.107275024, y: 0.12138651, z: 0.3175052, w: 0.5963305}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04121587, y: 0.040566526, z: 0.9490948, w: 0.37395528}
+    - {x: 0.04121587, y: 0.040566526, z: 0.9383526, w: 0.9335256}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.057920147, y: 0.05803134, z: 0.6554274, w: 0.32924736}
+    - {x: 0.057920147, y: 0.05803134, z: 0.6446852, w: 0.22866143}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12263,7 +12263,7 @@ MonoBehaviour:
     - {x: 0.13168928, y: 0.1351068, z: -0.027247343, w: 0.2999678}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07023163, y: 0.06931639, z: 0.90842354, w: 0.41725424}
+    - {x: 0.07023163, y: 0.06931639, z: 0.87229073, w: 0.30787924}
     - {x: 0.07666144, y: 0.0765589, z: -0.001320282, w: 0.15494193}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12274,13 +12274,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.025921375, y: 0.02615238, z: 0.021715859, w: 0.8566397}
+    - {x: 0.025921375, y: 0.02615238, z: 0.61644244, w: 0.49238187}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.108654745, y: 0.12252087, z: 0.58014333, w: 0.42115986}
-    - {x: 0.019921696, y: 0.018813863, z: -0.0010432729, w: 0.5127681}
+    - {x: 0.019921696, y: 0.018813863, z: 0.6454411, w: 0.71686965}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12288,18 +12288,18 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.11596168, y: 0.11584881, z: 0.35313383, w: -0.006227495}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03332898, y: 0.033578184, z: 0.95096433, w: 0.2243747}
+    - {x: 0.03332898, y: 0.033578184, z: 0.75565183, w: 0.26441377}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.13224626, y: 0.13783163, z: 0.15000042, w: 0.8681565}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.081145145, y: 0.0817336, z: -0.0044175126, w: 0.65174377}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.07226394, y: 0.07347724, z: 0.8943231, w: 0.8971919}
+    - {x: 0.07226394, y: 0.07347724, z: 0.88260436, w: 0.76730907}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.053932413, y: 0.054509375, z: 0.69163436, w: 0.9093737}
+    - {x: 0.053932413, y: 0.054509375, z: 0.6535484, w: 0.32734245}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.04016919, y: 0.039899606, z: 0.9509828, w: 0.16585076}
+    - {x: 0.04016919, y: 0.039899606, z: 0.9412172, w: 0.24690545}
     - {x: 0.13665146, y: 0.13568695, z: 0.71116483, w: 0.7824764}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12309,13 +12309,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17415416, y: 0.17429654, z: 0.65647745, w: 0.6594046}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.13076846, y: 0.12984563, z: 0.8445728, w: 0.7713558}
+    - {x: 0.13076846, y: 0.12984563, z: 0.8309009, w: 0.6541683}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.047308523, y: 0.04338029, z: 0.75131583, w: 0.68935525}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.11866113, y: 0.118539326, z: 0.5881854, w: 0.8186574}
     - {x: 0.02117463, y: 0.029328251, z: 0.25457817, w: 0.45645776}
-    - {x: 0.02300999, y: 0.023297526, z: 0.4854976, w: 0.96005386}
+    - {x: 0.02300999, y: 0.023297526, z: 0.5948726, w: 0.77841324}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12330,7 +12330,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.10978577, y: 0.10887361, z: 0.8914769, w: 0.105373554}
+    - {x: 0.10978577, y: 0.10887361, z: 0.00768787, w: 0.85342044}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.06717107, y: 0.046800535, z: 0.70008606, w: 0.6096269}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12354,27 +12354,27 @@ MonoBehaviour:
     - {x: 0.12188758, y: 0.14761376, z: 0.44086236, w: 0.3585002}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05334081, y: 0.053411137, z: 0.11823856, w: 0.93366385}
+    - {x: 0.05334081, y: 0.053411137, z: 0.9170667, w: 0.5987029}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.06085635, y: 0.0600037, z: 0.51453024, w: 0.900322}
+    - {x: 0.06085635, y: 0.0600037, z: 0.8885537, w: 0.91497046}
     - {x: 0.1529641, y: 0.15290505, z: 0.74157184, w: 0.038448036}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.26254892, y: 0.26209128, z: 0.51581967, w: 0.2892628}
-    - {x: 0.022046313, y: 0.021245003, z: 0.94920236, w: 0.8759785}
+    - {x: 0.022046313, y: 0.021245003, z: 0.5400227, w: 0.2666035}
     - {x: 0.13168925, y: 0.13510655, z: 0.8321276, w: 0.31559277}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.02080984, y: 0.041972805, z: 0.9578651, w: 0.28286555}
-    - {x: 0.014587227, y: 0.015283592, z: 0.6919603, w: 0.8344483}
+    - {x: 0.014587227, y: 0.015283592, z: 0.07867901, w: 0.82761234}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.05289449, y: 0.052769277, z: 0.9328247, w: 0.3185745}
+    - {x: 0.05289449, y: 0.052769277, z: 0.9171997, w: 0.48849636}
     - {x: 0.23748142, y: 0.23776346, z: 0.5072569, w: 0.021901827}
-    - {x: 0.028466517, y: 0.027628144, z: 0.61606085, w: 0.48131406}
+    - {x: 0.028466517, y: 0.027628144, z: 0.85043585, w: 0.78600156}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.02592138, y: 0.026152363, z: 0.7951534, w: 0.43867096}
+    - {x: 0.02592138, y: 0.026152363, z: 0.73558307, w: 0.016795948}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.09739532, y: 0.10690949, z: 0.21117249, w: 0.6315441}
@@ -12385,20 +12385,20 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.040475544, y: 0.039103102, z: 0.7963202, w: 0.69098616}
-    - {x: 0.030556625, y: 0.031133637, z: 0.88234293, w: 0.9555117}
-    - {x: 0.030169027, y: 0.031291507, z: 0.740972, w: 0.2730625}
-    - {x: 0.007321599, y: 0.0074613527, z: 0.8674807, w: 0.3752708}
+    - {x: 0.040475544, y: 0.039103102, z: 0.70647645, w: 0.1636424}
+    - {x: 0.030556625, y: 0.031133637, z: 0.15675697, w: 0.9027773}
+    - {x: 0.030169027, y: 0.031291507, z: 0.94702667, w: 0.63146096}
+    - {x: 0.007321599, y: 0.0074613527, z: 0.87138695, w: 0.81472397}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.017625721, y: 0.017885141, z: 0.9177085, w: 0.9577222}
+    - {x: 0.017625721, y: 0.017885141, z: 0.39524755, w: 0.5465894}
     - {x: 0.17671445, y: 0.15569307, z: 0.84866506, w: 0.16336843}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.047510978, y: 0.046797276, z: 0.7441843, w: 0.93661785}
+    - {x: 0.047510978, y: 0.046797276, z: 0.6016062, w: 0.93368816}
     - {x: 0.06514479, y: 0.044866327, z: 0.7003691, w: 0.5317839}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.011130491, y: 0.0095629655, z: 0.16368987, w: 0.9209221}
+    - {x: 0.011130491, y: 0.0095629655, z: 0.6363461, w: 0.26662523}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.08285242, y: 0.08335678, z: -0.0006620323, w: 0.8782253}
+    - {x: 0.08285242, y: 0.08335678, z: 0.6995333, w: 0.20049095}
     - {x: 0.17693686, y: 0.16129881, z: 0.10345741, w: 0.27930784}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.09106502, y: 0.12105715, z: 0.20766461, w: 0.51394063}
@@ -12411,7 +12411,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.06759333, y: 0.06843509, z: 0.16713138, w: 0.72373116}
+    - {x: 0.06759333, y: 0.06843509, z: 0.88588136, w: 0.11337961}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12421,7 +12421,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007965597, y: 0.0081394175, z: 0.0112878205, w: 0.5581428}
+    - {x: 0.007965597, y: 0.0081394175, z: 0.20757689, w: 0.96536934}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12437,19 +12437,19 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.020809822, y: 0.041972753, z: 0.0047400817, w: 0.45474052}
     - {x: 0.020809822, y: 0.041972753, z: 0.61411506, w: 0.39224052}
-    - {x: 0.027071392, y: 0.026451914, z: 0.046287075, w: 0.8539959}
-    - {x: 0.024560174, y: 0.02411845, z: 0.3673388, w: 0.959212}
+    - {x: 0.027071392, y: 0.026451914, z: 0.6439433, w: -0.0024493807}
+    - {x: 0.024560174, y: 0.02411845, z: 0.7140185, w: 0.0060870093}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03802347, y: 0.03749237, z: 0.73823565, w: 0.001955904}
+    - {x: 0.03802347, y: 0.03749237, z: 0.16694659, w: 0.5996122}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.041929524, y: 0.042033285, z: 0.7954391, w: 0.9389915}
-    - {x: 0.10835188, y: 0.10734771, z: 0.2629939, w: 0.8528666}
+    - {x: 0.041929524, y: 0.042033285, z: 0.6479782, w: 0.9360618}
+    - {x: 0.10835188, y: 0.10734771, z: 0.8362361, w: 0.3782572}
     - {x: 0.02117463, y: 0.029328251, z: 0.06707819, w: 0.45645776}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.008307729, y: 0.008630244, z: 0.3635652, w: 0.90844125}
+    - {x: 0.008307729, y: 0.008630244, z: 0.25809646, w: 0.96312875}
     - {x: 0.17559475, y: 0.18924308, z: 0.82763195, w: 0.8089325}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12461,7 +12461,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.066634394, y: 0.059242953, z: 0.4797432, w: 0.9498736}
-    - {x: 0.043590154, y: 0.043312036, z: 0.7997514, w: 0.39938292}
+    - {x: 0.043590154, y: 0.043312036, z: 0.9267045, w: 0.71774226}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.042051878, y: 0.06346345, z: 0.07947374, w: 0.9355576}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12477,14 +12477,14 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.036886595, y: 0.02716683, z: 0.36081177, w: 0.2062418}
-    - {x: 0.024826149, y: 0.026492262, z: 0.7146119, w: 0.9486764}
+    - {x: 0.024826149, y: 0.026492262, z: 0.39234626, w: 0.71625453}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.21766771, y: 0.22003502, z: 0.32257283, w: 0.27538255}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.03699137, y: 0.03675875, z: 0.38772416, w: 0.94633925}
+    - {x: 0.03699137, y: 0.03675875, z: 0.9414351, w: 0.19536267}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.036366727, y: 0.026453286, z: 0.4987005, w: 0.0011844044}
@@ -12495,7 +12495,7 @@ MonoBehaviour:
     - {x: 0.33223554, y: 0.33283034, z: 0.20746769, w: 0.0072670355}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.02510696, y: 0.02440964, z: 0.73387, w: 0.18710396}
+    - {x: 0.02510696, y: 0.02440964, z: 0.9409013, w: 0.4019477}
     - {x: 0.116600804, y: 0.10603141, z: 0.55352485, w: 0.2894216}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.047308523, y: 0.04338029, z: 0.0013158098, w: 0.76748025}
@@ -12521,35 +12521,35 @@ MonoBehaviour:
     - {x: 0.07759081, y: 0.09089486, z: 0.663814, w: -0.010782709}
     - {x: 0.08039681, y: 0.07941361, z: 0.69311017, w: 0.17770317}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.10729247, y: 0.10822689, z: 0.84118545, w: 0.38608074}
+    - {x: 0.10729247, y: 0.10822689, z: 0.83044326, w: 0.8265104}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.066814154, y: 0.066186085, z: 0.6504229, w: 0.85455626}
+    - {x: 0.066814154, y: 0.066186085, z: 0.8926104, w: 0.015689095}
     - {x: 0.07666144, y: 0.0765589, z: 0.7018047, w: 0.42056695}
-    - {x: 0.044025876, y: 0.043815564, z: 0.061615836, w: 0.93663174}
+    - {x: 0.044025876, y: 0.043815564, z: 0.9209908, w: 0.16612391}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.18804407, y: 0.19119306, z: 0.5713042, w: 0.5864225}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.021737106, y: 0.020436097, z: 0.39724857, w: 0.7958449}
+    - {x: 0.021737106, y: 0.020436097, z: 0.96267825, w: 0.16986834}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.108654745, y: 0.12252087, z: 0.56451833, w: 0.31178486}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.062077615, y: 0.06262103, z: 0.35799986, w: 0.9155836}
+    - {x: 0.062077615, y: 0.06262103, z: 0.08260923, w: 0.93316174}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.007975661, y: 0.007230966, z: 0.38913754, w: 0.6333715}
+    - {x: 0.007975661, y: 0.007230966, z: 0.22116879, w: 0.8198949}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.08061114, y: 0.07998352, z: 0.42696032, w: 0.9103914}
+    - {x: 0.08061114, y: 0.07998352, z: 0.6877025, w: 0.90648514}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.040188577, y: 0.038510386, z: 0.0003616321, w: 0.56795365}
+    - {x: 0.040188577, y: 0.038510386, z: 0.48864287, w: 0.28768018}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.051134363, y: 0.05020227, z: 0.20028031, w: 0.9337395}
+    - {x: 0.051134363, y: 0.05020227, z: 0.9190303, w: 0.53920823}
     - {x: 0.07759081, y: 0.09089486, z: 0.648189, w: 0.7079673}
     - {x: 0.13224626, y: 0.13783163, z: -0.0062495805, w: -0.006843487}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12559,13 +12559,13 @@ MonoBehaviour:
     - {x: 0.17550522, y: 0.18515638, z: 0.5221345, w: 0.7547194}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.047308523, y: 0.04338029, z: 0.73569083, w: 0.76748025}
-    - {x: 0.030148469, y: 0.031036766, z: 0.95476466, w: 0.545475}
+    - {x: 0.030148469, y: 0.031036766, z: 0.48601466, w: 0.52106094}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.17550522, y: 0.18515638, z: 0.31900948, w: 0.8172194}
-    - {x: 0.029593475, y: 0.029353296, z: 0.5476723, w: 0.2605683}
+    - {x: 0.029593475, y: 0.029353296, z: 0.48224255, w: 0.9295136}
     - {x: 0.10611947, y: 0.12053418, z: 0.099198714, w: 0.5655052}
-    - {x: 0.036359083, y: 0.035125647, z: 0.08500565, w: 0.9455048}
+    - {x: 0.036359083, y: 0.035125647, z: -0.0019084136, w: 0.534372}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12582,13 +12582,13 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.025525326, y: 0.026141008, z: 0.81533325, w: 0.85047543}
+    - {x: 0.025525326, y: 0.026141008, z: 0.9461926, w: 0.8641473}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.18808576, y: 0.17265953, z: 0.6613777, w: 0.27353594}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.028815154, y: 0.02988851, z: 0.31575456, w: 0.9572045}
+    - {x: 0.028815154, y: 0.02988851, z: 0.56477803, w: -0.0027564005}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.42968634, y: 0.4292664, z: -0.0025106007, w: -0.0025076699}
@@ -12598,7 +12598,7 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.107275024, y: 0.12138651, z: 0.4737552, w: 0.5807055}
-    - {x: 0.015331779, y: 0.01573803, z: 0.0075685065, w: 0.54072636}
+    - {x: 0.015331779, y: 0.01573803, z: 0.65893567, w: 0.91865605}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
@@ -12620,18 +12620,18 @@ MonoBehaviour:
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.065385595, y: 0.066184714, z: 0.91706616, w: 0.49417374}
+    - {x: 0.065385595, y: 0.066184714, z: 0.64948803, w: 0.85354877}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 0.31787995, y: 0.29932642, z: 0.30324394, w: -0.02297286}
-    - {x: 0.02994981, y: 0.029513828, z: 0.3914121, w: 0.60040635}
-    - {x: 0.07496693, y: 0.07511823, z: 0.1838515, w: 0.8606029}
-    - {x: 0.03213189, y: 0.031963944, z: 0.74593467, w: 0.9070862}
-    - {x: 0.012543831, y: 0.011970877, z: 0.6860451, w: 0.0015635414}
+    - {x: 0.02994981, y: 0.029513828, z: 0.9548887, w: 0.12091417}
+    - {x: 0.07496693, y: 0.07511823, z: 0.160414, w: 0.72681385}
+    - {x: 0.03213189, y: 0.031963944, z: 0.79866904, w: 0.6912659}
+    - {x: 0.012543831, y: 0.011970877, z: 0.062021658, w: 0.96543074}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
-    - {x: 0.043106228, y: 0.0422915, z: 0.15038088, w: 0.94146127}
+    - {x: 0.043106228, y: 0.0422915, z: 0.93065435, w: 0.35357067}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}
     - {x: 1, y: 1, z: 0, w: 0}

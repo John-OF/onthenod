@@ -628,6 +628,79 @@ def boxes_obj(name, boxes, mat, uv=(1, 1, 1), origin=(0, 0, 0), world_uv=True, r
     return link(ob)
 
 
+def cajas_soldadas(piezas):
+    """Varias piezas de cajas que se tocan (cada una, un objeto: (nombre, cajas, material, uv)),
+    armadas sobre una sola grilla: la de todas las coordenadas de todas las cajas. Cada pieza deja
+    solo las caras que dan al aire (ni las que tocan otra caja suya ni las que tocan otra pieza), y
+    toda esquina cae sobre una esquina de la cara vecina, nunca a mitad de un borde.
+    Por que: con boxes_obj, una caja apoyada sobre otra mas larga deja una union en T (la esquina
+    de una a mitad del borde de la otra). El temblor PS1 lleva cada esquina a su pixel y en esas
+    uniones se abre una rendija de un pixel, que se ve como una linea punteada oscura (el frente
+    del mueble de la cocina, el borde del fregadero). Las caras de la grilla que quedan en un mismo
+    plano se juntan otra vez, sin perder las esquinas del borde, y se pasan a triangulos aca."""
+    def lista(i):
+        return sorted({round(c[i], 6) for _, cajas, _, _ in piezas for caja in cajas for c in caja})
+    ejes = [lista(i) for i in range(3)]
+    ocupa = {}
+    for p, (_, cajas, _, _) in enumerate(piezas):
+        for mn, mx in cajas:
+            rangos = [[j for j in range(len(e) - 1) if mn[i] - 1e-6 <= e[j] and e[j + 1] <= mx[i] + 1e-6]
+                      for i, e in enumerate(ejes)]
+            for a in rangos[0]:
+                for b in rangos[1]:
+                    for c in rangos[2]:
+                        ocupa[(a, b, c)] = p
+    # las caras de cada pieza, como esquinas de la grilla
+    caras = [[] for _ in piezas]
+    for celda, d in ocupa.items():
+        for a in range(3):
+            b, c = (a + 1) % 3, (a + 2) % 3
+            for lado in (0, 1):
+                vecina = list(celda)
+                vecina[a] += 1 if lado else -1
+                if tuple(vecina) in ocupa:
+                    continue
+                esquinas = []
+                for db, dc in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                    ijk = list(celda)
+                    ijk[a] += lado
+                    ijk[b] += db
+                    ijk[c] += dc
+                    esquinas.append(tuple(ijk))
+                caras[d].append(esquinas if lado else list(reversed(esquinas)))
+    # las esquinas que usan dos piezas no se pueden quitar de ninguna de las dos
+    usos = {}
+    for p, cs in enumerate(caras):
+        for ijk in {e for cara in cs for e in cara}:
+            usos[ijk] = usos.get(ijk, 0) + 1
+    objetos = []
+    for p, (name, _, mat, uv) in enumerate(piezas):
+        bm = bmesh.new()
+        verts = {}
+        for cara in caras[p]:
+            for ijk in cara:
+                if ijk not in verts:
+                    verts[ijk] = bm.verts.new([ejes[i][ijk[i]] for i in range(3)])
+            bm.faces.new([verts[ijk] for ijk in cara])
+        # junta las caras de un mismo plano y quita las esquinas que quedan en medio de un borde
+        # recto, salvo las que comparte con otra pieza: esas tiene que tenerlas igual que ella. Van
+        # en dos pasadas porque una esquina recien queda en un borde recto al juntar las caras.
+        bm.normal_update()
+        bmesh.ops.dissolve_limit(bm, angle_limit=R(0.1), use_dissolve_boundaries=False,
+                                 verts=[], edges=list(bm.edges))
+        bmesh.ops.dissolve_limit(bm, angle_limit=R(0.1), use_dissolve_boundaries=False,
+                                 verts=[v for ijk, v in verts.items() if usos[ijk] == 1 and v.is_valid],
+                                 edges=[])
+        bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="BEAUTY", ngon_method="BEAUTY")
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(mat)
+        box_uv(me, uv, Vector())
+        objetos.append(link(bpy.data.objects.new(name, me)))
+    return objetos
+
+
 def box(name, mn, mx, mat, uv=(1, 1, 1), pivot=None, world_uv=True, rot=None):
     if pivot is None:  # por defecto, el centro de la base
         pivot = ((mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, mn[2])
@@ -1120,20 +1193,23 @@ def sala(M):
 
 def cocina(M):
     use("Muebles")
-    # mueble bajo con el hueco del fregadero
-    boxes_obj("mueble_cocina", [((6.62, 0.12, 0.0), (7.188, 1.9, 0.68)),
-                                ((6.62, 0.12, 0.68), (7.188, 0.62, 0.86)),
-                                ((6.62, 1.22, 0.68), (7.188, 1.9, 0.86)),
-                                ((6.62, 0.62, 0.68), (6.66, 1.22, 0.86)),
-                                ((7.10, 0.62, 0.68), (7.188, 1.22, 0.86))], M["mueble_cocina"])
+    # mueble bajo con el hueco del fregadero, la encimera y el fregadero: soldados en una grilla,
+    # para que no se abran rendijas entre las cajas (ver cajas_soldadas)
+    cajas_soldadas([
+        ("mueble_cocina", [((6.62, 0.12, 0.0), (7.188, 1.9, 0.68)),
+                           ((6.62, 0.12, 0.68), (7.188, 0.62, 0.86)),
+                           ((6.62, 1.22, 0.68), (7.188, 1.9, 0.86)),
+                           ((6.62, 0.62, 0.68), (6.66, 1.22, 0.86)),
+                           ((7.10, 0.62, 0.68), (7.188, 1.22, 0.86))], M["mueble_cocina"], (1, 1, 1)),
+        ("encimera", [((6.58, 0.10, 0.86), (7.188, 0.62, 0.90)), ((6.58, 1.22, 0.86), (7.188, 1.92, 0.90)),
+                      ((6.58, 0.62, 0.86), (6.66, 1.22, 0.90)), ((7.10, 0.62, 0.86), (7.188, 1.22, 0.90))],
+         M["encimera"], (1, 1, 1)),
+        ("fregadero", [((6.66, 0.62, 0.70), (7.10, 1.22, 0.715)),
+                       ((6.66, 0.62, 0.715), (6.675, 1.22, 0.9)), ((7.085, 0.62, 0.715), (7.10, 1.22, 0.9)),
+                       ((6.675, 0.62, 0.715), (7.085, 0.635, 0.9)), ((6.675, 1.205, 0.715), (7.085, 1.22, 0.9))],
+         M["metal"], (1, 1, 1)),
+    ])
     boxes_obj("manijas_cocina", [((6.60, y, 0.70), (6.62, y + 0.1, 0.72)) for y in (0.30, 0.95, 1.45)], M["metal"])
-    boxes_obj("encimera", [((6.58, 0.10, 0.86), (7.188, 0.62, 0.90)), ((6.58, 1.22, 0.86), (7.188, 1.92, 0.90)),
-                           ((6.58, 0.62, 0.86), (6.66, 1.22, 0.90)), ((7.10, 0.62, 0.86), (7.188, 1.22, 0.90))],
-              M["encimera"])
-    boxes_obj("fregadero", [((6.66, 0.62, 0.70), (7.10, 1.22, 0.715)),
-                            ((6.66, 0.62, 0.715), (6.675, 1.22, 0.9)), ((7.085, 0.62, 0.715), (7.10, 1.22, 0.9)),
-                            ((6.675, 0.62, 0.715), (7.085, 0.635, 0.9)), ((6.675, 1.205, 0.715), (7.085, 1.22, 0.9))],
-              M["metal"])
     cyl("llave_agua", (7.14, 0.92, 0.90), 0.012, 0.2, M["metal"], seg=6)
     box("llave_agua_pico", (7.0, 0.91, 1.075), (7.152, 0.93, 1.095), M["metal"])
     # La manija en cruz, arriba de la llave: gira un cuarto de vuelta para abrir el agua. Su
